@@ -1596,6 +1596,42 @@
         .lobby-seat.me { border-color: #ffd700; background: rgba(255, 215, 0, 0.14); }
         .lobby-seat .seat-deck { font-size: 0.74rem; color: #a5d6a7; font-weight: bold; white-space: nowrap; }
         .lobby-seat.empty { opacity: 0.45; justify-content: center; font-weight: normal; }
+
+        /* ===== 手番カットイン / クエスト達成通知 ===== */
+        .turn-cutin {
+            position: absolute; left: 0; width: 100%; top: 38%;
+            display: none; align-items: center; justify-content: center;
+            pointer-events: none; z-index: 140;
+        }
+        .turn-cutin.active { display: flex; }
+        .turn-cutin-band {
+            width: 100%; padding: 14px 0; text-align: center;
+            background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(20,60,20,0.92) 18%, rgba(20,60,20,0.92) 82%, rgba(0,0,0,0) 100%);
+            border-top: 2px solid #ffd700; border-bottom: 2px solid #ffd700;
+            color: #ffd700; font-size: 1.7rem; font-weight: 900; letter-spacing: 0.15em;
+            text-shadow: 0 0 12px rgba(255,215,0,0.8), 0 2px 4px #000;
+            animation: turnCutinSlide 1.5s ease-out forwards;
+        }
+        .turn-cutin-band small { display: block; font-size: 0.72rem; letter-spacing: 0.1em; color: #e8f5e9; font-weight: 600; margin-top: 2px; }
+        @keyframes turnCutinSlide {
+            0%   { transform: translateX(-100%); opacity: 0; }
+            18%  { transform: translateX(0); opacity: 1; }
+            78%  { transform: translateX(0); opacity: 1; }
+            100% { transform: translateX(100%); opacity: 0; }
+        }
+        .quest-toast {
+            position: absolute; left: 50%; top: 64px; transform: translateX(-50%);
+            width: min(92%, 420px); display: none; z-index: 145; pointer-events: none;
+            background: linear-gradient(135deg, #3b2a00, #6b4e00); color: #fff8dc;
+            border: 2px solid #ffd700; border-radius: 12px; padding: 10px 14px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.6), 0 0 16px rgba(255,215,0,0.5);
+            animation: questToastIn 0.35s ease-out;
+        }
+        .quest-toast.active { display: block; }
+        .quest-toast .qt-head { font-weight: 900; color: #ffd700; font-size: 0.95rem; }
+        .quest-toast .qt-title { font-weight: 700; font-size: 0.88rem; margin-top: 3px; }
+        .quest-toast .qt-desc { font-size: 0.74rem; line-height: 1.4; margin-top: 3px; color: #f3e9c4; }
+        @keyframes questToastIn { from { transform: translate(-50%, -20px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
     </style>
 </head>
 <body>
@@ -1914,7 +1950,7 @@
             </div>
 
             <div class="sub-actions">
-                <button id="btn-pass" class="game-btn blue" onclick="sound.playSe('cancel'); game.passTurn()">パス</button>
+                <button id="btn-pass" class="game-btn blue" onclick="sound.playSe('cancel'); game.skipTurn()" title="今回の手番を相手に渡します（ターンは放棄しません）">スキップ</button>
                 <button id="btn-fold" class="game-btn red" onclick="sound.playSe('cancel'); game.foldPlayer()">手番終了</button>
             </div>
         </div>
@@ -1925,6 +1961,10 @@
             <button id="cancel-btn" class="game-btn blue" onclick="sound.playSe('cancel'); game.cancelSelection()" disabled>キャンセル</button>
             <button id="use-btn" class="game-btn" onclick="game.useCard()" disabled>プレイ</button>
         </div>
+
+        <!-- 手番カットイン・クエスト達成通知 -->
+        <div id="turn-cutin" class="turn-cutin"><div class="turn-cutin-band">⚔️ あなたのターン<small id="turn-cutin-sub"></small></div></div>
+        <div id="quest-toast" class="quest-toast"></div>
 
         <!-- 使用カード演出ステージ -->
         <div id="play-stage-layer" class="play-stage-layer">
@@ -3378,6 +3418,9 @@
                     }
                 }
                 this.questVpEarned = earnedTotal;
+                if (newlyCompleted.length > 0 && typeof game !== 'undefined' && game && game.announceQuests) {
+                    game.announceQuests(this, newlyCompleted);
+                }
                 return newlyCompleted;
             }
 
@@ -4270,6 +4313,7 @@
                 this.localPlayerIdx = 0;
                 this.players = [];
                 this.selIdx = null;
+                this.selCard = null;
                 this.consecutivePasses = 0;
                 this.isPendingMove = false;
                 this.nextTurnCostModifiers = {};
@@ -4827,6 +4871,11 @@
                 this.isPendingMove = false;
                 this.specialVictoryWinner = null;
                 this.selIdx = null;
+                this.selCard = null;
+                this.gameOverShown = false;
+                this.questToastQueue = [];
+                this.questToastBusy = false;
+                this.suppressTurnCutin = false;
                 this.pendingStageCallback = null;
                 this.svCandidateQueue = [];
                 this.currentSvPromptPlayer = null;
@@ -4909,6 +4958,13 @@
                         const p = this.players[this.pIdx];
                         if (!p || p.index !== a.pi) return;
                         this.endHandFor(p, a.m || `${p.name} が手番を終了しました`);
+                        break;
+                    }
+                    case 'skip': {
+                        if (this.isPendingMove || this.specialVictoryWinner) return;
+                        const p = this.players[this.pIdx];
+                        if (!p || p.index !== a.pi) return;
+                        this.skipHandFor(p, a.m || `${p.name} が手番をスキップしました`);
                         break;
                     }
                     case 'call':
@@ -5067,10 +5123,79 @@
                 }
             }
 
+            /* クエスト達成を全員の画面に通知する（順番に表示） */
+            announceQuests(player, defs) {
+                if (!this.players || !this.players.includes(player) || this.gameOverShown) return;
+                defs.forEach(def => {
+                    this.addLog(`🎯 クエスト達成！【${player.name}】${def.title}（+${def.vp} VP獲得！）`);
+                    this.questToastQueue = this.questToastQueue || [];
+                    this.questToastQueue.push({ name: player.name, title: def.title, desc: def.desc, vp: def.vp });
+                });
+                if (!this.questToastBusy) this.showNextQuestToast();
+            }
+
+            showNextQuestToast() {
+                const el = document.getElementById('quest-toast');
+                const q = (this.questToastQueue || []).shift();
+                if (!el || !q) { this.questToastBusy = false; if (el) el.classList.remove('active'); return; }
+                this.questToastBusy = true;
+                const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+                el.innerHTML = `<div class="qt-head">🎯 クエスト達成！ ${esc(q.name)}（+${q.vp} VP）</div>` +
+                    `<div class="qt-title">${esc(q.title)}</div><div class="qt-desc">${esc(q.desc || '')}</div>`;
+                el.classList.remove('active'); void el.offsetWidth; el.classList.add('active');
+                try { sound.playSe('select'); } catch (e) {}
+                clearTimeout(this.questToastTimer);
+                this.questToastTimer = setTimeout(() => {
+                    el.classList.remove('active');
+                    setTimeout(() => this.showNextQuestToast(), 250);
+                }, 4200);
+            }
+
+            /* 自分の手番になったときだけ出すカットイン */
+            showTurnCutin(p) {
+                const el = document.getElementById('turn-cutin');
+                if (!el) return;
+                const sub = document.getElementById('turn-cutin-sub');
+                if (sub) sub.textContent = `第 ${this.turn} / ${this.maxTurns} ターン`;
+                el.classList.remove('active'); void el.offsetWidth; el.classList.add('active');
+                clearTimeout(this.turnCutinTimer);
+                this.turnCutinTimer = setTimeout(() => el.classList.remove('active'), 1500);
+            }
+
+            /* 手番を相手に渡すだけ（手番終了状態にはしない＝ターンは放棄しない） */
+            canSkipFor(p) {
+                return this.players.some(q => q !== p && !q.isDone);
+            }
+
+            skipHandFor(p, msg) {
+                if (!this.canSkipFor(p)) return;
+                this.clearSelectionFor(p);
+                if (msg) this.addLog(msg);
+                this.advanceAfterAction();
+            }
+
+            /* 自分（この画面のプレイヤー）の選択だけを解除する。他人の操作では閲覧中の選択を維持する */
+            clearSelectionFor(p) {
+                const viewer = this.players[this.localPlayerIdx];
+                if (!viewer || p === viewer) {
+                    this.selIdx = null;
+                    this.selCard = null;
+                }
+            }
+
+            /* 手札の並びが変わっても、選択中のカードを追従させる */
+            syncSelection() {
+                const viewer = this.players[this.localPlayerIdx];
+                if (this.selIdx === null || !viewer) return;
+                if (this.selCard && viewer.hand[this.selIdx] === this.selCard) return;
+                const i = this.selCard ? viewer.hand.indexOf(this.selCard) : -1;
+                if (i < 0) { this.selIdx = null; this.selCard = null; } else { this.selIdx = i; }
+            }
+
             /* 手番終了状態にして、次の手番へ（全員終了ならターン終了） */
             endHandFor(p, msg) {
                 p.isDone = true;
-                this.selIdx = null;
+                this.clearSelectionFor(p);
                 if (msg) this.addLog(msg);
                 this.advanceAfterAction();
             }
@@ -5089,6 +5214,7 @@
                 const prev = this.players[this.pIdx];
                 this.pIdx = next;
                 const np = this.players[next];
+                this.suppressTurnCutin = (np === prev);
                 if (np === prev) {
                     this.addLog(`他のプレイヤーは全員手番終了済みのため、${np.name} の手番が続きます`);
                 } else {
@@ -5104,6 +5230,11 @@
                 this.render();
                 this.checkSpecialVictoryQueue(() => {
                     if (this.specialVictoryWinner) return;
+                    // 手番が来たプレイヤー本人の画面だけにカットイン（連続手番・自動終了時は出さない）
+                    if (!p.isCpu && !p.isOnline && p.index === this.localPlayerIdx && !this.suppressTurnCutin && p.canAct()) {
+                        this.showTurnCutin(p);
+                    }
+                    this.suppressTurnCutin = false;
                     if (p.isCpu) {
                         this.runCpuTurn();
                     } else if (p.isOnline) {
@@ -5488,6 +5619,7 @@
             }
 
             renderHand() {
+                this.syncSelection();
                 const viewer = this.players[this.localPlayerIdx] || this.players[this.pIdx];
                 const area = document.getElementById('my-cards');
                 area.innerHTML = '';
@@ -5531,22 +5663,30 @@
 
             selectCard(i) {
                 const p = this.players[this.pIdx];
-                if (!p || !p.isLocal || p.index !== this.localPlayerIdx) return;
-                if (this.isPendingMove) return;
+                const viewer = this.players[this.localPlayerIdx];
+                if (!viewer || !viewer.hand[i]) return;
+                const isMyActiveTurn = Boolean(p && p.isLocal && p.index === this.localPlayerIdx);
+                // 自分の手番の処理中は選択不可。相手の手番中は効果確認のため選択できる
+                if (isMyActiveTurn && this.isPendingMove) return;
                 sound.playSe('select');
                 this.selIdx = (this.selIdx === i) ? null : i;
+                this.selCard = this.selIdx === null ? null : viewer.hand[this.selIdx];
                 this.renderHand();
                 this.updateActionButtons();
             }
 
             cancelSelection() {
-                if (this.isPendingMove) return;
+                const cp = this.players[this.pIdx];
+                const myActive = Boolean(cp && cp.isLocal && cp.index === this.localPlayerIdx);
+                if (myActive && this.isPendingMove) return;
                 this.selIdx = null;
+                this.selCard = null;
                 this.renderHand();
                 this.updateActionButtons();
             }
 
             updateActionButtons() {
+                this.syncSelection();
                 const p = this.players[this.pIdx];
                 const isLocalActiveTurn = Boolean(p && p.isLocal && p.index === this.localPlayerIdx);
                 const useBtn = document.getElementById('use-btn');
@@ -5556,14 +5696,23 @@
 
                 if (!isLocalActiveTurn) {
                     useBtn.disabled = true;
-                    cancelBtn.disabled = true;
                     if (passBtn) passBtn.disabled = true;
                     if (foldBtn) foldBtn.disabled = true;
-                    this.setBanner(`⏳ 現在は <strong>${p.name}</strong> の手番です...`);
+                    // 相手の手番中でも、自分の手札を選んで効果を確認できる（プレイは不可）
+                    const viewer = this.players[this.localPlayerIdx];
+                    const vCard = viewer && this.selIdx !== null ? viewer.hand[this.selIdx] : null;
+                    if (vCard) {
+                        cancelBtn.disabled = false;
+                        const vsk = viewer.getSkill(vCard);
+                        this.setBanner(`${vsk.d}<br><span style="color:#facc15; font-weight:bold;">⏳ ${p.name} の手番中のため、効果の確認のみ可能です</span>`);
+                    } else {
+                        cancelBtn.disabled = true;
+                        this.setBanner(`⏳ 現在は <strong>${p.name}</strong> の手番です...（手札をタップすると効果を確認できます）`);
+                    }
                     return;
                 }
 
-                if (passBtn) passBtn.disabled = this.isPendingMove;
+                if (passBtn) passBtn.disabled = this.isPendingMove || !this.canSkipFor(p);
                 if (foldBtn) foldBtn.disabled = this.isPendingMove;
 
                 if (this.selIdx === null || !p.hand[this.selIdx]) {
@@ -5670,7 +5819,7 @@
                     this.specialDiscountNext[p.index] = 0;
                 }
                 p.cost = Math.max(0, p.cost - effCost);
-                this.selIdx = null;
+                this.clearSelectionFor(p);
 
                 if (p.questStats) {
                     p.questStats.cardsUsed = (p.questStats.cardsUsed || 0) + 1;
@@ -5717,11 +5866,7 @@
 
                 p.syncHandSuitStats();
                 const newlyDoneQuests = p.evaluateQuests();
-                if (newlyDoneQuests.length > 0) {
-                    newlyDoneQuests.forEach(q => {
-                        this.addLog(`🎯 クエスト達成！【${p.name}】${q.title}（+${q.vp} VP獲得！）`);
-                    });
-                }
+                // クエスト達成の通知・ログは evaluateQuests → announceQuests で全員に表示される
 
                 this.render();
                 this.showPlayStage(card, sk, visualResult, () => {
@@ -5980,6 +6125,15 @@
                 this.dispatch({ t: 'pass', pi: p.index, m: `${p.name} が手番を終了しました` });
             }
 
+            /* スキップ：手番を次のプレイヤーに渡すだけ（手番終了にはならず、このターン中にまた手番が回ってくる） */
+            skipTurn() {
+                if (this.isPendingMove || this.specialVictoryWinner) return;
+                const p = this.players[this.pIdx];
+                if (!p.isLocal || p.index !== this.localPlayerIdx) return;
+                if (!this.canSkipFor(p)) return;
+                this.dispatch({ t: 'skip', pi: p.index, m: `${p.name} が手番をスキップしました（次のプレイヤーへ）` });
+            }
+
             foldPlayer() {
                 if (this.isPendingMove || this.specialVictoryWinner) return;
                 const p = this.players[this.pIdx];
@@ -6076,6 +6230,7 @@
             }
 
             finish() {
+                this.gameOverShown = true;
                 this.clearAllTimers();
                 this.players.forEach(p => {
                     p.syncHandSuitStats();
