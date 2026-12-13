@@ -1920,6 +1920,51 @@
         .fold-body { padding: 0 8px 6px; animation: drawBoxIn 0.2s ease-out; }
         .setup-panel .fold-body .setting-row { background: rgba(0,0,0,0.22); }
 
+        /* ===== 選択ウィンドウの色分け ===== */
+        .stage-choice-banner {
+            display: none; width: 100%; text-align: center; font-weight: 900; font-size: 0.95rem;
+            padding: 7px 10px; border-radius: 10px; letter-spacing: 0.5px; color: #fff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+        }
+        .play-stage-combo.choose-own { border-color: #38bdf8; background: radial-gradient(circle at center, rgba(6, 38, 62, 0.96) 0%, rgba(4, 24, 42, 0.9) 100%); box-shadow: 0 0 26px rgba(56,189,248,0.6), 0 16px 40px rgba(0,0,0,0.9); }
+        .play-stage-combo.choose-own .visual-effect-panel { border-color: #38bdf8; background: linear-gradient(180deg, rgba(8, 47, 73, 0.97) 0%, rgba(4, 28, 46, 0.97) 100%); }
+        .play-stage-combo.choose-own .stage-choice-banner, .choose-own-box .stage-choice-banner { background: linear-gradient(90deg, #0369a1, #0ea5e9, #0369a1); border: 1.5px solid #bae6fd; }
+        .choose-own-box { border-color: #38bdf8 !important; background: linear-gradient(180deg, #0c3a5a 0%, #062238 100%) !important; }
+        .play-stage-combo.choose-opp { border-color: #ff5252; background: radial-gradient(circle at center, rgba(70, 8, 8, 0.96) 0%, rgba(40, 4, 4, 0.9) 100%); box-shadow: 0 0 26px rgba(255,82,82,0.6), 0 16px 40px rgba(0,0,0,0.9); }
+        .play-stage-combo.choose-opp .visual-effect-panel { border-color: #ff5252; background: linear-gradient(180deg, rgba(80, 12, 12, 0.97) 0%, rgba(45, 6, 6, 0.97) 100%); }
+        .play-stage-combo.choose-opp .stage-choice-banner { background: linear-gradient(90deg, #991b1b, #ef4444, #991b1b); border: 1.5px solid #fecaca; }
+        .play-stage-combo.choose-grave { border-color: #c084fc; background: radial-gradient(circle at center, rgba(40, 12, 62, 0.96) 0%, rgba(24, 6, 40, 0.9) 100%); }
+        .play-stage-combo.choose-grave .visual-effect-panel { border-color: #c084fc; }
+        .play-stage-combo.choose-grave .stage-choice-banner { background: linear-gradient(90deg, #6b21a8, #a855f7, #6b21a8); border: 1.5px solid #e9d5ff; }
+        .play-stage-combo.choose-own .visual-effect-panel::after, .play-stage-combo.choose-opp .visual-effect-panel::after, .play-stage-combo.choose-grave .visual-effect-panel::after,
+        .play-stage-combo.choose-own .visual-effect-panel::before, .play-stage-combo.choose-opp .visual-effect-panel::before, .play-stage-combo.choose-grave .visual-effect-panel::before { display: none; }
+
+        /* ===== チュートリアル ===== */
+        .tutorial-box { max-width: 520px !important; position: relative; text-align: left; padding: 16px 16px 14px !important; }
+        .tut-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding-right: 70px; }
+        .tut-step { background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%); color: #2b1600; font-weight: 900; font-size: 0.75rem; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+        .tut-title { color: #ffd700; margin: 0; font-size: 1.15rem; }
+        .tut-body { min-height: 300px; max-height: 60dvh; overflow-y: auto; font-size: 0.9rem; line-height: 1.6; color: #fffde7; animation: drawBoxIn 0.25s ease-out; }
+        .tut-body p { margin: 6px 0; }
+        .tut-body b { color: #fde047; }
+        .tut-visual { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+        .tut-visual .tcg-card { width: 78px; height: 114px; padding: 3px; border-width: 2px; }
+        .tut-visual .tcg-cost-orb { min-width: 18px; height: 18px; font-size: 0.66rem; }
+        .tut-visual .tcg-suit-rank { font-size: 0.68rem; padding: 0 3px; }
+        .tut-visual .tcg-footer { font-size: 0.58rem; }
+        .tut-box { background: rgba(0,0,0,0.35); border: 1px solid rgba(229,184,75,0.4); border-radius: 10px; padding: 8px 10px; margin: 8px 0; }
+        .tut-flow { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+        .tut-flow div { background: rgba(0,0,0,0.35); border-left: 4px solid #fde047; border-radius: 6px; padding: 6px 9px; }
+        .tut-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 6px 0; }
+        .tut-table td { border-bottom: 1px solid rgba(255,255,255,0.12); padding: 5px 4px; vertical-align: top; }
+        .tut-table td:first-child { white-space: nowrap; font-weight: 900; color: #7dd3fc; }
+        .tut-dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 8px; }
+        .tut-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; }
+        .tut-dot.active { background: #fde047; box-shadow: 0 0 6px #fde047; }
+        .tut-nav { display: flex; gap: 10px; }
+        .tut-nav .game-btn { flex: 1; }
+        .tut-close { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.4); color: #fff; border-radius: 999px; font-size: 0.74rem; font-weight: 900; padding: 3px 10px; cursor: pointer; }
+
         /* ===== デッキ交換モード ===== */
         .rotation-help {
             font-size: 0.76rem; line-height: 1.5; color: #fffde7; text-align: left;
@@ -2462,6 +2507,7 @@
             <div style="display:flex; flex-direction:column; gap:12px;">
                 <button class="game-btn" style="padding:14px;" onclick="sound.playSe('click'); game.openCpuSetup()">🤖 CPU / ローカル対戦</button>
                 <button class="game-btn blue" style="padding:14px;" onclick="sound.playSe('click'); game.openRoomCodeScreen()">🔐 プライベート対戦（4桁部屋番号）</button>
+                <button class="game-btn green" style="padding:14px;" onclick="sound.playSe('click'); game.openTutorial()">📘 チュートリアル（遊び方）</button>
             </div>
             <button class="game-btn red" style="margin-top:16px; width:100%;" onclick="sound.playSe('cancel'); game.closeBattleModeModal()">タイトルへ戻る</button>
         </div>
@@ -2504,6 +2550,7 @@
                         <option value="undead">アンデット</option>
                         <option value="onmyoji">陰陽師デッキ</option>
                         <option value="diamond">ダイヤ採掘</option>
+                        <option value="detective">探偵</option>
                     </select>
                 </div>
                 <div class="room-code-box">
@@ -2529,25 +2576,29 @@
                         <option value="elf">エルフ</option>
                         <option value="undead">アンデット</option>
                         <option value="onmyoji">陰陽師デッキ</option>
-                        <option value="diamond">ダイヤ採掘</option></select></span>
+                        <option value="diamond">ダイヤ採掘</option>
+                        <option value="detective">探偵</option></select></span>
                         <span class="pref-item" style="font-size:0.74rem;">第2<select class="lobby-pref-sel" data-rank="1" onchange="Lobby.changeMyPrefs()"><option value="standard">スタンダード</option>
                         <option value="magic">マジック</option>
                         <option value="elf">エルフ</option>
                         <option value="undead">アンデット</option>
                         <option value="onmyoji">陰陽師デッキ</option>
-                        <option value="diamond">ダイヤ採掘</option></select></span>
+                        <option value="diamond">ダイヤ採掘</option>
+                        <option value="detective">探偵</option></select></span>
                         <span class="pref-item" style="font-size:0.74rem;">第3<select class="lobby-pref-sel" data-rank="2" onchange="Lobby.changeMyPrefs()"><option value="standard">スタンダード</option>
                         <option value="magic">マジック</option>
                         <option value="elf">エルフ</option>
                         <option value="undead">アンデット</option>
                         <option value="onmyoji">陰陽師デッキ</option>
-                        <option value="diamond">ダイヤ採掘</option></select></span>
+                        <option value="diamond">ダイヤ採掘</option>
+                        <option value="detective">探偵</option></select></span>
                         <span class="pref-item" style="font-size:0.74rem;">第4<select class="lobby-pref-sel" data-rank="3" onchange="Lobby.changeMyPrefs()"><option value="standard">スタンダード</option>
                         <option value="magic">マジック</option>
                         <option value="elf">エルフ</option>
                         <option value="undead">アンデット</option>
                         <option value="onmyoji">陰陽師デッキ</option>
-                        <option value="diamond">ダイヤ採掘</option></select></span>
+                        <option value="diamond">ダイヤ採掘</option>
+                        <option value="detective">探偵</option></select></span>
                     </div>
                     <div style="font-size:0.72rem; color:#a5d6a7; font-weight:normal;">※使うのは人数分の希望まで（3人なら第3希望まで）</div>
                 </div>
@@ -2560,6 +2611,7 @@
                         <option value="undead">アンデット</option>
                         <option value="onmyoji">陰陽師デッキ</option>
                         <option value="diamond">ダイヤ採掘</option>
+                        <option value="detective">探偵</option>
                     </select>
                 </div>
                 <div class="setting-row">
@@ -2604,6 +2656,23 @@
                 名前とデッキを選び、4桁の番号（例: 1234）を入力してください。
             </div>
             <button class="game-btn red" style="width:100%;" onclick="sound.playSe('cancel'); game.backFromRoomScreen()">← タイトル画面へ戻る</button>
+        </div>
+    </div>
+
+    <!-- チュートリアル -->
+    <div id="tutorial-modal" class="modal-overlay" style="z-index:430; position:fixed;">
+        <div class="modal-box tutorial-box">
+            <div class="tut-head">
+                <span id="tut-step" class="tut-step">1 / 9</span>
+                <h3 id="tut-title" class="tut-title">ようこそ</h3>
+            </div>
+            <div id="tut-body" class="tut-body"></div>
+            <div id="tut-dots" class="tut-dots"></div>
+            <div class="tut-nav">
+                <button id="tut-prev" class="game-btn blue" onclick="sound.playSe('cancel'); game.tutorialMove(-1)">‹ 戻る</button>
+                <button id="tut-next" class="game-btn" onclick="sound.playSe('click'); game.tutorialMove(1)">次へ ›</button>
+            </div>
+            <button class="tut-close" onclick="sound.playSe('cancel'); game.closeTutorial()">✕ 閉じる</button>
         </div>
     </div>
 
@@ -2939,7 +3008,8 @@
 
         <!-- 回帰の魔法陣：捨てる手札の選択 -->
         <div id="return-circle-modal" class="modal-overlay" style="z-index:190;">
-            <div class="modal-box" style="max-width:560px;">
+            <div class="modal-box choose-own-box" style="max-width:560px;">
+                <div class="stage-choice-banner" style="display:block;">🫵 <b>自分の手札</b>から捨てるカードを選ぶ</div>
                 <h3 style="color:#38bdf8; margin:0 0 6px;">🌀 回帰の魔法陣</h3>
                 <p style="font-size:0.88rem; color:#fffde7; margin:0 0 6px;">捨てる手札を1枚タップしてください。<br>その後、「回帰の魔法陣」が手札に戻ります。</p>
                 <div id="return-circle-choices" class="choice-cards-row"></div>
@@ -2949,6 +3019,7 @@
         <!-- 使用カード演出ステージ -->
         <div id="play-stage-layer" class="play-stage-layer">
             <div id="play-stage-combo" class="play-stage-combo">
+                <div id="stage-choice-banner" class="stage-choice-banner"></div>
                 <div class="play-stage-main-row">
                     <div id="play-burst-ring" class="play-burst-ring"></div>
                     <div id="played-card-showcase" class="stage-card-holder"></div>
@@ -3417,6 +3488,17 @@
             }
         };
 
+        SPECIAL_CARD_DEFS.evidence = {
+            id: 'evidence',
+            name: '証拠',
+            icon: '🔍',
+            cost: 3,
+            category: 'special',
+            durationPlays: null,
+            allowMultiple: true,
+            desc: '🔍【証拠 / コスト3（スペシャル）】<br>特殊札へ行く（永続・複数枚置ける）。'
+        };
+
         SPECIAL_CARD_DEFS.returnCircle = {
             id: 'returnCircle',
             name: '回帰の魔法陣',
@@ -3477,10 +3559,10 @@
             },
             drainPulse: {
                 name: "魔力搾取",
-                category: 'support',
+                category: 'anti',
                 needsTarget: true,
                 targetBlockMode: 'shield',
-                desc: (cost) => `🟢【魔力搾取 / コスト${cost}（サポート）】<br>相手1人を選び、その残りコストを2減らす。自分の残りコストを1回復する。`
+                desc: (cost) => `🔴【魔力搾取 / コスト${cost}（アンチ）】<br>相手1人を選び、その残りコストを2減らす。自分の残りコストを1回復する。`
             },
             manaSiphon3: {
                 name: "エーテル強奪",
@@ -3508,6 +3590,69 @@
                 name: "骸の供物",
                 category: 'support',
                 desc: (cost) => `🟢【骸の供物 / コスト${cost}（サポート）】<br>山札の上から1枚を捨て札へ送り、残りコストを1回復する。その後、捨て札からカードを2枚まで選び、手札に加える。`
+            },
+            /* --- 探偵デッキ --- */
+            evidence: {
+                name: "証拠",
+                category: 'special',
+                isSpecial: true,
+                specialId: 'evidence',
+                desc: () => SPECIAL_CARD_DEFS.evidence.desc
+            },
+            investigate: {
+                name: "調査",
+                category: 'anti',
+                needsTarget: true,
+                keepTurn: true,
+                targetBlockMode: 'shield',
+                desc: (cost) => `🔴【調査 / コスト${cost}（アンチ）】<br>相手1人を選び、その手札を見る。このカードをプレイしても手番は続く。`
+            },
+            dialogue: {
+                name: "対話",
+                category: 'support',
+                needsTarget: true,
+                keepTurn: true,
+                targetBlockMode: 'shield',
+                desc: (cost) => `🟢【対話 / コスト${cost}（サポート）】<br>相手1人を選び、その手札を見る。このカードと同じ柄のカードが2枚以上ある場合、手札を1枚選んで捨て、特殊札に「証拠」を1枚置く。このカードをプレイしても手番は続く。`
+            },
+            proof: {
+                name: "証明",
+                category: 'anti',
+                needsTarget: true,
+                targetBlockMode: 'shield',
+                desc: (cost) => `🔴【証明 / コスト${cost}（アンチ）】<br>相手1人を選び、その手札を見る。このカードと同じ柄のカードが3枚以上ある場合、その相手の残りコストを0にし、特殊札に「証拠」を2枚置く。`
+            },
+            stakeout: {
+                name: "張り込み",
+                category: 'support',
+                needsTarget: true,
+                keepTurn: true,
+                targetBlockMode: 'shield',
+                desc: (cost) => `🟢【張り込み / コスト${cost}（サポート）】<br>相手1人を選び、その手札を見る。このカードと同じ柄のカードが3枚以上ある場合、特殊札に「証拠」を1枚置き、残りコストを1回復する。このカードをプレイしても手番は続く。`
+            },
+            interrogation: {
+                name: "尋問",
+                category: 'anti',
+                needsTarget: true,
+                targetBlockMode: 'handDestroy',
+                desc: (cost) => `🔴【尋問 / コスト${cost}（アンチ）】<br>相手1人を選び、その手札を見る。このカードと同じ柄のカードがあれば、その中から1枚選んで捨てさせ、特殊札に「証拠」を1枚置き、残りコストを2回復する。`
+            },
+            dragnet: {
+                name: "包囲網",
+                category: 'anti',
+                desc: (cost) => `🔴【包囲網 / コスト${cost}（アンチ）】<br>相手全員の手札を見る。同じ柄のカードが3枚以上ある相手1人につき、特殊札に「証拠」を1枚置き、その相手の残りコストを1減らす。`
+            },
+            truthRevealed: {
+                name: "真相解明",
+                category: 'support',
+                desc: (cost) => `🟢【真相解明 / コスト${cost}（サポート）】<br>自分の特殊札の「証拠」の枚数だけ、残りコストを回復する（最大5）。`
+            },
+            insightEye: {
+                name: "看破の眼",
+                category: 'anti',
+                needsTarget: true,
+                targetBlockMode: 'handDestroy',
+                desc: (cost) => `🔴【看破の眼 / コスト${cost}（アンチ）】<br>相手1人を選び、その手札を見る。このカードと同じ柄のカードがあれば、その中からランダムに1枚捨てさせる。`
             },
             peek: {
                 name: "のぞき見",
@@ -3748,6 +3893,15 @@
                 diamondOreCut: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="#311010"/><polygon points="60,20 80,45 60,70 40,45" fill="#fb7185" stroke="#fff" stroke-width="2"/><line x1="25" y1="22" x2="95" y2="68" stroke="#ffd700" stroke-width="3.5"/></svg>`,
                 diamondWard: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="#0b253d"/><polygon points="60,14 86,32 76,72 44,72 34,32" fill="#0284c7" stroke="#7dd3fc" stroke-width="3"/><polygon points="60,26 73,45 60,64 47,45" fill="#e0f2fe"/></svg>`
             };
+            artMap.evidence = `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="#0b253d"/><rect x="34" y="16" width="44" height="58" rx="4" fill="#fef3c7" stroke="#d6b36a" stroke-width="2"/><path d="M42 30 H70 M42 38 H66 M42 46 H70" stroke="#a16207" stroke-width="2.5"/><circle cx="74" cy="56" r="13" fill="rgba(186,230,253,0.35)" stroke="#38bdf8" stroke-width="4"/><path d="M83 65 L96 78" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/></svg>`;
+            artMap.investigate = `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="#311010"/><circle cx="54" cy="40" r="20" fill="rgba(255,255,255,0.15)" stroke="#fecaca" stroke-width="5"/><path d="M68 54 L90 76" stroke="#fecaca" stroke-width="8" stroke-linecap="round"/><text x="54" y="47" text-anchor="middle" font-size="18" font-weight="900" fill="#fde047">?</text></svg>`;
+            artMap.dialogue = `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="#0d2e1b"/><path d="M18 22 H62 Q68 22 68 28 V46 Q68 52 62 52 H34 L24 62 V52 H18 Q12 52 12 46 V28 Q12 22 18 22 Z" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/><path d="M58 38 H102 Q108 38 108 44 V62 Q108 68 102 68 H96 V78 L86 68 H58 Q52 68 52 62 V44 Q52 38 58 38 Z" fill="#fef9c3" stroke="#fde047" stroke-width="2"/><text x="80" y="59" text-anchor="middle" font-size="14" font-weight="900" fill="#a16207">!?</text></svg>`;
+            artMap.proof = `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="#311010"/><path d="M60 14 L66 30 L84 30 L70 41 L75 58 L60 48 L45 58 L50 41 L36 30 L54 30 Z" fill="#fde047" stroke="#fff" stroke-width="2"/><rect x="30" y="62" width="60" height="14" rx="4" fill="#b91c1c" stroke="#fecaca" stroke-width="2"/><text x="60" y="73" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">Q.E.D.</text></svg>`;
+            artMap.stakeout = `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="#0b1a2e"/><circle cx="92" cy="20" r="9" fill="#fef9c3"/><rect x="16" y="40" width="40" height="34" fill="#1e293b" stroke="#64748b" stroke-width="2"/><rect x="26" y="50" width="10" height="10" fill="#fde047"/><circle cx="76" cy="56" r="9" fill="#4ade80"/><circle cx="96" cy="56" r="9" fill="#4ade80"/><path d="M85 56 H87" stroke="#4ade80" stroke-width="4"/></svg>`;
+            artMap.interrogation = `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="#311010"/><path d="M60 8 L60 22" stroke="#fde047" stroke-width="3"/><path d="M40 22 H80 L70 40 H50 Z" fill="#fde047"/><path d="M38 40 L82 40 L100 88 L20 88 Z" fill="rgba(253,224,71,0.25)"/><circle cx="60" cy="66" r="11" fill="#fecaca"/><text x="60" y="71" text-anchor="middle" font-size="12" font-weight="900" fill="#7f1d1d">!</text></svg>`;
+            artMap.dragnet = `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="#311010"/><g stroke="#fca5a5" stroke-width="1.6" fill="none"><circle cx="60" cy="45" r="34"/><circle cx="60" cy="45" r="22"/><circle cx="60" cy="45" r="10"/><path d="M26 45 H94 M60 11 V79 M36 21 L84 69 M84 21 L36 69"/></g><circle cx="60" cy="45" r="5" fill="#ff5252"/></svg>`;
+            artMap.truthRevealed = `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="#0d2e1b"/><circle cx="60" cy="42" r="26" fill="rgba(253,224,71,0.25)"/><path d="M48 52 Q60 18 72 52 Z" fill="#fde047"/><rect x="52" y="54" width="16" height="8" rx="2" fill="#a3a3a3"/><text x="92" y="28" font-size="14" font-weight="900" fill="#4ade80">+⚡</text></svg>`;
+            artMap.insightEye = `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="#311010"/><circle cx="60" cy="45" r="34" fill="rgba(255,82,82,0.16)"/><path d="M18 45 Q60 8 102 45 Q60 82 18 45 Z" fill="#fff1f2" stroke="#ff5252" stroke-width="3"/><circle cx="60" cy="45" r="15" fill="#b91c1c"/><text x="60" y="51" text-anchor="middle" font-size="16" font-weight="900" fill="#fde047">♠</text><path d="M96 16 L106 8 M100 24 L112 20" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/></svg>`;
             artMap.returnCircle = `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="#0b1f3d"/><circle cx="60" cy="45" r="30" fill="none" stroke="#38bdf8" stroke-width="2.5"/><circle cx="60" cy="45" r="21" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="60,20 81.7,57.5 38.3,57.5" fill="none" stroke="#7dd3fc" stroke-width="1.8"/><polygon points="60,70 38.3,32.5 81.7,32.5" fill="none" stroke="#7dd3fc" stroke-width="1.8"/><path d="M92 30 A36 36 0 0 1 88 68" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/><polygon points="82,66 92,72 92,60" fill="#fde047"/></svg>`;
             return artMap[skillType] || artMap.draw;
         }
@@ -3771,6 +3925,7 @@
                         isSpecial: Boolean(tpl.isSpecial),
                         specialId: tpl.specialId || null,
                         needsTarget: Boolean(tpl.needsTarget),
+                        keepTurn: Boolean(tpl.keepTurn),
                         targetBlockMode: tpl.targetBlockMode || 'shield',
                         d: descText
                     };
@@ -3953,6 +4108,37 @@
                     }
                 }
             ],
+            detective: [
+                {
+                    id: 'det_evidence_7',
+                    title: '🔍証拠×7以上（事件解決）',
+                    summary: '自分の特殊札に「🔍証拠」が7枚以上集まった瞬間に即勝利 (+1 VP)',
+                    sampleCards: [ { s: '🔍', r: '×7', tag: '特殊札:証拠7枚' } ],
+                    check: (hand, player) => Boolean(player) && player.countSpecialCard('evidence') >= 7
+                },
+                {
+                    id: 'det_evidence_5_spade_2',
+                    title: '🔍証拠×5以上 ＆ 手札に♠×2以上',
+                    summary: '自分の特殊札に「🔍証拠」が5枚以上あり、かつ手札に「♠ 2枚以上」で即勝利 (+1 VP)',
+                    sampleCards: [
+                        { s: '🔍', r: '×5', tag: '特殊札:証拠5+' },
+                        { s: '♠', r: 'K', tag: '♠1枚目' },
+                        { s: '♠', r: '8', tag: '♠2枚目' }
+                    ],
+                    check: (hand, player) => Boolean(player) && player.countSpecialCard('evidence') >= 5 && hand.filter(c => c.s === '♠').length >= 2
+                },
+                {
+                    id: 'det_evidence_5_heart_2',
+                    title: '🔍証拠×5以上 ＆ 手札に♥×2以上',
+                    summary: '自分の特殊札に「🔍証拠」が5枚以上あり、かつ手札に「♥ 2枚以上」で即勝利 (+1 VP)',
+                    sampleCards: [
+                        { s: '🔍', r: '×5', tag: '特殊札:証拠5+' },
+                        { s: '♥', r: 'Q', tag: '♥1枚目' },
+                        { s: '♥', r: '9', tag: '♥2枚目' }
+                    ],
+                    check: (hand, player) => Boolean(player) && player.countSpecialCard('evidence') >= 5 && hand.filter(c => c.s === '♥').length >= 2
+                }
+            ],
             diamond: [
                 {
                     id: 'dia_4_plus_heart_1',
@@ -4003,7 +4189,7 @@
                 desc: '対戦中に一度でも、手札5枚の中に♠・♥・♦・♣の4種類の柄をすべて同時に揃える',
                 difficulty: 'medium',
                 diffLabel: '中難度',
-                vp: 1,
+                vp: 0.5,
                 check: (stats) => Boolean(stats.achievedFourSuits),
                 progressText: (stats) => stats.achievedFourSuits ? '達成済！' : '未達成（4柄同時所持）'
             },
@@ -4013,7 +4199,7 @@
                 desc: '対戦中に一度でも、手札に「J」「Q」「K」のうち異なる2種類以上を同時に揃える',
                 difficulty: 'medium',
                 diffLabel: '中難度',
-                vp: 1,
+                vp: 0.5,
                 check: (stats) => Boolean(stats.achievedJqPair),
                 progressText: (stats) => stats.achievedJqPair ? '達成済！' : '未達成（J/Q/K 2種以上）'
             },
@@ -4023,7 +4209,7 @@
                 desc: '対戦中に一度でも同じ数字（ランク）のカード4枚を手札に同時に揃える',
                 difficulty: 'hell',
                 diffLabel: '超難関',
-                vp: 2.5,
+                vp: 2,
                 check: (stats) => Boolean(stats.achievedFourKind),
                 progressText: (stats) => stats.achievedFourKind ? '達成済！' : '未達成（同ランク4枚）'
             },
@@ -4033,7 +4219,7 @@
                 desc: '対戦中に同じ柄で「10・J・Q・K・A」の5枚を手札に同時に揃える',
                 difficulty: 'mythic',
                 diffLabel: '神話級',
-                vp: 3,
+                vp: 2.5,
                 check: (stats) => Boolean(stats.achievedRoyal),
                 progressText: (stats) => stats.achievedRoyal ? '達成済！' : '未達成（同柄10-J-Q-K-A）'
             },
@@ -4043,7 +4229,7 @@
                 desc: '手札5枚の中に♠♥♦♣の全4種類の柄を含み、かつ「A」と「K」の両方を同時に揃える',
                 difficulty: 'mythic',
                 diffLabel: '神話級',
-                vp: 2,
+                vp: 1.5,
                 check: (stats) => Boolean(stats.achievedFourSuitsAK),
                 progressText: (stats) => stats.achievedFourSuitsAK ? '達成済！' : '未達成（4柄＋A＆K）'
             },
@@ -4053,19 +4239,19 @@
                 desc: '対戦中に自分の捨て札（墓地）を累計15枚以上溜める（山札リセット前に到達）',
                 difficulty: 'hard',
                 diffLabel: '難関',
-                vp: 2,
+                vp: 1.5,
                 check: (stats) => (stats.maxDiscardPile || 0) >= 15,
                 progressText: (stats) => `最大 ${Math.min(15, stats.maxDiscardPile || 0)} / 15 枚`
             },
             {
                 id: 'q_cards_used_12',
                 title: '無限連鎖の魔導師',
-                desc: '1回の対戦中に手札のカードを合計12回以上プレイする',
+                desc: '1回の対戦中に手札のカードを合計24回以上プレイする',
                 difficulty: 'hell',
                 diffLabel: '超難関',
-                vp: 2.5,
-                check: (stats) => (stats.cardsUsed || 0) >= 12,
-                progressText: (stats) => `${Math.min(12, stats.cardsUsed || 0)} / 12 回`
+                vp: 2,
+                check: (stats) => (stats.cardsUsed || 0) >= 24,
+                progressText: (stats) => `${Math.min(24, stats.cardsUsed || 0)} / 24 回`
             },
             {
                 id: 'q_anti_7',
@@ -4073,7 +4259,7 @@
                 desc: '1回の対戦中に「ANTI（アンチ）」カテゴリのカードを合計7回以上プレイする',
                 difficulty: 'hell',
                 diffLabel: '超難関',
-                vp: 2.5,
+                vp: 2,
                 check: (stats) => (stats.antiUsed || 0) >= 7,
                 progressText: (stats) => `${Math.min(7, stats.antiUsed || 0)} / 7 回`
             },
@@ -4083,9 +4269,39 @@
                 desc: '対戦中に一度でも手札5枚すべてを「♠（スペード）」で揃える',
                 difficulty: 'hell',
                 diffLabel: '超難関',
-                vp: 2.5,
+                vp: 2,
                 check: (stats) => (stats.maxSpadesInHand || 0) >= 5,
                 progressText: (stats) => `最大 ${Math.min(5, stats.maxSpadesInHand || 0)} / 5 枚`
+            },
+            {
+                id: 'q_flush_5_hearts',
+                title: '紅蓮のハート染',
+                desc: '対戦中に一度でも手札5枚すべてを「♥（ハート）」で揃える',
+                difficulty: 'hell',
+                diffLabel: '超難関',
+                vp: 2,
+                check: (stats) => (stats.maxHeartsInHand || 0) >= 5,
+                progressText: (stats) => `最大 ${Math.min(5, stats.maxHeartsInHand || 0)} / 5 枚`
+            },
+            {
+                id: 'q_flush_5_diamonds',
+                title: '煌輝のダイヤ染',
+                desc: '対戦中に一度でも手札5枚すべてを「♦（ダイヤ）」で揃える',
+                difficulty: 'hell',
+                diffLabel: '超難関',
+                vp: 2,
+                check: (stats) => (stats.maxDiamondsInHand || 0) >= 5,
+                progressText: (stats) => `最大 ${Math.min(5, stats.maxDiamondsInHand || 0)} / 5 枚`
+            },
+            {
+                id: 'q_flush_5_clubs',
+                title: '深緑のクラブ染',
+                desc: '対戦中に一度でも手札5枚すべてを「♣（クラブ）」で揃える',
+                difficulty: 'hell',
+                diffLabel: '超難関',
+                vp: 2,
+                check: (stats) => (stats.maxClubsInHand || 0) >= 5,
+                progressText: (stats) => `最大 ${Math.min(5, stats.maxClubsInHand || 0)} / 5 枚`
             },
             {
                 id: 'q_zero_cost_finish_3',
@@ -4093,7 +4309,7 @@
                 desc: 'カードをプレイして残りコストを「0」にする瞬間を対戦中に3回作る',
                 difficulty: 'hard',
                 diffLabel: '難関',
-                vp: 1.5,
+                vp: 1,
                 check: (stats) => (stats.zeroCostHits || 0) >= 3,
                 progressText: (stats) => `${Math.min(3, stats.zeroCostHits || 0)} / 3 回`
             },
@@ -4103,7 +4319,7 @@
                 desc: '1回の対戦中に「SPECIAL（スペシャル）」カテゴリのカードを合計5回以上プレイする',
                 difficulty: 'hard',
                 diffLabel: '難関',
-                vp: 2,
+                vp: 1.5,
                 check: (stats) => (stats.specialUsed || 0) >= 5,
                 progressText: (stats) => `${Math.min(5, stats.specialUsed || 0)} / 5 回`
             },
@@ -4113,7 +4329,7 @@
                 desc: '1回の対戦中にカード効果などで山札から累計15枚以上引く',
                 difficulty: 'hard',
                 diffLabel: '難関',
-                vp: 2,
+                vp: 1.5,
                 check: (stats) => (stats.cardsDrawn || 0) >= 15,
                 progressText: (stats) => `${Math.min(15, stats.cardsDrawn || 0)} / 15 枚`
             },
@@ -4124,7 +4340,7 @@
                 desc: '【陰陽師デッキ限定】「青龍・朱雀・白虎・玄武」の4種類すべてを特殊札へ配置する',
                 difficulty: 'mythic',
                 diffLabel: '神話級',
-                vp: 3,
+                vp: 2.5,
                 check: (stats) => Boolean(stats.achievedAllFourGods),
                 progressText: (stats) => stats.achievedAllFourGods ? '達成済！' : '未達成（四神4種配置）'
             }
@@ -4138,9 +4354,12 @@
             q_royal_straight_flush: { bg: '#341243', main: '10JQKA', size: 18, color: '#fde047' },
             q_all_suits_ace_king: { bg: '#24103d', main: '🏰', sub: 'A＆K＋4柄', color: '#e9d5ff' },
             q_graveyard_15: { bg: '#1d1030', main: '🪦', sub: '15枚', color: '#c4b5fd' },
-            q_cards_used_12: { bg: '#231245', main: '🔁', sub: '×12', color: '#a5f3fc' },
+            q_cards_used_12: { bg: '#231245', main: '🔁', sub: '×24', color: '#a5f3fc' },
             q_anti_7: { bg: '#3a0f2a', main: '💥', sub: 'ANTI×7', color: '#fca5a5' },
             q_flush_5_spades: { bg: '#170d2b', main: '♠♠♠♠♠', size: 18, color: '#e2e8f0' },
+            q_flush_5_hearts: { bg: '#3a0d22', main: '♥♥♥♥♥', size: 18, color: '#fda4af' },
+            q_flush_5_diamonds: { bg: '#2a1240', main: '♦♦♦♦♦', size: 18, color: '#fdba74' },
+            q_flush_5_clubs: { bg: '#0f2a1c', main: '♣♣♣♣♣', size: 18, color: '#86efac' },
             q_zero_cost_finish_3: { bg: '#1e1238', main: '⚡0', size: 26, sub: '×3', color: '#7dd3fc' },
             q_special_5: { bg: '#141a45', main: '✨', sub: 'SPECIAL×5', color: '#bae6fd' },
             q_draw_15: { bg: '#20123f', main: '📜', sub: 'DRAW×15', color: '#bbf7d0' },
@@ -4205,7 +4424,8 @@
                     { ranks: ['3', '4'], cost: 3, type: 'drainPulse' },
                     { ranks: ['5', '6'], cost: 4, type: 'shield' },
                     { ranks: ['7', '8'], cost: 3, type: 'salvage' },
-                    { ranks: ['9', '10'], cost: 6, type: 'destroy' },
+                    { ranks: ['9'], cost: 6, type: 'destroy' },
+                    { ranks: ['10'], cost: 4, type: 'insightEye' },
                     { ranks: ['J', 'Q'], cost: 6, type: 'discardDraw2' },
                     { ranks: ['K'], cost: 5, type: 'fortune' }
                 ])
@@ -4344,6 +4564,27 @@
                     { ranks: ['J'], cost: 3, type: 'diamondBrilliantDraw' },
                     { ranks: ['Q'], cost: 6, type: 'diamondOreCut' },
                     { ranks: ['K'], cost: 4, type: 'diamondWard' }
+                ])
+            },
+            detective: {
+                name: "探偵",
+                fullName: "探偵デッキ",
+                specialVictorySummary: VICTORY_CONDITION_TABLES.detective[0].summary,
+                checkSpecialVictory(hand, player) {
+                    const rule = player && player.assignedVictoryRule
+                        ? player.assignedVictoryRule
+                        : VICTORY_CONDITION_TABLES.detective[0];
+                    return rule.check(hand, player);
+                },
+                skills: buildSkillMap([
+                    { ranks: ['A', '2'], cost: 3, type: 'evidence' },
+                    { ranks: ['3', '4'], cost: 1, type: 'investigate' },
+                    { ranks: ['5', '6'], cost: 3, type: 'dialogue' },
+                    { ranks: ['7', '8'], cost: 2, type: 'stakeout' },
+                    { ranks: ['9', 'Q'], cost: 4, type: 'interrogation' },
+                    { ranks: ['10'], cost: 5, type: 'dragnet' },
+                    { ranks: ['J'], cost: 5, type: 'proof' },
+                    { ranks: ['K'], cost: 6, type: 'truthRevealed' }
                 ])
             }
         };
@@ -4499,6 +4740,9 @@
                     zeroCostHits: 0,
                     maxDiscardPile: 0,
                     maxSpadesInHand: 0,
+                    maxHeartsInHand: 0,
+                    maxDiamondsInHand: 0,
+                    maxClubsInHand: 0,
                     achievedFourKind: false,
                     achievedRoyal: false,
                     achievedFourSuits: false,
@@ -4513,6 +4757,9 @@
             syncHandSuitStats() {
                 const spades = this.hand.filter(c => c.s === '♠').length;
                 this.questStats.maxSpadesInHand = Math.max(this.questStats.maxSpadesInHand || 0, spades);
+                this.questStats.maxHeartsInHand = Math.max(this.questStats.maxHeartsInHand || 0, this.hand.filter(c => c.s === '♥').length);
+                this.questStats.maxDiamondsInHand = Math.max(this.questStats.maxDiamondsInHand || 0, this.hand.filter(c => c.s === '♦').length);
+                this.questStats.maxClubsInHand = Math.max(this.questStats.maxClubsInHand || 0, this.hand.filter(c => c.s === '♣').length);
                 this.questStats.maxDiscardPile = Math.max(this.questStats.maxDiscardPile || 0, this.discardPile.length);
 
                 const rankCounts = {};
@@ -5496,6 +5743,210 @@
             },
             returnCircle(game, actor, usedCard) {
                 return game.applySpecialCardState(actor, SPECIAL_CARD_DEFS.returnCircle, usedCard);
+            },
+            /* ===== 探偵デッキ ===== */
+            evidence(game, actor, usedCard) {
+                return game.applySpecialCardState(actor, SPECIAL_CARD_DEFS.evidence, usedCard);
+            },
+            /* 相手の手札を見せる表示（見られるのは使った本人だけ） */
+            detectiveHandView(game, actor, opp, suit) {
+                const isLocalActor = actor.isLocal && actor.index === game.localPlayerIdx;
+                if (!isLocalActor) return `<div style="font-size:0.84rem; color:#fca5a5;">🔒 ${opp.name} の手札の内容は非公開です</div>`;
+                if (!opp.hand.length) return `<div style="font-size:0.84rem; color:#ccc;">手札はありません</div>`;
+                return opp.hand.map(c => renderVisualMiniCardHtml(c, 'peek', suit && c.s === suit ? `🔍 ${suit}一致` : '👁️ 確認')).join('');
+            },
+            maxSuitCount(hand) {
+                const cnt = {};
+                hand.forEach(c => { if (SUITS.includes(c.s)) cnt[c.s] = (cnt[c.s] || 0) + 1; });
+                let best = 0, bestSuit = '';
+                Object.entries(cnt).forEach(([k, v]) => { if (v > best) { best = v; bestSuit = k; } });
+                return { count: best, suit: bestSuit };
+            },
+            evidenceTile(total, add) {
+                return `<div class="visual-mini-card drawn-fx" style="border-color:#38bdf8; background:#0b253d; color:#fff; justify-content:center; align-items:center;"><div style="font-size:1.6rem;">🔍</div><div class="vm-tag">証拠+${add}(計${total})</div></div>`;
+            },
+            investigate(game, actor, _card, targetIdx, skill) {
+                const opp = game.players[targetIdx];
+                game.addLog(`${actor.name} が【${skill.n}】で ${opp.name} の手札を調査`);
+                return {
+                    headline: `<span style="color:#ff5252;">🔍 ${opp.name} の手札を調査！</span>`,
+                    cardsHtml: SKILL_HANDLERS.detectiveHandView(game, actor, opp, null)
+                };
+            },
+            dialogue(game, actor, card, targetIdx, skill) {
+                const opp = game.players[targetIdx];
+                const matches = opp.hand.filter(c => c.s === card.s).length;
+                const view = SKILL_HANDLERS.detectiveHandView(game, actor, opp, card.s);
+                if (matches < 2) {
+                    game.addLog(`${actor.name} が【${skill.n}】で ${opp.name} の手札を確認（${card.s}は${matches}枚）`);
+                    return {
+                        headline: `<span style="color:#9ca3af;">💬 対話：${opp.name} の手札の ${card.s} は ${matches}枚…推理は外れた</span>`,
+                        cardsHtml: view
+                    };
+                }
+                game.addLog(`${actor.name} が【${skill.n}】で ${opp.name} の ${card.s} を${matches}枚見抜いた！`);
+                const res = SKILL_HANDLERS.discardThen(game, actor, '対話', 1, (g, a) => {
+                    const total = g.addEvidence(a, 1);
+                    return {
+                        headline: `<span style="color:#4ade80;">💬 対話：${card.s}×${matches}枚を見抜いた！証拠を1枚獲得</span>`,
+                        cardsHtml: SKILL_HANDLERS.evidenceTile(total, 1)
+                    };
+                });
+                if (res.requireChoice) {
+                    res.headline = `<span style="color:#4ade80;">💬 ${opp.name} の手札に ${card.s} が${matches}枚！</span><br>` + res.headline;
+                }
+                return res;
+            },
+            proof(game, actor, card, targetIdx, skill) {
+                const opp = game.players[targetIdx];
+                const matches = opp.hand.filter(c => c.s === card.s).length;
+                const view = SKILL_HANDLERS.detectiveHandView(game, actor, opp, card.s);
+                if (matches < 3) {
+                    game.addLog(`${actor.name} が【${skill.n}】で ${opp.name} の手札を確認（${card.s}は${matches}枚）`);
+                    return {
+                        headline: `<span style="color:#9ca3af;">📜 証明：${opp.name} の手札の ${card.s} は ${matches}枚…証明できなかった</span>`,
+                        cardsHtml: view
+                    };
+                }
+                let costNote = '';
+                if (opp.hasSpecialCard('diamondWard')) {
+                    costNote = '（ダイヤの結界でコスト減少は防がれた）';
+                } else {
+                    const lost = opp.cost;
+                    opp.cost = 0;
+                    game.triggerCostDefenseIfNeeded(opp, lost);
+                }
+                const total = game.addEvidence(actor, 2);
+                game.addLog(`${actor.name} が【${skill.n}】で ${opp.name} を論破！残りコスト0＆証拠+2${costNote}`);
+                return {
+                    headline: `<span style="color:#ff5252;">📜 証明成功！ ${opp.name} の ${card.s}×${matches}枚を暴いた → 残りコスト ${opp.cost}${costNote}</span>`,
+                    cardsHtml: view + SKILL_HANDLERS.evidenceTile(total, 2)
+                };
+            },
+            stakeout(game, actor, card, targetIdx, skill) {
+                const opp = game.players[targetIdx];
+                const matches = opp.hand.filter(c => c.s === card.s).length;
+                const view = SKILL_HANDLERS.detectiveHandView(game, actor, opp, card.s);
+                if (matches < 3) {
+                    game.addLog(`${actor.name} が【${skill.n}】で ${opp.name} の手札を確認（${card.s}は${matches}枚）`);
+                    return {
+                        headline: `<span style="color:#9ca3af;">🌙 張り込み：${opp.name} の ${card.s} は ${matches}枚…目立った動きはなかった</span>`,
+                        cardsHtml: view
+                    };
+                }
+                const total = game.addEvidence(actor, 1);
+                actor.cost = Math.min(actor.maxCost, actor.cost + 1);
+                game.addLog(`${actor.name} が【${skill.n}】で ${opp.name} の ${card.s}×${matches}枚を発見！証拠+1・コスト+1`);
+                return {
+                    headline: `<span style="color:#4ade80;">🌙 張り込み成功！ ${opp.name} の ${card.s}×${matches}枚を発見 → 証拠+1・コスト+1</span>`,
+                    cardsHtml: view + SKILL_HANDLERS.evidenceTile(total, 1)
+                };
+            },
+            interrogation(game, actor, card, targetIdx, skill) {
+                const opp = game.players[targetIdx];
+                if (opp.isProtectedFromHandDestroy()) {
+                    return {
+                        headline: `<span style="color:#38bdf8;">🛡️ ${opp.name} は保護中のため尋問できない！</span>`,
+                        cardsHtml: `<div style="font-size:0.86rem; color:#bae6fd;">効果はブロックされました</div>`
+                    };
+                }
+                const idxs = [];
+                opp.hand.forEach((c, i) => { if (c.s === card.s) idxs.push(i); });
+                if (idxs.length === 0) {
+                    game.addLog(`${actor.name} が【${skill.n}】で ${opp.name} を尋問（${card.s}なし）`);
+                    return {
+                        headline: `<span style="color:#9ca3af;">🔦 尋問：${opp.name} の手札に ${card.s} はなかった</span>`,
+                        cardsHtml: SKILL_HANDLERS.detectiveHandView(game, actor, opp, card.s)
+                    };
+                }
+                // 同じ柄があれば：証拠+1・コスト+2（捨てさせるカードはこのあと選ぶ）
+                const total = game.addEvidence(actor, 1);
+                actor.cost = Math.min(actor.maxCost, actor.cost + 2);
+                const bonus = `（証拠+1・コスト+2）`;
+                if (actor.isCpu) {
+                    const pick = idxs[Math.floor(rnd() * idxs.length)];
+                    const dropped = opp.hand.splice(pick, 1)[0];
+                    opp.discard(dropped);
+                    game.addLog(`${actor.name} が【${skill.n}】で ${opp.name} の ${dropped.s}${dropped.r} を捨てさせた${bonus}`);
+                    return {
+                        headline: `<span style="color:#ff5252;">🔦 尋問成功：${opp.name} の ${card.s} を1枚捨てさせた（5枚まで補充）${bonus}</span>`,
+                        cardsHtml: renderVisualMiniCardHtml(dropped, 'destroy', '💥 破棄') + SKILL_HANDLERS.evidenceTile(total, 1)
+                    };
+                }
+                game.addLog(`${actor.name} が【${skill.n}】で ${opp.name} を尋問中${bonus}`);
+                game.pendingInteractiveDiscard = { targetIdx, used: false };
+                return {
+                    headline: `<span style="color:#ff5252;">🔦 尋問成功${bonus}！ ${opp.name} の ${card.s} から捨てさせるカードを1枚選んでください</span>`,
+                    cardsHtml: idxs.map(i => `
+                        <div class="selectable-hand-choice" onclick="game.pick('resolveVerdantDiscard', ${targetIdx}, ${i})">
+                            ${renderChoiceCardHtml(opp.hand[i], opp.getSkill(opp.hand[i]), '🗑️ 捨てさせる')}
+                        </div>`).join(''),
+                    requireChoice: true,
+                    deferRefill: true
+                };
+            },
+            dragnet(game, actor, _card, _targetIdx, skill) {
+                const isLocalActor = actor.isLocal && actor.index === game.localPlayerIdx;
+                let added = 0;
+                const lines = [];
+                game.players.forEach(opp => {
+                    if (opp === actor) return;
+                    const m = SKILL_HANDLERS.maxSuitCount(opp.hand);
+                    if (m.count >= 3) {
+                        added += 1;
+                        let note = '';
+                        if (opp.hasSpecialCard('diamondWard')) note = '（結界で防御）';
+                        else if (opp.cost > 0) { opp.cost -= 1; game.triggerCostDefenseIfNeeded(opp, 1); note = '・コスト-1'; }
+                        lines.push(`<div>🎯 ${opp.name}：${isLocalActor ? `${m.suit}×${m.count}枚` : '同じ柄3枚以上'} → 証拠+1${note}</div>`);
+                    } else {
+                        lines.push(`<div style="color:#9ca3af;">・${opp.name}：該当なし</div>`);
+                    }
+                });
+                const total = added > 0 ? game.addEvidence(actor, added) : actor.countSpecialCard('evidence');
+                game.addLog(`${actor.name} が【${skill.n}】で証拠を${added}枚獲得`);
+                return {
+                    headline: `<span style="color:#ff5252;">🕸️ 包囲網：証拠を${added}枚獲得！</span>`,
+                    cardsHtml: `<div style="font-size:0.84rem; text-align:left; line-height:1.6; width:100%;">${lines.join('')}</div>` + (added > 0 ? SKILL_HANDLERS.evidenceTile(total, added) : '')
+                };
+            },
+            truthRevealed(game, actor, _card, _targetIdx, skill) {
+                const n = actor.countSpecialCard('evidence');
+                const gain = Math.min(5, n);
+                actor.cost = Math.min(actor.maxCost, actor.cost + gain);
+                game.addLog(`${actor.name} が【${skill.n}】で証拠${n}枚分、コスト+${gain}`);
+                return {
+                    headline: `<span style="color:#4ade80;">💡 真相解明：証拠${n}枚 → 残りコスト +${gain}</span>`,
+                    cardsHtml: `<div style="font-size:1.2rem; font-weight:900; color:#7dd3fc;">⚡ +${gain} COST</div>`
+                };
+            },
+            insightEye(game, actor, card, targetIdx, skill) {
+                const opp = game.players[targetIdx];
+                if (opp.isProtectedFromHandDestroy()) {
+                    return {
+                        headline: `<span style="color:#38bdf8;">🛡️ ${opp.name} は保護中のため効果がない！</span>`,
+                        cardsHtml: `<div style="font-size:0.86rem; color:#bae6fd;">看破の眼はブロックされました</div>`
+                    };
+                }
+                const isLocalActor = actor.isLocal && actor.index === game.localPlayerIdx;
+                const seen = opp.hand.slice();
+                const matches = opp.hand.filter(c => c.s === card.s);
+                let dropped = null;
+                if (matches.length > 0) {
+                    dropped = matches[Math.floor(rnd() * matches.length)];
+                    opp.hand.splice(opp.hand.indexOf(dropped), 1);
+                    opp.discard(dropped);
+                }
+                game.addLog(`${actor.name} が【${skill.n}】で ${opp.name} の手札を確認${dropped ? `し、${card.s}のカード（${dropped.s}${dropped.r}）を捨てさせた` : `（${card.s}のカードはなし）`}`);
+                const head = dropped
+                    ? `👁️ ${opp.name} の手札を看破！ ${card.s} のカードを1枚捨てさせた（5枚まで補充）`
+                    : `👁️ ${opp.name} の手札を看破！ ${card.s} のカードはなかった`;
+                const handView = isLocalActor
+                    ? seen.map(c => c === dropped ? renderVisualMiniCardHtml(c, 'destroy', '💥 破棄') : renderVisualMiniCardHtml(c, 'peek', c.s === card.s ? '👁️ 同じ柄' : '👁️ 確認')).join('')
+                    : (dropped ? renderVisualMiniCardHtml(dropped, 'destroy', '💥 破棄') : `<div style="font-size:0.84rem; color:#fca5a5;">🔒 確認した手札の内容は非公開です</div>`);
+                return {
+                    headline: `<span style="color:#ff5252;">${head}</span>`,
+                    cardsHtml: handView
+                };
             }
         };
 
@@ -5561,6 +6012,108 @@
                 this.hideAllScreens();
                 document.getElementById('scr-title').classList.add('active');
             }
+            /* ===== チュートリアル ===== */
+            getTutorialPages() {
+                const c = (deck, s, r) => {
+                    const card = { s, r, v: VALUES[r], deck };
+                    return renderTcgCardHtml(card, skillForCard(card));
+                };
+                return [
+                    { title: '🃏 タクティカルポーカーへようこそ', html: `
+                        <p>カードの<b>能力</b>を使って手札を入れ替えたり相手を妨害したりしながら、最後に<b>一番強いポーカーの役</b>を作るゲームです。</p>
+                        <div class="tut-visual">${c('standard', '♠', 'A')}${c('standard', '♥', 'J')}${c('magic', '♦', '3')}${c('detective', '♣', '9')}</div>
+                        <p>各カードには「柄・数字」と「能力（コスト付き）」の両方があります。<br>役に使いたいカードは残し、いらないカードは能力として使い切るのがコツです。</p>
+                        <div class="tut-box">🎯 勝ち方は3つ：<b>最後の手札の役</b>・<b>クエスト達成</b>・<b>特殊勝利</b>。獲得した勝利ポイント（VP）の合計で順位が決まります。</div>` },
+                    { title: '🔁 ターンと手番の流れ', html: `
+                        <div class="tut-flow">
+                            <div>① ターン開始：全員の<b>残りコストが10に回復</b>し、手札が<b>5枚</b>まで補充されます</div>
+                            <div>② 自分の手番では、次のどれかを行います<br>　・<b>プレイ</b>：カードを1枚使う（使ったら次の人へ）<br>　・<b>スキップ</b>：何もせず次の人へ（このターン中にまた手番が来る）<br>　・<b>手番終了</b>：このターンはもう行動しない</div>
+                            <div>③ 全員が手番終了（またはコスト切れ）になるとターン終了</div>
+                            <div>④ 最終ターンが終わると手札を5枚にそろえ、<b>役の強さ</b>で順位を決めます</div>
+                        </div>
+                        <p style="font-size:0.8rem; color:#a5d6a7;">カードを使うと手札は自動で5枚まで補充されます。</p>` },
+                    { title: '⚡ コストとカードの種類', html: `
+                        <p>カード左上の青い丸が<b>コスト</b>です。残りコストが足りないカードは使えません。</p>
+                        <div class="tut-visual">${c('standard', '♠', 'A')}${c('standard', '♠', '9')}${c('standard', '♠', '5')}</div>
+                        <table class="tut-table">
+                            <tr><td>🟢 サポート</td><td>自分を強化（手札入れ替え・コスト回復など）</td></tr>
+                            <tr><td>🔴 アンチ</td><td>相手を妨害（手札破壊・コストを奪うなど）</td></tr>
+                            <tr><td>🔵 スペシャル</td><td>使うと「特殊札」に置かれ、置いている間ずっと効果が続く</td></tr>
+                        </table>` },
+                    { title: '🔵 特殊札', html: `
+                        <p>スペシャルカードは使うと自分の<b>特殊札</b>に置かれます。シールド（相手から選ばれない）・森・証拠などがあり、デッキの戦術や特殊勝利の鍵になります。</p>
+                        <div class="tut-visual">${c('standard', '♦', '5')}${c('elf', '♣', 'A')}${c('detective', '♥', 'A')}</div>
+                        <p>自分や相手の<b>捨て札ボタン</b>をタップすると、捨て札・特殊札・特殊勝利条件を確認できます。</p>` },
+                    { title: '🏆 勝利ポイント（VP）', html: `
+                        <table class="tut-table">
+                            <tr><td>手札の役</td><td>最終ターン後、役の強さで <b>1位 +3VP / 2位 +2VP / 3位 +1VP</b></td></tr>
+                            <tr><td>クエスト</td><td>対戦開始時に3つ配られ、達成するたびに <b>+0.5〜2.5VP</b></td></tr>
+                            <tr><td>特殊勝利</td><td>条件を満たして宣言すると <b>+1VP</b>、その場でゲーム終了</td></tr>
+                        </table>
+                        <div class="tut-box">役の強さ：ストレートフラッシュ ＞ フォーカード ＞ フルハウス ＞ フラッシュ ＞ ストレート ＞ スリーカード ＞ ツーペア ＞ ワンペア ＞ ハイカード</div>
+                        <p style="font-size:0.8rem; color:#a5d6a7;">特殊勝利でゲームが終わった場合、手札の役のポイントは入りません。</p>` },
+                    { title: '🌟 特殊勝利', html: `
+                        <p>デッキごとに特殊勝利の条件があり、対戦開始時に<b>候補の中から1つ</b>がランダムで決まります。</p>
+                        <div class="tut-box">例（探偵デッキ）：特殊札に「🔍証拠」が5枚以上 ＆ 手札に♠が2枚以上</div>
+                        <p>条件を満たすと確認ウィンドウが出ます。<b>5秒以内に「特殊勝利する」</b>を押すと勝利！見送ることもできます。</p>
+                        <p>自分の条件は、開始時のお知らせか、捨て札ボタン →「勝利条件」タブで確認できます。</p>` },
+                    { title: '🎯 クエスト', html: `
+                        <p>対戦開始時に3つのクエストが配られます。「4種類の柄を同時に持つ」「カードを24回プレイする」などの目標を達成するとVPがもらえます。</p>
+                        <div class="tut-visual">${renderQuestCardHtml(QUEST_POOL[0], { mini: true })}${renderQuestCardHtml(QUEST_POOL[1], { mini: true })}</div>
+                        <p>画面上部の<b>🎯 クエスト</b>ボタンで進み具合を確認できます。対戦設定で「クエストなし」にもできます。</p>` },
+                    { title: '🗂️ デッキと対戦モード', html: `
+                        <p>デッキは${Object.keys(DECKS).length}種類。同じトランプでもデッキによって能力がまったく違います。</p>
+                        <table class="tut-table">
+                            ${Object.keys(DECKS).map(k => `<tr><td>${DECKS[k].name}</td><td>${({ standard: '基本のバランス型', magic: 'コストの奪い合い', elf: '「森」を集めて強化', undead: '墓地（捨て札）を活用', onmyoji: '四神を特殊札にそろえる', diamond: '山札を♦で固める', detective: '相手の手札を読んで証拠を集める' })[k] || ''}</td></tr>`).join('')}
+                        </table>
+                        <div class="tut-box">🔁 <b>デッキ交換モード</b>：人数分の回数だけ対戦し、毎回デッキが時計回りに移ります。最後に合計VPで総合順位を決めます。</div>` },
+                    { title: '🚀 さっそく遊んでみよう', html: `
+                        <div class="tut-flow">
+                            <div>まずは <b>🤖 CPU / ローカル対戦</b> で練習してみましょう</div>
+                            <div>カードをタップすると、効果の説明が画面中央に表示されます（相手の手番中でも確認できます）</div>
+                            <div>カード一覧メニューの <b>カードリスト</b> で全カードの効果、<b>デッキリスト</b> で各デッキの中身と特殊勝利条件を確認できます</div>
+                            <div>友達とは <b>🔐 プライベート対戦</b> で4桁の部屋番号を共有して遊べます</div>
+                        </div>
+                        <p style="text-align:center; font-weight:900; color:#ffd700; font-size:1rem;">Good luck! 🍀</p>` }
+                ];
+            }
+            openTutorial() {
+                this.closeBattleModeModal();
+                this.tutorialPage = 0;
+                this.renderTutorial();
+                document.getElementById('tutorial-modal').classList.add('active');
+            }
+            closeTutorial() {
+                document.getElementById('tutorial-modal').classList.remove('active');
+            }
+            tutorialMove(d) {
+                const pages = this.getTutorialPages();
+                const next = this.tutorialPage + d;
+                if (next >= pages.length) { this.closeTutorial(); return; }
+                if (next < 0) return;
+                this.tutorialPage = next;
+                this.renderTutorial();
+            }
+            tutorialGo(i) {
+                this.tutorialPage = i;
+                sound.playSe('select');
+                this.renderTutorial();
+            }
+            renderTutorial() {
+                const pages = this.getTutorialPages();
+                const i = this.tutorialPage || 0;
+                const pg = pages[i];
+                document.getElementById('tut-step').innerText = `${i + 1} / ${pages.length}`;
+                document.getElementById('tut-title').innerText = pg.title;
+                const body = document.getElementById('tut-body');
+                body.innerHTML = pg.html;
+                body.style.animation = 'none'; void body.offsetWidth; body.style.animation = '';
+                body.scrollTop = 0;
+                document.getElementById('tut-dots').innerHTML = pages.map((_, k) => `<span class="tut-dot ${k === i ? 'active' : ''}" onclick="game.tutorialGo(${k})"></span>`).join('');
+                document.getElementById('tut-prev').disabled = i === 0;
+                document.getElementById('tut-next').innerText = i === pages.length - 1 ? '閉じる ✓' : '次へ ›';
+            }
+
             openBattleModeModal() {
                 document.getElementById('battle-mode-modal').classList.add('active');
             }
@@ -5980,6 +6533,7 @@
                                     <option value="undead" ${currentDeck === 'undead' ? 'selected' : ''}>アンデット</option>
                                     <option value="onmyoji" ${currentDeck === 'onmyoji' ? 'selected' : ''}>陰陽師デッキ</option>
                                     <option value="diamond" ${currentDeck === 'diamond' ? 'selected' : ''}>ダイヤ採掘</option>
+                                    <option value="detective" ${currentDeck === 'detective' ? 'selected' : ''}>探偵</option>
                                 </select>
                             </div>
                         </div>
@@ -7063,6 +7617,18 @@
                 }
             }
 
+            /* 探偵デッキ：特殊札に「証拠」を置く（戻り値は合計枚数） */
+            addEvidence(actor, n) {
+                for (let i = 0; i < n; i++) {
+                    actor.specialCards.push({
+                        ...SPECIAL_CARD_DEFS.evidence,
+                        remainingPlays: null,
+                        sourceCard: { s: '🔍', r: '証拠', v: 0, isSpecialOrigin: true, specialId: 'evidence' }
+                    });
+                }
+                return actor.countSpecialCard('evidence');
+            }
+
             applySpecialCardState(actor, specialDef, usedCard) {
                 const alreadyActive = actor.hasSpecialCard(specialDef.id);
                 if (alreadyActive && !specialDef.allowMultiple) {
@@ -7338,6 +7904,7 @@
                 this.updateQuestStatusButton();
                 this.renderHand();
                 this.updateActionButtons();
+                if (document.getElementById('play-stage-layer').classList.contains('active')) this.updateStageChoiceStyle();
                 // 画面切り替え（手番交代の通知など）が済んでからドロー演出を判定する
                 clearTimeout(this.drawFxCheckTimer);
                 this.drawFxCheckTimer = setTimeout(() => {
@@ -7792,6 +8359,12 @@
                             p.isDone = true;
                             this.queueSeatFx(p.index, 'nocost');
                             this.addLog(`${p.name} はプレイできるカードがないため手番終了状態になりました`);
+                        } else if (sk.keepTurn) {
+                            // 「手番が続く」カード：次のプレイヤーへ回さず、同じプレイヤーの手番を続ける
+                            this.suppressTurnCutin = true;
+                            this.addLog(`🔁 【${sk.n}】の効果で ${p.name} の手番が続きます`);
+                            this.advanceToNextPlayer();
+                            return;
                         }
                         // カードをプレイしたら次のプレイヤーの手番へ
                         this.advanceAfterAction();
@@ -7840,6 +8413,28 @@
                 }
 
                 layer.classList.add('active');
+                this.updateStageChoiceStyle();
+            }
+
+            /* 選択の種類でウィンドウの色を変える（自分の手札＝青 / 相手の手札＝赤 / 捨て札から回収＝紫） */
+            updateStageChoiceStyle() {
+                const combo = document.getElementById('play-stage-combo');
+                const banner = document.getElementById('stage-choice-banner');
+                if (!combo || !banner) return;
+                let mode = '';
+                if (this.pendingInteractiveDiscard && !this.pendingInteractiveDiscard.used) mode = 'opp';
+                else if (this.pendingDiscardThen || (this.pendingDiscardDraw2 && !this.pendingDiscardDraw2.used)) mode = 'own';
+                else if (this.pendingGraveRetrieve && !this.pendingGraveRetrieve.used) mode = 'grave';
+                combo.classList.toggle('choose-own', mode === 'own');
+                combo.classList.toggle('choose-opp', mode === 'opp');
+                combo.classList.toggle('choose-grave', mode === 'grave');
+                const actor = this.players[this.pIdx];
+                const mine = !this.online || this.isActorMe(this.pIdx);
+                const who = mine ? '' : `${actor ? actor.name : ''} が`;
+                banner.innerHTML = mode === 'own' ? `🫵 ${who}<b>自分の手札</b>から捨てるカードを選ぶ`
+                    : mode === 'opp' ? `🎯 ${who}<b>相手の手札</b>から捨てさせるカードを選ぶ`
+                    : mode === 'grave' ? `💀 ${who}<b>自分の捨て札</b>から回収するカードを選ぶ` : '';
+                banner.style.display = mode ? 'block' : 'none';
             }
 
             /* 「完了」ボタン（自分の手番の人だけが押せる） */
@@ -7872,12 +8467,12 @@
                 opp.refillToLimit((m) => this.addLog(m));
                 const verdantActor = this.players[this.pIdx];
                 if (verdantActor) verdantActor.refillToLimit((m) => this.addLog(m));
-                this.addLog(`新緑の加護により ${opp.name} の ${removed.s}${removed.r} を捨てさせた（5枚まで補充）`);
+                this.addLog(`${opp.name} の ${removed.s}${removed.r} を捨てさせた（5枚まで補充）`);
 
                 const resultBox = document.getElementById('action-result-text');
                 resultBox.innerHTML = `
-                    <div class="visual-effect-headline"><span style="color:#ff5252;">🌿 ${opp.name} の手札から1枚破棄（5枚まで補充）！</span></div>
-                    <div class="visual-cards-strip">${renderVisualMiniCardHtml(removed, 'destroy', '🌿 破棄')}</div>
+                    <div class="visual-effect-headline"><span style="color:#ff5252;">💥 ${opp.name} の手札から1枚破棄（5枚まで補充）！</span></div>
+                    <div class="visual-cards-strip">${renderVisualMiniCardHtml(removed, 'destroy', '💥 破棄')}</div>
                 `;
                 this.unlockStageComplete('選択完了！内容を確認して「完了」を押してください');
                 this.render();
@@ -8365,7 +8960,7 @@
            PeerJS無料クラウドは接続の仲介（シグナリング）にだけ使う。
            ========================================================== */
         const ROOM_PREFIX = 'tacticalpoker-v1-';
-        const DECK_LABELS = { standard: 'スタンダード', magic: 'マジック', elf: 'エルフ', undead: 'アンデット', onmyoji: '陰陽師', diamond: 'ダイヤ採掘' };
+        const DECK_LABELS = { standard: 'スタンダード', magic: 'マジック', elf: 'エルフ', undead: 'アンデット', onmyoji: '陰陽師', diamond: 'ダイヤ採掘', detective: '探偵' };
         const MAX_ONLINE_PLAYERS = 4;
         const ICE_CONFIG = {
             iceServers: [
