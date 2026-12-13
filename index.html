@@ -1905,6 +1905,57 @@
         .avatar-choice.active { border-color: #fde047; background: rgba(253,224,71,0.25); box-shadow: 0 0 8px rgba(253,224,71,0.7); }
         @media (max-width: 599px) { .avatar-grid { grid-template-columns: repeat(6, 1fr); } }
 
+        /* ===== 対戦設定：詳細設定の折りたたみ ===== */
+        .setup-fold { background: rgba(0,0,0,0.28); border: 1px solid rgba(229,184,75,0.35); border-radius: 12px; margin: 6px 0; overflow: hidden; }
+        .setup-fold summary {
+            list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+            font-weight: bold; color: #fffde7; font-size: 0.92rem; user-select: none;
+        }
+        .setup-fold summary::-webkit-details-marker { display: none; }
+        .fold-title { white-space: nowrap; }
+        .fold-summary { flex: 1; text-align: right; font-size: 0.72rem; color: #fde68a; font-weight: 900; line-height: 1.3; }
+        .fold-arrow { color: #ffd700; font-size: 0.8rem; transition: transform 0.2s; }
+        .setup-fold[open] .fold-arrow { transform: rotate(180deg); margin-left: auto; }
+        .setup-fold[open] .fold-summary { display: none; }
+        .fold-body { padding: 0 8px 6px; animation: drawBoxIn 0.2s ease-out; }
+        .setup-panel .fold-body .setting-row { background: rgba(0,0,0,0.22); }
+
+        /* ===== デッキ交換モード ===== */
+        .rotation-help {
+            font-size: 0.76rem; line-height: 1.5; color: #fffde7; text-align: left;
+            background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 10px; padding: 7px 10px; margin: 4px 0;
+        }
+        .pref-row { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; margin-top: 4px; width: 100%; }
+        .pref-item { display: flex; align-items: center; gap: 3px; font-size: 0.66rem; color: #fde68a; font-weight: 900; }
+        .pref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 6px 0 4px; }
+        .pref-grid .pref-item select { flex: 1; min-width: 0; }
+        .series-box { background: rgba(56,189,248,0.12); border: 1.5px solid rgba(56,189,248,0.55); border-radius: 12px; padding: 9px 11px; margin: 10px 0; }
+        .series-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+        .series-table th, .series-table td { border-bottom: 1px solid rgba(255,255,255,0.12); padding: 4px 3px; text-align: center; }
+        .series-table th { color: #7dd3fc; font-weight: 900; }
+        .series-table td.name { text-align: left; font-weight: 900; color: #fffde7; }
+        .series-table td.total { color: #ffd700; font-weight: 900; }
+        .series-deck { display: block; font-size: 0.6rem; color: #a5d6a7; }
+        .player-config-item.rot { flex-wrap: wrap; }
+
+        /* ===== カード拡大表示 ===== */
+        .zoomable { cursor: zoom-in; transition: transform 0.12s; flex-shrink: 0; }
+        .zoomable:hover { transform: scale(1.04); }
+        .zoom-card { animation: zoomPop 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes zoomPop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .zoom-card .tcg-card { width: 220px; height: 320px; padding: 7px; border-width: 4px; border-radius: 14px; }
+        .zoom-card .tcg-cost-orb { min-width: 38px; height: 38px; font-size: 1.25rem; }
+        .zoom-card .tcg-header { padding: 4px 7px; }
+        .zoom-card .tcg-cat-pill { font-size: 0.85rem !important; padding: 3px 9px !important; }
+        .zoom-card .tcg-footer { font-size: 1.1rem; padding: 6px; }
+        .zoom-card .quest-card { width: 230px; height: 360px; padding: 8px; gap: 6px; }
+        .zoom-card .quest-card .qc-art { height: 120px; }
+        .zoom-card .quest-card .qc-type, .zoom-card .quest-card .qc-vp { font-size: 0.85rem; }
+        .zoom-card .quest-card .qc-name { font-size: 0.95rem; padding: 4px; }
+        .zoom-card .quest-card .qc-goal { font-size: 0.82rem; padding: 6px; }
+        .zoom-card .quest-card .qc-diff { font-size: 0.7rem; }
+        .zoom-info { width: 100%; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+
         /* ===== 手番表示（自分の手番をわかりやすく） ===== */
         .turn-owner-badge {
             position: absolute;
@@ -2469,7 +2520,38 @@
                 <div class="lobby-code-label">部屋番号</div>
                 <div id="lobby-room-code" class="lobby-code-big">0000</div>
                 <div id="lobby-seat-list" class="lobby-seat-list"></div>
-                <div class="setting-row">
+                <div id="lobby-mode-info" class="rotation-help" style="margin:4px 0 8px;"></div>
+                <div id="lobby-pref-box" class="setting-row" style="display:none; flex-direction:column; align-items:stretch;">
+                    <label>自分の希望デッキ（第1〜第4希望）</label>
+                    <div class="pref-grid">
+                        <span class="pref-item" style="font-size:0.74rem;">第1<select class="lobby-pref-sel" data-rank="0" onchange="Lobby.changeMyPrefs()"><option value="standard">スタンダード</option>
+                        <option value="magic">マジック</option>
+                        <option value="elf">エルフ</option>
+                        <option value="undead">アンデット</option>
+                        <option value="onmyoji">陰陽師デッキ</option>
+                        <option value="diamond">ダイヤ採掘</option></select></span>
+                        <span class="pref-item" style="font-size:0.74rem;">第2<select class="lobby-pref-sel" data-rank="1" onchange="Lobby.changeMyPrefs()"><option value="standard">スタンダード</option>
+                        <option value="magic">マジック</option>
+                        <option value="elf">エルフ</option>
+                        <option value="undead">アンデット</option>
+                        <option value="onmyoji">陰陽師デッキ</option>
+                        <option value="diamond">ダイヤ採掘</option></select></span>
+                        <span class="pref-item" style="font-size:0.74rem;">第3<select class="lobby-pref-sel" data-rank="2" onchange="Lobby.changeMyPrefs()"><option value="standard">スタンダード</option>
+                        <option value="magic">マジック</option>
+                        <option value="elf">エルフ</option>
+                        <option value="undead">アンデット</option>
+                        <option value="onmyoji">陰陽師デッキ</option>
+                        <option value="diamond">ダイヤ採掘</option></select></span>
+                        <span class="pref-item" style="font-size:0.74rem;">第4<select class="lobby-pref-sel" data-rank="3" onchange="Lobby.changeMyPrefs()"><option value="standard">スタンダード</option>
+                        <option value="magic">マジック</option>
+                        <option value="elf">エルフ</option>
+                        <option value="undead">アンデット</option>
+                        <option value="onmyoji">陰陽師デッキ</option>
+                        <option value="diamond">ダイヤ採掘</option></select></span>
+                    </div>
+                    <div style="font-size:0.72rem; color:#a5d6a7; font-weight:normal;">※使うのは人数分の希望まで（3人なら第3希望まで）</div>
+                </div>
+                <div id="lobby-deck-box" class="setting-row">
                     <label for="lobby-deck-select">自分のデッキ</label>
                     <select id="lobby-deck-select" onchange="Lobby.changeMyDeck(this.value)">
                         <option value="standard">スタンダード</option>
@@ -2490,6 +2572,20 @@
                     </select>
                 </div>
                 <div id="lobby-host-controls">
+                    <div class="setting-row">
+                        <label for="lobby-quest-select">🎯 クエスト</label>
+                        <select id="lobby-quest-select" onchange="Lobby.changeModes()">
+                            <option value="on">あり</option>
+                            <option value="off">なし</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <label for="lobby-match-select">🔁 対戦形式</label>
+                        <select id="lobby-match-select" onchange="Lobby.changeModes()">
+                            <option value="single">1回勝負</option>
+                            <option value="rotation">デッキ交換（人数分）</option>
+                        </select>
+                    </div>
                     <div class="setting-row">
                         <label for="lobby-turns-select">最終ターン数</label>
                         <select id="lobby-turns-select" onchange="Lobby.changeTurns(this.value)">
@@ -2520,6 +2616,14 @@
                 <button class="game-btn blue" style="flex:1;" onclick="sound.playSe('cancel'); game.closeConfirm(false)">キャンセル</button>
                 <button class="game-btn red" style="flex:1;" onclick="sound.playSe('click'); game.closeConfirm(true)">終了する</button>
             </div>
+        </div>
+    </div>
+
+    <!-- カード拡大表示（カードリスト・クエストリスト） -->
+    <div id="card-zoom-modal" class="modal-overlay" style="z-index:420; position:fixed;" onclick="if(event.target===this) game.closeCardZoom()">
+        <div class="modal-box" style="max-width:380px;">
+            <div id="card-zoom-body" style="display:flex; flex-direction:column; align-items:center; gap:12px;"></div>
+            <button class="game-btn blue" style="width:100%; margin-top:12px;" onclick="sound.playSe('cancel'); game.closeCardZoom()">閉じる</button>
         </div>
     </div>
 
@@ -2573,26 +2677,48 @@
                     <option value="4" selected>4人</option>
                 </select>
             </div>
-            <div class="setting-row">
-                <label><span class="row-icon">⏳</span>最終ターン数</label>
-                <select id="max-turn" onchange="sound.playSe('select')">
-                    <option value="3">3ターン</option>
-                    <option value="5" selected>5ターン</option>
-                    <option value="7">7ターン</option>
-                    <option value="10">10ターン</option>
-                </select>
-            </div>
-            <div class="setting-row">
-                <label for="stage-select"><span class="row-icon">🎴</span>ステージ</label>
-                <div class="stage-preview-row">
-                    <span id="stage-swatch" class="stage-swatch"></span>
-                    <select id="stage-select" class="stage-select" onchange="sound.playSe('select'); game.setStage(this.value)">
-                        <option value="felt">グリーンフェルト</option>
-                        <option value="casino">カジノレッド</option>
-                        <option value="night">ミッドナイト</option>
-                        <option value="wood">ウッドテーブル</option>
+            <details id="setup-advanced" class="setup-fold">
+                <summary><span class="row-icon">⚙️</span><span class="fold-title">詳細設定</span><span id="setup-summary" class="fold-summary"></span><span class="fold-arrow">▼</span></summary>
+                <div class="fold-body">
+                <div class="setting-row">
+                    <label for="quest-mode-select"><span class="row-icon">🎯</span>クエスト</label>
+                    <select id="quest-mode-select" onchange="sound.playSe('select'); game.updateSetupSummary()">
+                        <option value="on">あり</option>
+                        <option value="off">なし</option>
                     </select>
                 </div>
+                <div class="setting-row">
+                    <label for="match-mode-select"><span class="row-icon">🔁</span>対戦形式</label>
+                    <select id="match-mode-select" onchange="sound.playSe('select'); game.renderPlayerConfigs(); game.updateSetupSummary()">
+                        <option value="single">1回勝負</option>
+                        <option value="rotation">デッキ交換（人数分）</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <label><span class="row-icon">⏳</span>最終ターン数</label>
+                    <select id="max-turn" onchange="sound.playSe('select'); game.updateSetupSummary()">
+                        <option value="3">3ターン</option>
+                        <option value="5" selected>5ターン</option>
+                        <option value="7">7ターン</option>
+                        <option value="10">10ターン</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <label for="stage-select"><span class="row-icon">🎴</span>ステージ</label>
+                    <div class="stage-preview-row">
+                        <span id="stage-swatch" class="stage-swatch"></span>
+                        <select id="stage-select" class="stage-select" onchange="sound.playSe('select'); game.setStage(this.value); game.updateSetupSummary()">
+                            <option value="felt">グリーンフェルト</option>
+                            <option value="casino">カジノレッド</option>
+                            <option value="night">ミッドナイト</option>
+                            <option value="wood">ウッドテーブル</option>
+                        </select>
+                    </div>
+                </div>
+                </div>
+            </details>
+            <div id="rotation-help" class="rotation-help" style="display:none;">
+                🔁 <b>デッキ交換モード</b>：人数と同じ回数だけ対戦し、1戦ごとにデッキが時計回りに移ります。各自が希望順位を決め、全員のデッキが被らないよう自動で配ります。最後に合計VPで総合順位を決めます。
             </div>
             <div class="setup-section-title">🃏 プレイヤーとデッキ</div>
             <div id="player-configs-container"></div>
@@ -2919,9 +3045,11 @@
     <!-- 最終結果画面 -->
     <div id="scr-result" class="screen" style="justify-content:center; align-items:center; padding:15px;">
         <div class="modal-box" style="max-width:500px;">
-            <h2 style="color:#ffd700; margin:0 0 10px;">🏆 最終結果発表</h2>
+            <h2 id="result-title" style="color:#ffd700; margin:0 0 10px;">🏆 最終結果発表</h2>
             <div id="f-results" class="result-scroll"></div>
-            <button class="game-btn" style="width:100%;" id="result-back-btn" onclick="sound.playSe('click'); game.reset()">対戦前の画面へ戻る 🔄</button>
+            <div id="result-actions" style="display:flex; flex-direction:column; gap:8px;">
+                <button class="game-btn" style="width:100%;" id="result-back-btn" onclick="sound.playSe('click'); game.reset()">対戦前の画面へ戻る 🔄</button>
+            </div>
         </div>
     </div>
 
@@ -3182,6 +3310,9 @@
         const DEFAULT_MAX_COST = 10;
 
         const CARD_ARTWORKS = {};
+        /* カード種類ごとのイラスト画像（ある場合は図形イラストの代わりに表示） */
+        const SKILL_ART_IMAGES = {
+        };
 
         const SPECIAL_CARD_DEFS = {
             shield: {
@@ -4223,6 +4354,45 @@
             return typeof d.getCardSkill === 'function' ? d.getCardSkill(card) : d.skills[card.r];
         }
 
+        /* ===== デッキ交換モード：希望に沿って、全員が被らないようにデッキを配る =====
+           全員の「希望順位の合計」が最も小さく（満足度が高く）なる配り方を選ぶ。
+           同点なら一番不満な人の順位が良い方、それでも同点なら抽選。 */
+        function assignDecksByPreference(prefsList, randFn = Math.random) {
+            const keys = Object.keys(DECKS);
+            const N = prefsList.length;
+            const rankOf = (prefs, d) => { const i = (prefs || []).indexOf(d); return i === -1 ? 50 : i; };
+            let best = Infinity;
+            let cands = [];
+            const used = new Array(keys.length).fill(false);
+            const cur = [];
+            const rec = (i, sum, worst) => {
+                if (sum * 100 > best) return;
+                if (i === N) {
+                    const score = sum * 100 + worst;
+                    if (score < best) { best = score; cands = [cur.slice()]; }
+                    else if (score === best) cands.push(cur.slice());
+                    return;
+                }
+                for (let k = 0; k < keys.length; k++) {
+                    if (used[k]) continue;
+                    const r = rankOf(prefsList[i], keys[k]);
+                    used[k] = true; cur.push(keys[k]);
+                    rec(i + 1, sum + r, Math.max(worst, r));
+                    cur.pop(); used[k] = false;
+                }
+            };
+            rec(0, 0, 0);
+            return cands[Math.floor(randFn() * cands.length)] || keys.slice(0, N);
+        }
+        /* 第r戦（0始まり）で席iが使うデッキ：1戦ごとに時計回りで隣へ渡す */
+        function rotatedDeck(baseDecks, seat, round) {
+            const N = baseDecks.length;
+            return baseDecks[((seat - round) % N + N) % N];
+        }
+        function deckOptionsHtml(selected) {
+            return Object.keys(DECKS).map(k => `<option value="${k}" ${k === selected ? 'selected' : ''}>${DECKS[k].name}</option>`).join('');
+        }
+
         function renderVisualMiniCardHtml(card, mode = 'normal', badgeText = '') {
             const tag = badgeText || (mode === 'draw' ? '✨ DRAW' : mode === 'destroy' ? '💥 破壊' : '👁️ 確認');
             const realSkill = card && SUITS.includes(card.s) ? skillForCard(card) : null;
@@ -4264,9 +4434,9 @@
             const catClass = `cat-${skill.category || 'support'}`;
             const catLabel = CATEGORY_LABELS[skill.category || 'support'];
             const artKey = `${card.s}${card.r}`;
-            const artUrl = CARD_ARTWORKS[artKey];
+            const artUrl = CARD_ARTWORKS[artKey] || SKILL_ART_IMAGES[skill.type];
             const artInner = artUrl
-                ? `<img src="${artUrl}" alt="${artKey}">`
+                ? `<img src="${artUrl}" alt="${skill.n}">`
                 : createSkillArtworkSvg(skill.type);
 
             const suitRankBadge = showRankSuit
@@ -4293,7 +4463,7 @@
         }
 
         class Player {
-            constructor(index, deckType, role = 'cpu') {
+            constructor(index, deckType, role = 'cpu', opts = {}) {
                 this.index = index;
                 this.role = role;
                 this.isCpu = role === 'cpu';
@@ -4319,7 +4489,7 @@
                 this.victoryPoints = 0;
                 const vTable = VICTORY_CONDITION_TABLES[deckType] || VICTORY_CONDITION_TABLES.standard;
                 this.assignedVictoryRule = vTable[Math.floor(rnd() * vTable.length)];
-                this.quests = pickRandomQuests(3, deckType);
+                this.quests = opts.questsOn === false ? [] : pickRandomQuests(3, deckType);
                 this.questStats = {
                     antiUsed: 0,
                     supportUsed: 0,
@@ -5407,6 +5577,8 @@
                 this.closeBattleModeModal();
                 this.hideAllScreens();
                 this.renderPlayerConfigs();
+                this.applyStage();
+                this.updateSetupSummary();
                 document.getElementById('scr-setup').classList.add('active');
             }
             backFromSetupToTitle() {
@@ -5503,6 +5675,7 @@
                 const btn = document.getElementById('quest-status-btn');
                 const viewer = this.players[this.localPlayerIdx];
                 if (!btn || !viewer) return;
+                btn.style.display = this.questMode === 'off' ? 'none' : '';
                 const doneCount = viewer.quests.filter(q => q.completed).length;
                 btn.innerText = `🎯 クエスト(${doneCount}/${viewer.quests.length})`;
             }
@@ -5517,6 +5690,46 @@
             closeCardList() {
                 this.openTitleScreen();
             }
+            /* カードリスト：タップしたカードを拡大表示 */
+            zoomCardListEntry(idx) {
+                const ent = (this.cardListEntries || [])[idx];
+                if (!ent) return;
+                const sk = ent.sk;
+                const cat = sk.category || 'support';
+                document.getElementById('card-zoom-body').innerHTML = `
+                    <div class="zoom-card">${renderTcgCardHtml(ent.sampleCard, sk, '', { showRankSuit: false })}</div>
+                    <div class="zoom-info">
+                        <div class="card-list-meta-row" style="justify-content:center;">
+                            <span class="card-list-type-badge ${cat}">${CATEGORY_LABELS[cat]}</span>
+                            <span class="card-list-cost-badge">⚡ コスト ${sk.c}</span>
+                        </div>
+                        <div class="card-list-name" style="font-size:1.2rem; text-align:center;">${sk.n}</div>
+                        <div class="card-list-effect" style="font-size:0.92rem;">${sk.d.replace(/^[^<]+<br>/, '')}</div>
+                        <div style="font-size:0.72rem; color:#a5d6a7;">${ent.deckTag}</div>
+                    </div>`;
+                document.getElementById('card-zoom-modal').classList.add('active');
+                sound.playSe('select');
+            }
+            zoomQuest(questId) {
+                const q = QUEST_POOL.find(x => x.id === questId);
+                if (!q) return;
+                document.getElementById('card-zoom-body').innerHTML = `
+                    <div class="zoom-card">${renderQuestCardHtml(q)}</div>
+                    <div class="zoom-info">
+                        <div class="card-list-meta-row" style="justify-content:center;">
+                            <span class="quest-diff-badge ${q.difficulty}" style="margin:0;">${q.diffLabel}</span>
+                            <span class="card-list-cost-badge" style="color:#fde047;">🏆 報酬 +${q.vp} VP</span>
+                        </div>
+                        <div class="card-list-name" style="font-size:1.2rem; text-align:center;">${q.title}</div>
+                        <div class="card-list-effect" style="font-size:0.92rem;">🎯 ${q.desc}</div>
+                    </div>`;
+                document.getElementById('card-zoom-modal').classList.add('active');
+                sound.playSe('select');
+            }
+            closeCardZoom() {
+                document.getElementById('card-zoom-modal').classList.remove('active');
+            }
+
             switchCardListMode(mode) {
                 this.cardListMode = mode;
                 this.renderCardList();
@@ -5536,7 +5749,7 @@
                 if (isQuest) {
                     container.innerHTML = QUEST_POOL.map(q => `
                         <div class="card-list-entry">
-                            ${renderQuestCardHtml(q, { mini: true })}
+                            <div class="zoomable" onclick="game.zoomQuest('${q.id}')" title="タップで拡大">${renderQuestCardHtml(q, { mini: true })}</div>
                             <div class="card-list-info">
                                 <div class="card-list-meta-row">
                                     <span class="card-list-type-badge" style="background:#581c87; color:#f3e8ff; border:1px solid #c084fc;">QUEST</span>
@@ -5574,14 +5787,15 @@
                     }
                 }
 
-                container.innerHTML = entries.map(ent => {
+                this.cardListEntries = entries;
+                container.innerHTML = entries.map((ent, entIdx) => {
                     const sk = ent.sk;
                     const cat = sk.category || 'support';
                     const catText = CATEGORY_LABELS[cat];
                     const cleanDesc = sk.d.replace(/^[^<]+<br>/, '');
                     return `
                         <div class="card-list-entry">
-                            ${renderTcgCardHtml(ent.sampleCard, sk, '', { showRankSuit: false })}
+                            <div class="zoomable" onclick="game.zoomCardListEntry(${entIdx})" title="タップで拡大">${renderTcgCardHtml(ent.sampleCard, sk, '', { showRankSuit: false })}</div>
                             <div class="card-list-info">
                                 <div class="card-list-meta-row">
                                     <span class="card-list-type-badge ${cat}">${catText}</span>
@@ -5706,6 +5920,43 @@
                 const container = document.getElementById('player-configs-container');
                 const existingRoles = Array.from(document.querySelectorAll('.player-role-sel')).map(el => el.value);
                 const existingDecks = Array.from(document.querySelectorAll('.player-deck-sel')).map(el => el.value);
+                const matchSel = document.getElementById('match-mode-select');
+                const isRotation = matchSel && matchSel.value === 'rotation';
+                const help = document.getElementById('rotation-help');
+                if (help) help.style.display = isRotation ? '' : 'none';
+                if (isRotation) {
+                    // 希望デッキ（第1〜第N希望）を選ぶ形
+                    const keys = Object.keys(DECKS);
+                    const oldPrefs = {};
+                    document.querySelectorAll('.player-pref-sel').forEach(el => {
+                        const i = +el.dataset.idx, r = +el.dataset.rank;
+                        (oldPrefs[i] = oldPrefs[i] || [])[r] = el.value;
+                    });
+                    const nameP1 = (document.getElementById('player-name-input')?.value || localStorage.getItem('tactical_poker_player_name') || '').trim();
+                    let rhtml = '';
+                    for (let i = 0; i < count; i++) {
+                        const role = existingRoles[i] || (i === 0 ? 'human' : 'cpu');
+                        const seatName = i === 0 ? (nameP1 || 'プレイヤー 1') : `プレイヤー ${i + 1}`;
+                        let prefs = '';
+                        for (let r = 0; r < count; r++) {
+                            const def = (oldPrefs[i] && oldPrefs[i][r]) || keys[(i + r) % keys.length];
+                            prefs += `<span class="pref-item">第${r + 1}<select class="player-pref-sel" data-idx="${i}" data-rank="${r}" onchange="sound.playSe('select')">${deckOptionsHtml(def)}</select></span>`;
+                        }
+                        rhtml += `
+                            <div class="player-config-item rot">
+                                <span class="player-config-label"><span class="seat-chip">${i + 1}</span>${seatName}</span>
+                                <div class="player-config-controls">
+                                    <select class="player-role-sel" data-idx="${i}" onchange="sound.playSe('select')">
+                                        <option value="human" ${role === 'human' ? 'selected' : ''}>👤 人間</option>
+                                        <option value="cpu" ${role === 'cpu' ? 'selected' : ''}>🤖 CPU</option>
+                                    </select>
+                                </div>
+                                <div class="pref-row">${prefs}</div>
+                            </div>`;
+                    }
+                    container.innerHTML = rhtml;
+                    return;
+                }
                 const defaultDecks = ['standard', 'magic', 'elf', 'undead'];
                 const customP1Name = (document.getElementById('player-name-input')?.value || localStorage.getItem('tactical_poker_player_name') || '').trim();
 
@@ -5832,13 +6083,83 @@
                 if (banner) banner.innerHTML = htmlText;
             }
 
+            /* 対戦設定画面の「対戦開始」 */
             start() {
                 this.clearAllTimers();
-                this.numP = parseInt(document.getElementById('p-count').value);
-                this.maxTurns = parseInt(document.getElementById('max-turn').value);
-
+                const numP = parseInt(document.getElementById('p-count').value);
+                const maxTurns = parseInt(document.getElementById('max-turn').value);
+                const questMode = (document.getElementById('quest-mode-select') || {}).value || 'on';
+                const matchMode = (document.getElementById('match-mode-select') || {}).value || 'single';
                 const roleSelects = Array.from(document.querySelectorAll('.player-role-sel'));
+                const roles = [];
+                for (let i = 0; i < numP; i++) roles.push(roleSelects[i] ? roleSelects[i].value : (i === 0 ? 'human' : 'cpu'));
+
+                if (matchMode === 'rotation') {
+                    const prefsList = [];
+                    for (let i = 0; i < numP; i++) {
+                        const list = [];
+                        document.querySelectorAll(`.player-pref-sel[data-idx="${i}"]`).forEach(el => { list[+el.dataset.rank] = el.value; });
+                        prefsList.push(list.filter(Boolean));
+                    }
+                    const baseDecks = assignDecksByPreference(prefsList);
+                    this.series = {
+                        round: 0, rounds: numP, baseDecks, prefsList, roles,
+                        totals: new Array(numP).fill(0), history: [], finished: false
+                    };
+                } else {
+                    this.series = null;
+                }
                 const deckSelects = Array.from(document.querySelectorAll('.player-deck-sel'));
+                const decks = this.series
+                    ? roles.map((_, i) => rotatedDeck(this.series.baseDecks, i, 0))
+                    : roles.map((_, i) => deckSelects[i] ? deckSelects[i].value : 'standard');
+                this.launchLocalGame({ numP, maxTurns, roles, decks, questMode });
+            }
+
+            /* 対戦設定：折りたたみ時に見せる現在の設定 */
+            updateSetupSummary() {
+                const el = document.getElementById('setup-summary');
+                if (!el) return;
+                const txt = (id) => { const sel = document.getElementById(id); return sel && sel.selectedOptions[0] ? sel.selectedOptions[0].text : ''; };
+                el.innerText = `クエスト${txt('quest-mode-select')}・${txt('match-mode-select')}・${txt('max-turn')}・${txt('stage-select')}`;
+            }
+
+            /* デッキ交換モード：次の対戦へ */
+            nextSeriesRound() {
+                const sr = this.series;
+                if (!sr || sr.round + 1 >= sr.rounds) return;
+                if (this.online) {
+                    if (!Net.isHost) return;
+                    Lobby.startNextRound();
+                    return;
+                }
+                sr.round += 1;
+                const decks = sr.roles.map((_, i) => rotatedDeck(sr.baseDecks, i, sr.round));
+                this.launchLocalGame({ numP: this.numP, maxTurns: this.maxTurns, roles: sr.roles, decks, questMode: this.questMode });
+            }
+
+            /* 第○戦のデッキ配布を文章にする */
+            seriesDeckText(names) {
+                const sr = this.series;
+                if (!sr) return '';
+                const lines = names.map((nm, i) => {
+                    const d = rotatedDeck(sr.baseDecks, i, sr.round);
+                    let note = '';
+                    if (sr.round === 0 && sr.prefsList && sr.prefsList[i]) {
+                        const r = sr.prefsList[i].indexOf(d);
+                        note = r >= 0 ? `（第${r + 1}希望）` : '（希望外）';
+                    }
+                    return `・${nm}：${DECKS[d].name}${note}`;
+                }).join('\n');
+                return `🔁 【デッキ交換モード 第${sr.round + 1} / ${sr.rounds} 戦】\n${sr.round > 0 ? 'デッキが時計回りに移りました！\n' : ''}${lines}\n━━━━━━━━━━━━━━━━━━\n`;
+            }
+
+            launchLocalGame({ numP, maxTurns, roles, decks, questMode }) {
+                this.clearAllTimers();
+                this.numP = numP;
+                this.maxTurns = maxTurns;
+                this.questMode = questMode === 'off' ? 'off' : 'on';
+                this.startOffset = this.series ? this.series.round % numP : 0;
 
                 this.players = [];
                 this.nextTurnCostModifiers = {};
@@ -5846,9 +6167,9 @@
                 this.nextTurnCostOverride19 = {};
 
                 for (let i = 0; i < this.numP; i++) {
-                    const role = roleSelects[i] ? roleSelects[i].value : (i === 0 ? 'human' : 'cpu');
-                    const chosenDeck = deckSelects[i] ? deckSelects[i].value : 'standard';
-                    const p = new Player(i, chosenDeck, role);
+                    const role = roles[i];
+                    const chosenDeck = decks[i] || 'standard';
+                    const p = new Player(i, chosenDeck, role, { questsOn: this.questMode !== 'off' });
                     p.drawUpToLimit(HAND_LIMIT);
                     p.evaluateQuests();
                     this.players.push(p);
@@ -5857,11 +6178,10 @@
                     this.nextTurnCostOverride19[i] = false;
                 }
 
-                const firstHuman = this.players.find(p => p.isLocal);
-                this.localPlayerIdx = firstHuman ? firstHuman.index : 0;
-
                 this.turn = 1;
-                this.pIdx = 0;
+                this.pIdx = this.startOffset;
+                const firstHuman = this.players[this.pIdx].isLocal ? this.players[this.pIdx] : this.players.find(p => p.isLocal);
+                this.localPlayerIdx = firstHuman ? firstHuman.index : 0;
                 this.consecutivePasses = 0;
                 this.isPendingMove = false;
                 this.specialVictoryWinner = null;
@@ -5878,25 +6198,26 @@
                 this.updateEndButton();
                 this.updateQuestStatusButton();
 
-                const firstPlayer = this.players[0];
-                const vRule = firstPlayer.assignedVictoryRule;
-                const questsSummary = firstPlayer.quests.map((qEntry, i) => {
+                const firstPlayer = this.players[this.pIdx];
+                const viewP = this.players[this.localPlayerIdx] || firstPlayer;
+                const vRule = viewP.assignedVictoryRule;
+                const questsOn = this.questMode !== 'off';
+                const questsSummary = viewP.quests.map((qEntry, i) => {
                     const def = QUEST_POOL.find(q => q.id === qEntry.questId);
                     return def ? `  ${i + 1}. ${def.title} (+${def.vp}VP)` : '';
                 }).filter(Boolean).join('\n');
 
                 this.showTurnNotice(
-                    '⚔️ 対戦開始！（第1ターン目）',
+                    this.series ? `⚔️ 第${this.series.round + 1}戦 開始！（全${this.series.rounds}戦）` : '⚔️ 対戦開始！（第1ターン目）',
+                    this.seriesDeckText(this.players.map(pl => pl.name)) +
                     `${firstPlayer.name} の先攻でスタート！\n` +
                     `━━━━━━━━━━━━━━━━━━\n` +
-                    `🏆 【今回の特殊勝利条件（抽選結果）】\n` +
+                    `🏆 【${viewP.name} の特殊勝利条件（抽選結果）】\n` +
                     `・${vRule.title}\n` +
-                    `　${vRule.summary}\n` +
-                    `━━━━━━━━━━━━━━━━━━\n` +
-                    `🎯 【ランダム割り当てクエスト（3つ）】\n` +
-                    `${questsSummary}`,
+                    `　${vRule.summary}` +
+                    (questsOn ? `\n━━━━━━━━━━━━━━━━━━\n🎯 【ランダム割り当てクエスト（3つ）】\n${questsSummary}` : `\n━━━━━━━━━━━━━━━━━━\n🎯 クエスト：なし`),
                     vRule,
-                    firstPlayer
+                    questsOn ? viewP : null
                 );
             }
 
@@ -5912,8 +6233,40 @@
             onNoticeContinue() {
                 if (this.online) {
                     document.getElementById('scr-mask').classList.remove('active');
+                    this.resyncAfterNotice();
                 } else {
                     this.revealNextPlayer();
+                }
+            }
+
+            /* お知らせを読んでいる間に他の人が操作しても、閉じたあと必ず操作できる状態に戻す */
+            resyncAfterNotice() {
+                if (!this.players.length || this.specialVictoryWinner || this.gameOverShown) return;
+                // 中身のない演出ウィンドウが残っていたら閉じる
+                const stage = document.getElementById('play-stage-layer');
+                if (stage.classList.contains('active') && !this.pendingStageCallback) stage.classList.remove('active');
+                if (!this.pendingStageCallback && !this.pendingDiscardThen && !this.pendingGraveRetrieve && !this.pendingInteractiveDiscard && !this.pendingDiscardDraw2 && !this.currentSvPromptPlayer && !this.finalPhase) {
+                    const cur = this.players[this.pIdx];
+                    if (cur && !cur.returnCirclePending) this.isPendingMove = false;
+                }
+                this.render();
+                const p = this.players[this.pIdx];
+                if (!p || !this.isActorMe(p.index) || this.isPendingMove) return;
+                if (p.returnCirclePending && p.hasSpecialCard('returnCircle')) {
+                    this.startReturnCircleChoice(p);
+                    return;
+                }
+                if (p.canAct()) {
+                    // お知らせの下で見逃した「あなたの手番」をもう一度表示
+                    this.showTurnCutin(p);
+                } else {
+                    this.setBanner(`⚠️ ${p.name} はプレイできるカードがないため、手番を終了します…`);
+                    clearTimeout(this.remoteTimer);
+                    this.remoteTimer = setTimeout(() => {
+                        if (this.players[this.pIdx] === p && !p.isDone && !this.isPendingMove && !this.specialVictoryWinner) {
+                            this.dispatch({ t: 'pass', pi: p.index, m: `${p.name} はプレイ可能なカードがないため手番終了` });
+                        }
+                    }, 1500);
                 }
             }
 
@@ -5925,6 +6278,9 @@
                 seedRng(cfg.seed);
                 this.numP = cfg.players.length;
                 this.maxTurns = cfg.maxTurns;
+                this.questMode = cfg.questMode === 'off' ? 'off' : 'on';
+                this.series = cfg.series ? JSON.parse(JSON.stringify(cfg.series)) : null;
+                this.startOffset = this.series ? this.series.round % this.numP : 0;
                 this.mySeat = Math.max(0, cfg.players.findIndex(pl => pl.pid === myPid));
 
                 this.players = [];
@@ -5933,7 +6289,7 @@
                 this.nextTurnCostOverride19 = {};
                 for (let i = 0; i < this.numP; i++) {
                     const info = cfg.players[i];
-                    const p = new Player(i, info.deck, i === this.mySeat ? 'human' : 'online');
+                    const p = new Player(i, validDeck(info.deck), i === this.mySeat ? 'human' : 'online', { questsOn: this.questMode !== 'off' });
                     p.name = cleanName(info.name, `プレイヤー ${i + 1}`);
                     p.avatar = validAvatar(info.avatar) || AVATARS[i % AVATARS.length];
                     p.drawUpToLimit(HAND_LIMIT);
@@ -5945,7 +6301,7 @@
                 }
                 this.localPlayerIdx = this.mySeat;
                 this.turn = 1;
-                this.pIdx = 0;
+                this.pIdx = this.startOffset;
                 this.consecutivePasses = 0;
                 this.isPendingMove = false;
                 this.specialVictoryWinner = null;
@@ -5972,19 +6328,19 @@
                 const order = this.players.map(pl => pl.name).join(' → ');
 
                 this.revealNextPlayer();
+                const questsOn = this.questMode !== 'off';
                 this.showTurnNotice(
-                    '⚔️ オンライン対戦開始！（第1ターン目）',
+                    this.series ? `⚔️ オンライン 第${this.series.round + 1}戦 開始！（全${this.series.rounds}戦）` : '⚔️ オンライン対戦開始！（第1ターン目）',
+                    this.seriesDeckText(this.players.map(pl => pl.name)) +
                     `あなたは ${me.name} です（${DECKS[me.deckType].name}デッキ）\n` +
-                    `手番順：${order}\n` +
+                    `手番順：${order}（先攻：${this.players[this.pIdx].name}）\n` +
                     `━━━━━━━━━━━━━━━━━━\n` +
                     `🏆 【あなたの特殊勝利条件（抽選結果）】\n` +
                     `・${vRule.title}\n` +
-                    `　${vRule.summary}\n` +
-                    `━━━━━━━━━━━━━━━━━━\n` +
-                    `🎯 【あなたのクエスト（3つ）】\n` +
-                    `${questsSummary}`,
+                    `　${vRule.summary}` +
+                    (questsOn ? `\n━━━━━━━━━━━━━━━━━━\n🎯 【あなたのクエスト（3つ）】\n${questsSummary}` : `\n━━━━━━━━━━━━━━━━━━\n🎯 クエスト：なし`),
                     vRule,
-                    me
+                    questsOn ? me : null
                 );
             }
 
@@ -6123,6 +6479,7 @@
 
             /* ゲーム終了後は対戦前の画面へ（オンラインは同じ部屋のロビーへ戻る） */
             returnToPreBattle() {
+                this.series = null;
                 document.getElementById('confirm-modal').classList.remove('active');
                 document.getElementById('quest-detail-modal').classList.remove('active');
                 this.clearAllTimers();
@@ -7755,7 +8112,7 @@
                 }
                 this.turn++;
                 this.consecutivePasses = 0;
-                this.pIdx = (this.turn - 1) % this.numP;
+                this.pIdx = (this.turn - 1 + (this.startOffset || 0)) % this.numP;
                 this.addLog(`${reasonMsg} 第${this.turn}ターン目開始`);
                 this.beginTurnSetup();
                 this.render();
@@ -7883,6 +8240,18 @@
                     return this.compareHands(b.ev, a.ev);
                 });
 
+                const questsOn = this.questMode !== 'off';
+                if (!questsOn) res.forEach(item => { item.questPoints = 0; item.totalPoints = item.p.victoryPoints + item.handPoints; });
+                const sr = this.series;
+                // デッキ交換モード：この回の得点を記録して通算に加える（1回だけ）
+                if (sr && sr.history.length === sr.round) {
+                    const pts = new Array(this.numP).fill(0);
+                    res.forEach(item => { pts[item.p.index] = item.totalPoints; });
+                    sr.history.push({ round: sr.round, points: pts, decks: this.players.map(pl => pl.deckType) });
+                    pts.forEach((v, i) => { sr.totals[i] = (sr.totals[i] || 0) + v; });
+                }
+                document.getElementById('result-title').innerText = sr ? `🏆 第${sr.round + 1}戦 結果（全${sr.rounds}戦）` : '🏆 最終結果発表';
+
                 const list = document.getElementById('f-results');
                 list.innerHTML = res.map((r, i) => `
                     <div class="result-card-row" style="${i === 0 ? 'border:2px solid #ffd700; background:rgba(255,215,0,0.14);' : ''}">
@@ -7893,7 +8262,7 @@
                             </span>
                         </div>
                         <div style="font-size:0.8rem; color:#fde68a; margin-bottom:6px; line-height:1.45;">
-                            内訳：手札役順位 <strong>+${r.handPoints} VP</strong>（${r.ev.n}${this.specialVictoryWinner ? '・特殊勝利のため対象外' : ''}） ／ クエスト達成 <strong>+${r.questPoints} VP</strong>${r.isSpecialWin ? ' ／ 🌟特殊勝利 <strong>+1 VP</strong>' : ''}
+                            ${sr ? `<span style="color:#7dd3fc;">使用デッキ：${DECKS[r.p.deckType].name}</span><br>` : ''}内訳：手札役順位 <strong>+${r.handPoints} VP</strong>（${r.ev.n}${this.specialVictoryWinner ? '・特殊勝利のため対象外' : ''}）${questsOn ? ` ／ クエスト達成 <strong>+${r.questPoints} VP</strong>` : ''}${r.isSpecialWin ? ' ／ 🌟特殊勝利 <strong>+1 VP</strong>' : ''}
                         </div>
                         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
                             ${r.p.hand.map(c => {
@@ -7901,15 +8270,87 @@
                                 return `<span style="background:#fff; color:${isRed ? '#d32f2f' : '#111'}; padding:3px 7px; border-radius:5px; font-weight:bold; font-size:0.9rem;">${c.s}${c.r}</span>`;
                             }).join('')}
                         </div>
-                        <div style="font-size:0.75rem; color:#a5d6a7;">
+                        <div style="font-size:0.75rem; color:#a5d6a7; ${questsOn ? '' : 'display:none;'}">
                             🎯 達成クエスト：${r.p.quests.filter(q => q.completed).map(q => {
                                 const def = QUEST_POOL.find(d => d.id === q.questId);
                                 return def ? `<button class="result-quest-chip" onclick="game.showQuestDetail('${def.id}', true)">🎯 ${def.title} <span>+${def.vp}VP</span></button>` : '';
                             }).join('') || 'なし'}<span style="display:block; font-size:0.66rem; color:#86efac; margin-top:2px;">${r.p.quests.some(q => q.completed) ? '（タップで内容を確認）' : ''}</span>
                         </div>
                     </div>
-                `).join('');
+                `).join('') + (sr ? this.renderSeriesTable(false) : '');
+                this.renderResultActions();
                 document.getElementById('scr-result').classList.add('active');
+            }
+
+            /* 通算成績の表 */
+            renderSeriesTable(isFinal) {
+                const sr = this.series;
+                if (!sr) return '';
+                const order = this.players.map((pl, i) => i).sort((a, b) => (sr.totals[b] || 0) - (sr.totals[a] || 0));
+                const head = Array.from({ length: sr.rounds }, (_, r) => `<th>第${r + 1}戦</th>`).join('');
+                const rows = order.map((i, rank) => {
+                    const pl = this.players[i];
+                    const cells = Array.from({ length: sr.rounds }, (_, r) => {
+                        const h = sr.history[r];
+                        const d = rotatedDeck(sr.baseDecks, i, r);
+                        return `<td>${h ? `${h.points[i]}` : '-'}<span class="series-deck">${DECKS[d].name}</span></td>`;
+                    }).join('');
+                    const medal = isFinal ? (rank === 0 ? '👑 ' : `${rank + 1}位 `) : '';
+                    return `<tr><td class="name">${medal}${pl.name}</td>${cells}<td class="total">${sr.totals[i] || 0}</td></tr>`;
+                }).join('');
+                return `
+                    <div class="series-box">
+                        <div style="font-weight:900; color:#7dd3fc; margin-bottom:6px;">🔁 ${isFinal ? '総合結果（合計VP）' : `通算成績（第${sr.round + 1} / ${sr.rounds} 戦終了）`}</div>
+                        <table class="series-table"><tr><th>プレイヤー</th>${head}<th>合計</th></tr>${rows}</table>
+                    </div>`;
+            }
+
+            /* リザルト画面のボタン */
+            renderResultActions() {
+                const box = document.getElementById('result-actions');
+                const sr = this.series;
+                const back = `<button class="game-btn ${sr && !sr.finished ? 'blue' : ''}" style="width:100%;" onclick="sound.playSe('click'); game.requestLeaveSeries()">${sr && !sr.finished ? '途中でやめて対戦前の画面へ' : '対戦前の画面へ戻る 🔄'}</button>`;
+                if (!sr) { box.innerHTML = back; return; }
+                if (sr.finished) { box.innerHTML = back; return; }
+                const isLast = sr.round + 1 >= sr.rounds;
+                if (isLast) {
+                    box.innerHTML = `<button class="game-btn green" style="width:100%; padding:13px;" onclick="sound.playSe('victory'); game.showSeriesFinal()">総合結果を見る 🏆</button>`;
+                    return;
+                }
+                const canAdvance = !this.online || Net.isHost;
+                const canLeave = !this.online || Net.isHost;
+                box.innerHTML = `<button class="game-btn green" style="width:100%; padding:13px;" ${canAdvance ? '' : 'disabled'} onclick="sound.playSe('start'); game.nextSeriesRound()">${canAdvance ? `次の対戦へ ▶（第${sr.round + 2}戦：デッキ交換）` : '⏳ ホストが次の対戦を開始するのを待っています…'}</button>` +
+                    (canLeave ? back : '');
+            }
+
+            requestLeaveSeries() {
+                const sr = this.series;
+                if (sr && !sr.finished) {
+                    this.showConfirm('デッキ交換モードを途中でやめて、対戦前の画面に戻りますか？' + (this.online ? '\n参加者全員の対戦が終了します。' : ''), () => {
+                        if (this.online && Net.isHost) Net.broadcast({ t: 'endgame' });
+                        this.reset();
+                    });
+                    return;
+                }
+                this.reset();
+            }
+
+            /* 全戦終了後の総合結果 */
+            showSeriesFinal() {
+                const sr = this.series;
+                if (!sr) return;
+                sr.finished = true;
+                document.getElementById('result-title').innerText = `👑 総合結果（全${sr.rounds}戦）`;
+                const order = this.players.map((pl, i) => i).sort((a, b) => (sr.totals[b] || 0) - (sr.totals[a] || 0));
+                const champ = this.players[order[0]];
+                document.getElementById('f-results').innerHTML = `
+                    <div class="result-card-row" style="border:2px solid #ffd700; background:rgba(255,215,0,0.16); text-align:center;">
+                        <div style="font-size:0.85rem; color:#fde68a;">総合優勝</div>
+                        <div style="font-size:1.5rem; font-weight:900; color:#ffd700;">👑 ${champ.name}</div>
+                        <div style="font-size:0.95rem; font-weight:900;">合計 ${sr.totals[order[0]] || 0} VP</div>
+                    </div>
+                    ${this.renderSeriesTable(true)}`;
+                this.renderResultActions();
             }
 
             reset() {
@@ -7986,6 +8427,9 @@
             seats: [],        // ホストのみ：[{ pid, name, deck, conn }]
             view: [],         // 全員：[{ pid, name, deck }]
             maxTurns: 5,
+            questMode: 'on',
+            matchMode: 'single',
+            seriesOrder: null,
             started: false,
             busy: false,
             inLobby: false,
@@ -8079,7 +8523,7 @@
                 Net.myPid = 'host';
                 peer.on('open', () => {
                     if (token !== Net.token) return;
-                    this.seats = [{ pid: 'host', name, deck, avatar: game.getSavedAvatar(), conn: null }];
+                    this.seats = [{ pid: 'host', name, deck, prefs: this.loadMyPrefs(), avatar: game.getSavedAvatar(), conn: null }];
                     this.started = false;
                     this.busy = false;
                     this.showLobby(code);
@@ -8117,13 +8561,17 @@
                     const base = nm;
                     let n = 2;
                     while (this.seats.some(s => s.name === nm)) nm = `${base}${n++}`;
-                    this.seats.push({ pid: conn.peer, name: nm, deck: validDeck(d.deck), avatar: validAvatar(d.avatar), conn });
+                    this.seats.push({ pid: conn.peer, name: nm, deck: validDeck(d.deck), prefs: this.cleanPrefs(d.prefs), avatar: validAvatar(d.avatar), conn });
                     Net.guests.push({ conn });
                     sound.playSe('select');
                     this.broadcastLobby();
                 } else if (d.t === 'profile') {
                     const seat = this.seats.find(s => s.conn === conn);
-                    if (seat && !this.started) { seat.deck = validDeck(d.deck); this.broadcastLobby(); }
+                    if (seat && !this.started) {
+                        if (d.deck) seat.deck = validDeck(d.deck);
+                        if (d.prefs) seat.prefs = this.cleanPrefs(d.prefs);
+                        this.broadcastLobby();
+                    }
                 } else if (d.t === 'act') {
                     if (!game.online) return;
                     game.applyNetAct(d.a, d.h);
@@ -8150,9 +8598,9 @@
             },
 
             broadcastLobby() {
-                this.view = this.seats.map(s => ({ pid: s.pid, name: s.name, deck: s.deck, avatar: s.avatar || '' }));
+                this.view = this.seats.map(s => ({ pid: s.pid, name: s.name, deck: s.deck, prefs: s.prefs || [], avatar: s.avatar || '' }));
                 this.seats.forEach(s => {
-                    if (s.conn) safeSend(s.conn, { t: 'lobby', seats: this.view, you: s.pid, maxTurns: this.maxTurns });
+                    if (s.conn) safeSend(s.conn, { t: 'lobby', seats: this.view, you: s.pid, maxTurns: this.maxTurns, questMode: this.questMode, matchMode: this.matchMode });
                 });
                 this.renderLobby();
             },
@@ -8160,6 +8608,39 @@
             changeTurns(v) {
                 if (!Net.isHost || this.started) return;
                 this.maxTurns = parseInt(v, 10) || 5;
+                this.broadcastLobby();
+            },
+
+            cleanPrefs(arr) {
+                if (!Array.isArray(arr)) return [];
+                return arr.slice(0, 4).map(validDeck);
+            },
+            loadMyPrefs() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem('tactical_poker_online_prefs') || '[]');
+                    const p = this.cleanPrefs(saved);
+                    if (p.length === 4) return p;
+                } catch (e) {}
+                return Object.keys(DECKS).slice(0, 4);
+            },
+            changeMyPrefs() {
+                const prefs = [];
+                document.querySelectorAll('.lobby-pref-sel').forEach(el => { prefs[+el.dataset.rank] = validDeck(el.value); });
+                localStorage.setItem('tactical_poker_online_prefs', JSON.stringify(prefs));
+                sound.playSe('select');
+                if (Net.isHost) {
+                    const me = this.seats.find(s => s.pid === 'host');
+                    if (me) me.prefs = prefs;
+                    this.broadcastLobby();
+                } else {
+                    safeSend(Net.hostConn, { t: 'profile', prefs });
+                }
+            },
+            changeModes() {
+                if (!Net.isHost || this.started) return;
+                this.questMode = this.$('lobby-quest-select').value === 'off' ? 'off' : 'on';
+                this.matchMode = this.$('lobby-match-select').value === 'rotation' ? 'rotation' : 'single';
+                sound.playSe('select');
                 this.broadcastLobby();
             },
 
@@ -8179,16 +8660,45 @@
                 if (!Net.isHost || this.started || this.seats.length < 2) return;
                 this.started = true;
                 // 手番順をランダムに決める
-                const order = this.seats.map(s => ({ pid: s.pid, name: s.name, deck: s.deck, avatar: s.avatar || '' }));
+                const order = this.seats.map(s => ({ pid: s.pid, name: s.name, deck: s.deck, prefs: s.prefs || [], avatar: s.avatar || '' }));
                 for (let i = order.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
                     [order[i], order[j]] = [order[j], order[i]];
                 }
+                let series = null;
+                if (this.matchMode === 'rotation') {
+                    const N = order.length;
+                    const prefsList = order.map(o => (o.prefs || []).slice(0, N));
+                    const baseDecks = assignDecksByPreference(prefsList);
+                    series = { round: 0, rounds: N, baseDecks, prefsList, totals: new Array(N).fill(0), history: [], finished: false };
+                    order.forEach((o, i) => { o.deck = rotatedDeck(baseDecks, i, 0); });
+                }
+                order.forEach(o => { delete o.prefs; });
+                this.seriesOrder = order;
                 const cfg = {
                     seed: Math.floor(Math.random() * 4294967296) >>> 0,
                     maxTurns: this.maxTurns,
-                    players: order
+                    questMode: this.questMode,
+                    players: order,
+                    series
                 };
+                Net.broadcast({ t: 'start', cfg });
+                game.startOnline(cfg, 'host');
+            },
+
+            /* デッキ交換モード：次の対戦（ホストのみ） */
+            startNextRound() {
+                if (!Net.isHost || !game.series || !this.seriesOrder) return;
+                const sr = JSON.parse(JSON.stringify(game.series));
+                sr.round += 1;
+                if (sr.round >= sr.rounds) return;
+                const players = this.seriesOrder.map((o, i) => ({ ...o, deck: rotatedDeck(sr.baseDecks, i, sr.round) }));
+                // 途中で抜けた人がいれば続けられない
+                if (players.some(o => o.pid !== 'host' && !this.seats.some(s => s.pid === o.pid))) {
+                    Lobby.showNotice('参加者が抜けたため、次の対戦を開始できません。');
+                    return;
+                }
+                const cfg = { seed: Math.floor(Math.random() * 4294967296) >>> 0, maxTurns: this.maxTurns, questMode: this.questMode, players, series: sr };
                 Net.broadcast({ t: 'start', cfg });
                 game.startOnline(cfg, 'host');
             },
@@ -8215,7 +8725,7 @@
                         if (token !== Net.token) return;
                         opened = true;
                         clearTimeout(timer);
-                        conn.send({ t: 'hello', name, deck, avatar: game.getSavedAvatar() });
+                        conn.send({ t: 'hello', name, deck, prefs: this.loadMyPrefs(), avatar: game.getSavedAvatar() });
                         this.setStatus('✅ 接続しました。ホストの応答を待っています…');
                     });
                     conn.on('data', d => { if (token === Net.token) this.onHostMessage(d); });
@@ -8236,6 +8746,8 @@
                     case 'lobby':
                         this.view = Array.isArray(d.seats) ? d.seats : [];
                         this.maxTurns = d.maxTurns || 5;
+                        this.questMode = d.questMode === 'off' ? 'off' : 'on';
+                        this.matchMode = d.matchMode === 'rotation' ? 'rotation' : 'single';
                         this.busy = false;
                         if (!this.inLobby) this.showLobby(Net.code);
                         this.renderLobby();
@@ -8313,12 +8825,29 @@
                     const s = this.view[i];
                     if (!s) { html += `<div class="lobby-seat empty">空席</div>`; continue; }
                     const isMe = s.pid === Net.myPid;
+                    const rot = this.matchMode === 'rotation';
+                    const n = this.view.length;
+                    const deckLabel = rot
+                        ? '希望：' + (s.prefs || []).slice(0, Math.max(2, n)).map(d => DECK_LABELS[d] || d).join('＞')
+                        : (DECK_LABELS[s.deck] || s.deck);
                     html += `<div class="lobby-seat ${isMe ? 'me' : ''}">
                         <span>${s.pid === 'host' ? '👑 ' : '🎮 '}${s.name}${isMe ? '（あなた）' : ''}</span>
-                        <span class="seat-deck">${DECK_LABELS[s.deck] || s.deck}</span>
+                        <span class="seat-deck" style="white-space:normal; text-align:right;">${deckLabel}</span>
                     </div>`;
                 }
                 list.innerHTML = html;
+                // モード表示と、デッキ選択欄の切り替え
+                const rot = this.matchMode === 'rotation';
+                const info = this.$('lobby-mode-info');
+                if (info) info.innerHTML = `🎯 クエスト：<b>${this.questMode === 'off' ? 'なし' : 'あり'}</b>　🔁 対戦形式：<b>${rot ? `デッキ交換（${Math.max(2, this.view.length)}戦）` : '1回勝負'}</b>` +
+                    (rot ? '<br>希望順位をもとに全員のデッキが被らないよう配り、1戦ごとに時計回りで交換します。' : '');
+                this.$('lobby-pref-box').style.display = rot ? '' : 'none';
+                this.$('lobby-deck-box').style.display = rot ? 'none' : '';
+                const myPrefs = this.loadMyPrefs();
+                document.querySelectorAll('.lobby-pref-sel').forEach(el => { if (document.activeElement !== el) el.value = myPrefs[+el.dataset.rank] || el.value; });
+                const qs = this.$('lobby-quest-select'), ms = this.$('lobby-match-select');
+                if (qs) qs.value = this.questMode;
+                if (ms) ms.value = this.matchMode;
                 const startBtn = this.$('lobby-start-btn');
                 if (Net.isHost && startBtn) {
                     const n = this.view.length;
