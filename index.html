@@ -3065,11 +3065,11 @@
                 <button type="button" class="hh-card red" style="--i:1;" onclick="sound.playSe('click'); game.openCardHubModal()">
                     <span class="hh-corner"><b>K</b>♥</span><span class="hh-icon">🗂️</span><span class="hh-label">カード</span><span class="hh-sub">一覧・デッキ</span><span class="hh-corner br"><b>K</b>♥</span>
                 </button>
-                <button type="button" class="hh-card" style="--i:2;" onclick="sound.playSe('click'); game.openSettingsScreen()">
-                    <span class="hh-corner"><b>Q</b>♣</span><span class="hh-icon">⚙️</span><span class="hh-label">設定</span><span class="hh-sub">音量など</span><span class="hh-corner br"><b>Q</b>♣</span>
+                <button type="button" class="hh-card" style="--i:2;" onclick="sound.playSe('click'); game.openTutorial()">
+                    <span class="hh-corner"><b>Q</b>♣</span><span class="hh-icon">📘</span><span class="hh-label">遊び方</span><span class="hh-sub">チュートリアル</span><span class="hh-corner br"><b>Q</b>♣</span>
                 </button>
-                <button type="button" class="hh-card red" style="--i:3;" onclick="sound.playSe('click'); game.openTutorial()">
-                    <span class="hh-corner"><b>J</b>♦</span><span class="hh-icon">📘</span><span class="hh-label">遊び方</span><span class="hh-sub">チュートリアル</span><span class="hh-corner br"><b>J</b>♦</span>
+                <button type="button" class="hh-card red" style="--i:3;" onclick="sound.playSe('click'); game.openSettingsScreen()">
+                    <span class="hh-corner"><b>J</b>♦</span><span class="hh-icon">⚙️</span><span class="hh-label">設定</span><span class="hh-sub">音量など</span><span class="hh-corner br"><b>J</b>♦</span>
                 </button>
                 <button type="button" class="hh-card back" style="--i:4;" aria-label="カードの裏" onclick="sound.playSe('select'); this.classList.remove('wiggle'); void this.offsetWidth; this.classList.add('wiggle');">
                     <span class="hh-back-pattern">♠♥<br>♦♣</span>
@@ -3087,7 +3087,6 @@
             <div style="display:flex; flex-direction:column; gap:12px;">
                 <button class="game-btn" style="padding:14px;" onclick="sound.playSe('click'); game.openCpuSetup()">🤖 CPU / ローカル対戦</button>
                 <button class="game-btn blue" style="padding:14px;" onclick="sound.playSe('click'); game.openRoomCodeScreen()">🔐 プライベート対戦（4桁部屋番号）</button>
-                <button class="game-btn green" style="padding:14px;" onclick="sound.playSe('click'); game.openTutorial()">📘 チュートリアル（遊び方）</button>
             </div>
             <button class="game-btn red" style="margin-top:16px; width:100%;" onclick="sound.playSe('cancel'); game.closeBattleModeModal()">タイトルへ戻る</button>
         </div>
@@ -3487,7 +3486,7 @@
             <h2 style="color:#ffd700; margin-top:0;">⚙️ 設定</h2>
             <div class="avatar-setting">
                 <div class="avatar-setting-top">
-                    <div id="avatar-preview" class="avatar-preview">🪶</div>
+                    <div id="avatar-preview" class="avatar-preview">🃏</div>
                     <div style="flex:1;">
                         <div style="font-weight:900; color:#ffd700; margin-bottom:6px;">🙂 プレイヤーアイコン</div>
                         <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -3990,8 +3989,8 @@
         const DAIFUGO_ORDER = ['3','4','5','6','7','8','9','10','J','Q','K','A','2'];
         function daifugoStrength(r) { return DAIFUGO_ORDER.indexOf(r) + 1; }
         const VALUES = {'A':14,'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13};
-        const AVATARS = ['🪶', '🍰', '🦊', '🦉'];
-        const AVATAR_PRESETS = ['🪶', '🍰', '🦊', '🦉', '🐱', '🐶', '🐼', '🐸', '🦁', '🐯', '🐰', '🐻', '🐲', '🦄', '👑', '🎩', '🧙', '🥷', '🤠', '👻', '🌸', '⭐', '🔥', '💎'];
+        const AVATARS = ['🃏', '🍰', '🦊', '🦉'];
+        const AVATAR_PRESETS = ['🃏', '🪶', '🍰', '🦊', '🦉', '🐱', '🐶', '🐼', '🐸', '🦁', '🐯', '🐰', '🐻', '🐲', '🦄', '👑', '🎩', '🧙', '🥷', '🤠', '👻', '🌸', '⭐', '🔥', '💎'];
         /* アイコンとして使える値か（絵文字、または縮小済みの画像データ） */
         function validAvatar(v) {
             if (typeof v !== 'string' || !v) return '';
@@ -7813,7 +7812,7 @@
                 return `
                     <div class="tut-map">
                         ${box('top', '📜 ログ ｜ 🎯クエスト ｜ ⏹終了 ｜ 🎵BGM ｜ ターン数', 'tm-top')}
-                        <div class="tm-row">${box('oppdiscard', '捨', 'tm-small')}${box('opp', '👤 相手の席<br><small>アイコン・コスト・特殊札</small>', 'tm-opp')}</div>
+                        <div class="tm-row">${box('oppdiscard', '捨て札', 'tm-small')}${box('opp', '👤 相手の席<br><small>アイコン・コスト・特殊札</small>', 'tm-opp')}</div>
                         ${box('banner', '💬 説明エリア（選んだカードの効果など）', 'tm-banner')}
                         <div class="tm-row">
                             ${box('deck', '山札', 'tm-small')}${box('discard', '捨て札', 'tm-small')}
@@ -7872,7 +7871,7 @@
                             ${map(['discard', 'oppdiscard'], { discard: 1, oppdiscard: 2 })}
                             <div class="tut-flow">
                                 <div><b>①</b> 自分の<b>捨て札</b>ボタン：自分の情報を表示</div>
-                                <div><b>②</b> 相手の<b>捨</b>ボタン：その相手の情報を表示</div>
+                                <div><b>②</b> 相手の<b>捨て札</b>ボタン：その相手の情報を表示</div>
                             </div>
                             <p>開いた画面の上のタブで切り替えます：<br><b>🗑️ 捨て札</b> ／ <b>✨ 特殊札</b></p>
                             <p style="font-size:0.8rem; color:#a5d6a7;">森・金貨・証拠のように同じ特殊札が何枚もあるときは「×3」のようにまとめて表示されます。</p>` },
@@ -11573,9 +11572,11 @@
             buildGraveRetrieveChoice(actor) {
                 const pg = this.pendingGraveRetrieve;
                 const already = pg.recovered.length;
+                // 選べる位置は、この画面を作った時点で決める（このあと出したカード自身が捨て札に積まれても、ずれないように）
+                pg.allowed = actor.discardPile.map((_, i) => i).filter(i => !pg.topN || i >= actor.discardPile.length - pg.topN);
                 return {
                     headline: `<span style="color:#fde047;">💀 捨て札（墓地）${pg.topN ? `の上から${pg.topN}枚の中` : ''}から手札に回収するカードをタップしてください（あと${pg.remaining}枚まで）</span>`,
-                    cardsHtml: actor.discardPile.map((c, idx) => (pg.topN && idx < actor.discardPile.length - pg.topN) ? '' : `
+                    cardsHtml: actor.discardPile.map((c, idx) => !pg.allowed.includes(idx) ? '' : `
                         <div class="selectable-hand-choice" onclick="game.pick('resolveGraveRetrieve', ${actor.index}, ${idx})">
                             ${renderChoiceCardHtml(c, c.isSpecialOrigin ? null : actor.getSkill(c), '💀 回収')}
                         </div>
@@ -11589,7 +11590,7 @@
                 const pg = this.pendingGraveRetrieve;
                 if (!pg || pg.used || pg.actorIdx !== actorIdx) return;
                 const actor = this.players[actorIdx];
-                if (discardIdx >= 0 && pg.topN && discardIdx < actor.discardPile.length - pg.topN) return;
+                if (discardIdx >= 0 && pg.allowed && !pg.allowed.includes(discardIdx)) return;
                 if (discardIdx >= 0) {
                     const recovered = actor.discardPile.splice(discardIdx, 1)[0];
                     if (recovered) {
