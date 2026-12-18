@@ -1059,6 +1059,36 @@
             box-shadow: 0 0 18px #ffd700;
             border-width: 3.5px;
         }
+        .gal-card-wrap { position: relative; }
+        .act-timer { position: relative; align-self: center; margin: 0 auto 4px; z-index: 5; pointer-events: none; white-space: nowrap; width: max-content;
+            background: rgba(0,0,0,0.7); color: #fde68a; font-weight: 900; font-size: 0.78rem; padding: 3px 12px; border-radius: 999px; border: 1px solid rgba(253,230,138,0.45); box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+        .act-timer.mine { font-size: 1rem; background: rgba(30, 64, 175, 0.9); color: #fff; border-color: #93c5fd; }
+        .act-timer.urgent { background: rgba(185, 28, 28, 0.92); color: #fff; border-color: #fecaca; animation: actTimerPulse 0.5s ease-in-out infinite alternate; }
+        .act-timer small { font-size: 0.72em; opacity: 0.85; }
+        @keyframes actTimerPulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+        .auto-badge { display: inline-block; font-size: 0.6rem; font-weight: 900; color: #0f172a; background: #a5b4fc; border-radius: 999px; padding: 0 5px; vertical-align: middle; }
+        .auto-badge.dq { background: #fca5a5; }
+        .result-dq-tag { display: inline-block; font-size: 0.66rem; font-weight: 900; color: #fff; background: #b91c1c; padding: 1px 7px; border-radius: 999px; vertical-align: middle; margin-left: 4px; }
+        .result-dq-tag.afk { background: #4338ca; }
+        .lobby-close-note { font-size: 0.8rem; font-weight: 900; color: #fca5a5; background: rgba(127,29,29,0.35); border: 1px solid rgba(252,165,165,0.5); border-radius: 8px; padding: 5px 8px; margin: 4px 0 8px; }
+        select.player-role-sel.role-fixed { opacity: 0.75; cursor: default; }
+        .gal-card-wrap .tcg-suit-rank { visibility: hidden; }
+        .gal-count { position: absolute; top: -8px; right: -8px; min-width: 30px; padding: 2px 7px; border-radius: 999px; font-weight: 900; font-size: 0.95rem; color: #3a2a0a;
+            background: linear-gradient(180deg, #fde68a, #f59e0b); border: 2px solid #fff7d1; box-shadow: 0 2px 6px rgba(0,0,0,0.6); text-align: center; z-index: 2; }
+        .gal-insp-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.95rem; }
+        .gal-insp-cost { font-weight: 900; color: #7dd3fc; font-size: 0.82rem; }
+        .gal-insp-count { font-weight: 900; color: #3a2a0a; background: #fbbf24; border-radius: 999px; padding: 1px 9px; font-size: 0.8rem; }
+        .gal-insp-desc { margin: 5px 0; }
+        .gal-insp-cards { font-size: 0.8rem; color: #fde68a; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+        .gal-ct { background: #fff; color: #111; font-weight: 900; border-radius: 4px; padding: 0 5px; font-size: 0.8rem; }
+        .gal-ct.red { color: #d32f2f; }
+        .gal-matrix-wrap { overflow-x: auto; margin-top: 8px; }
+        .gal-matrix { border-collapse: separate; border-spacing: 2px; margin: 0 auto; }
+        .gal-matrix th { font-size: 0.68rem; color: #fde68a; font-weight: 900; padding: 0 1px; min-width: 18px; text-align: center; }
+        .gal-matrix th.red { color: #f87171; }
+        .gal-matrix td { width: 20px; height: 18px; border-radius: 4px; cursor: pointer; background: color-mix(in srgb, var(--cc) 28%, transparent); border: 1px solid color-mix(in srgb, var(--cc) 45%, transparent); }
+        .gal-matrix td.on { background: var(--cc); box-shadow: 0 0 0 2px #fff7d1, 0 0 8px #fde047; }
+        .gal-matrix-note { font-size: 0.68rem; color: #cbd5e1; margin-top: 4px; text-align: center; }
         .gallery-rank-caption {
             font-size: 0.72rem;
             font-weight: bold;
@@ -1224,6 +1254,38 @@
         }
 
         /* 特殊勝利カットイン演出 */
+        /* 特殊勝利の決め手の札（画面中央で光らせる） */
+        #special-victory-prompt-modal { background: radial-gradient(circle at 50% 38%, rgba(120, 78, 0, 0.88) 0%, rgba(30, 18, 0, 0.94) 42%, rgba(0, 0, 0, 0.97) 75%); }
+        #special-victory-prompt-modal .modal-box { max-width: 520px !important; max-height: 98vh; overflow-y: auto; overflow-x: hidden; background: transparent; border: none; box-shadow: none; padding: 8px 12px; }
+        #sv-prompt-title { font-size: clamp(1.5rem, 6vw, 2.2rem); font-weight: 900; letter-spacing: 0.06em; color: #fff7d1 !important;
+            text-shadow: 0 0 6px #fbbf24, 0 0 18px #f59e0b, 0 3px 0 #7a5410; animation: svkTitle 0.5s cubic-bezier(0.22, 1.4, 0.36, 1) both; }
+        #sv-prompt-player-name { color: #fde68a !important; text-shadow: 0 2px 6px rgba(0,0,0,0.8); }
+        #special-victory-prompt-modal #sv-prompt-desc { background: rgba(0,0,0,0.5) !important; border-color: rgba(253,224,71,0.35) !important; font-size: 0.8rem !important; }
+        .sv-showcase .svk-spark { position: absolute; top: 110px; left: 50%; color: #fff6b0; font-size: 14px; pointer-events: none; opacity: 0;
+            animation: svkSpark 1.6s ease-out infinite; text-shadow: 0 0 8px #fde047; }
+        @keyframes svkSpark { 0% { transform: translate(-50%, -50%) rotate(var(--a)) translateY(-40px) scale(0.4); opacity: 0; }
+            25% { opacity: 1; } 100% { transform: translate(-50%, -50%) rotate(var(--a)) translateY(-150px) scale(1); opacity: 0; } }
+        @keyframes svkTitle { 0% { transform: scale(2.2); opacity: 0; } 100% { transform: none; opacity: 1; } }
+        .sv-showcase { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 2px 0 8px; }
+        .sv-showcase .svk-rays { position: absolute; left: 50%; top: 110px; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none;
+            background: repeating-conic-gradient(rgba(255,215,0,0.28) 0deg 10deg, transparent 10deg 24deg);
+            -webkit-mask: radial-gradient(circle, #000 25%, transparent 70%); mask: radial-gradient(circle, #000 25%, transparent 70%);
+            animation: svkSpin 9s linear infinite; }
+        .sv-showcase .svk-label { position: relative; font-size: 0.8rem; font-weight: 900; color: #3a2a0a; background: linear-gradient(90deg, #fde68a, #fbbf24); padding: 2px 12px; border-radius: 999px; box-shadow: 0 0 12px rgba(251,191,36,0.8); }
+        .sv-showcase .svk-row { position: relative; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .sv-showcase .svk-big { zoom: 2.05; animation: svkPop 0.6s cubic-bezier(0.22, 1.4, 0.36, 1) both; }
+        .sv-showcase .svk-big .vm-tcg-inner, .sv-showcase .svk-big .visual-mini-card { animation: svkGlow 1.2s ease-in-out 0.5s infinite alternate; border-radius: 9px; }
+        .sv-showcase .svk-big .choice-tcg-label { display: none; }
+        .sv-showcase .svk-hand { position: relative; display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin-top: 4px; opacity: 0; animation: svkFade 0.4s ease 0.5s forwards; }
+        .sv-showcase .svk-hand .choice-tcg-label { display: none; }
+        .sv-showcase .svk-hand > div { zoom: 0.72; }
+        .sv-showcase .svk-hand .svk-hit .vm-tcg-inner, .sv-showcase .svk-hand .svk-hit .visual-mini-card { box-shadow: 0 0 0 3px #fde047, 0 0 14px rgba(253,224,71,0.9); }
+        .sv-prompt-actions { transition: opacity 0.35s ease; }
+        .sv-prompt-actions.hidden { opacity: 0; pointer-events: none; height: 0; overflow: hidden; }
+        @keyframes svkPop { 0% { transform: scale(0.2) rotate(-12deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+        @keyframes svkGlow { from { box-shadow: 0 0 10px 2px rgba(253,224,71,0.7); } to { box-shadow: 0 0 26px 8px rgba(253,224,71,1); } }
+        @keyframes svkSpin { to { transform: rotate(360deg); } }
+        @keyframes svkFade { to { opacity: 1; } }
         .special-victory-cutin {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -1508,6 +1570,11 @@
             padding: 10px 12px;
             margin-bottom: 10px;
         }
+        /* 自分のプレイヤー（順位に関係なく強調） */
+        .result-card-row.result-me { border: 2px solid #38bdf8; background: linear-gradient(180deg, rgba(56,189,248,0.22), rgba(0,0,0,0.45) 70%);
+            box-shadow: 0 0 0 1px rgba(56,189,248,0.35), 0 0 18px rgba(56,189,248,0.45); }
+        .result-me-tag { display: inline-block; font-size: 0.68rem; font-weight: 900; color: #0c2a3a; background: #7dd3fc; padding: 1px 8px; border-radius: 999px; vertical-align: middle; margin-left: 4px; }
+        .series-table tr.series-me td { background: rgba(56,189,248,0.2); }
 
         .title-screen-wrap {
             display: flex;
@@ -2850,6 +2917,24 @@
             .hh-sub { display: none; }
             .hh-label { font-size: calc(var(--hh-w) * 0.19); }
         }
+        /* ミッション */
+        .hh-mission .hh-label { font-size: calc(var(--hh-w) * 0.15); }
+        .hh-mission .hh-sub { display: block !important; color: #b45309; font-weight: 900; font-size: calc(var(--hh-w) * 0.12); }
+        .mission-box { max-width: 560px; width: 94vw; max-height: calc(100dvh - 24px); display: flex; flex-direction: column; }
+        .mission-list { overflow-y: auto; display: flex; flex-direction: column; gap: 7px; text-align: left; padding-right: 2px; }
+        .mission-sec { font-weight: 900; color: #7dd3fc; font-size: 0.85rem; margin: 8px 0 0; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.25); }
+        .mission-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.15); }
+        .mission-row.done { border-color: #4ade80; background: rgba(22, 101, 52, 0.35); }
+        .mission-deck { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; background: linear-gradient(160deg, var(--dc), rgba(0,0,0,0.5)); box-shadow: 0 0 0 2px rgba(255,255,255,0.25); }
+        .mission-row:not(.done) .mission-deck { filter: grayscale(0.7) brightness(0.8); }
+        .mission-body { flex: 1; min-width: 0; }
+        .mission-title { font-weight: 900; font-size: 0.88rem; color: #fff; }
+        .mission-reward { font-size: 0.72rem; color: #fde68a; margin-top: 1px; }
+        .mission-bar { height: 6px; background: rgba(255,255,255,0.15); border-radius: 4px; overflow: hidden; margin-top: 5px; }
+        .mission-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #facc15, #4ade80); }
+        .mission-num { flex: 0 0 auto; font-weight: 900; font-size: 0.8rem; color: #fde047; }
+        .unlock-banner { margin-bottom: 10px; padding: 10px; border-radius: 12px; text-align: center; font-weight: 900; color: #fff; background: linear-gradient(135deg, #b45309, #7c2d12); border: 2px solid #fde047; box-shadow: 0 0 16px rgba(253,224,71,0.6); }
+        .unlock-deck { display: inline-block; margin: 4px 4px 0; padding: 3px 10px; border-radius: 999px; background: rgba(0,0,0,0.35); }
         #chip-pop {
             position: fixed; z-index: 4000; display: none;
             max-width: min(300px, calc(100vw - 16px));
@@ -2902,7 +2987,7 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.35); backdrop-filter: blur(2px);
         }
         .dp-name { font-size: clamp(2.2rem, 5.6vw, 4.2rem); font-weight: 900; color: #f6d365; line-height: 1.05; letter-spacing: 0.04em;
-            text-shadow: 0 3px 0 #6b4a12, 0 6px 14px rgba(0,0,0,0.6); -webkit-text-stroke: 1px #3a2a0a; }
+            text-shadow: 0 2px 0 #7a5410, 0 4px 12px rgba(0,0,0,0.6); }
         .dp-stats { display: flex; gap: 18px; margin: 8px 0 6px; font-size: clamp(0.95rem, 1.8vw, 1.25rem); font-weight: 900; }
         .dp-stats .hp { color: #f87171; } .dp-stats .gold { color: #fbbf24; } .dp-stats .star { color: #fde68a; }
         .dp-flavor { font-size: clamp(0.85rem, 1.5vw, 1.05rem); line-height: 1.6; color: #f1f5f9; font-weight: 700; }
@@ -2917,9 +3002,11 @@
             position: absolute; left: 50%; bottom: calc(3vh + 66px + 100px); transform: translateX(-50%);
             display: flex; align-items: center; gap: 10px; width: min(640px, 92vw);
         }
-        .dp-cond-arrow { flex: 0 0 auto; width: 0; height: 0; border-top: 20px solid transparent; border-bottom: 20px solid transparent; border-right: 30px solid #f5b70a;
+        /* 勝利条件の候補の切り替え：右側に上下のボタン */
+        .dp-cond-nav { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; }
+        .dp-cond-arrow { flex: 0 0 auto; width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-bottom: 22px solid #f5b70a;
             background: none; cursor: pointer; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.5)); padding: 0; }
-        .dp-cond-arrow.right { border-right: none; border-left: 30px solid #f5b70a; }
+        .dp-cond-arrow.down { border-bottom: none; border-top: 22px solid #f5b70a; }
         .dp-cond-arrow:disabled { opacity: 0.25; cursor: default; }
         .dp-cond { flex-wrap: wrap; }
         .dp-cond-head { order: -1; flex: 0 0 100%; text-align: center; font-size: clamp(0.7rem, 1.25vw, 0.86rem); font-weight: 900; color: #fde68a;
@@ -2930,7 +3017,7 @@
         .dp-cond-title { color: #fbbf24; font-weight: 900; font-size: clamp(0.95rem, 1.7vw, 1.15rem); }
         .dp-cond-sum { font-size: clamp(0.74rem, 1.3vw, 0.9rem); font-weight: 700; color: #f1f5f9; line-height: 1.4; }
 
-        .dp-thumbs { position: absolute; left: 50%; bottom: calc(3vh + 66px); transform: translateX(-50%); width: max-content; max-width: min(96vw, 760px) !important; display: flex; gap: 10px; max-width: 96vw; justify-content: center; flex-wrap: wrap; }
+        .dp-thumbs { position: absolute; left: 50%; bottom: calc(3vh + 66px + 16px); transform: translateX(-50%); width: max-content; max-width: min(96vw, 760px) !important; display: flex; gap: 10px; row-gap: 20px; max-width: 96vw; justify-content: center; flex-wrap: wrap; }
         .dp-thumb {
             position: relative; width: 66px; height: 72px; border-radius: 6px; border: 3px solid rgba(0,0,0,0.5); cursor: pointer; padding: 0;
             background: linear-gradient(160deg, color-mix(in srgb, var(--tc) 88%, #fff), color-mix(in srgb, var(--tc) 45%, #000));
@@ -2971,11 +3058,12 @@
             .dp-feature { margin-top: 8px; }
             .dp-feature-icon { width: 2.4rem; height: 2.4rem; font-size: 1.25rem; }
             .dp-cond { position: absolute; bottom: auto; top: calc(25vh + var(--info-h, 230px) + 10px); width: 94vw; gap: 6px; }
-            .dp-cond-arrow { border-top-width: 14px; border-bottom-width: 14px; border-right-width: 20px; }
-            .dp-cond-arrow.right { border-left-width: 20px; }
+            .dp-cond-arrow { border-left-width: 14px; border-right-width: 14px; border-bottom-width: 17px; }
+            .dp-cond-arrow.down { border-top-width: 17px; }
+            .dp-cond-nav { gap: 6px; }
             .dp-cond-box { padding: 6px 10px; min-height: 0; }
             .dp-cond-num { width: 2.1rem; height: 2.1rem; font-size: 0.9rem; }
-            .dp-thumbs { bottom: 74px; gap: 6px; width: 94vw; max-width: 94vw !important; }
+            .dp-thumbs { bottom: 84px; gap: 6px; row-gap: 14px; width: 94vw; max-width: 94vw !important; }
             .dp-actions { bottom: 12px; width: 94vw; gap: 10px; }
             .dp-actions .game-btn { padding: 11px 8px; font-size: 0.95rem; }
             .dp-thumb { width: calc((94vw - 6 * 6px) / 7); height: 50px; border-width: 2px; }
@@ -2984,13 +3072,13 @@
             .dp-slots { top: auto; bottom: 64px; left: 50%; right: auto; transform: translateX(-50%); flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 5px 7px; gap: 4px; min-width: 0; width: 94vw; box-sizing: border-box; }
             .dp-slots-title { width: 100%; text-align: center; font-size: 0.7rem; }
             .dp-slot { font-size: 0.7rem; padding: 3px 6px; flex: 1 1 0; min-width: 0; }
-            #deck-picker.multi .dp-thumbs { bottom: calc(74px + 62px); }
+            #deck-picker.multi .dp-thumbs { bottom: calc(84px + 62px); }
         }
         @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
             .dp-info { top: 12vh; padding: 10px 14px; }
             .dp-name { font-size: 2rem; }
             .dp-cond { bottom: calc(8px + 56px + 72px); }
-            .dp-thumbs { bottom: 62px; }
+            .dp-thumbs { bottom: 72px; }
             .dp-thumb { width: 56px; height: 62px; }
             .dp-actions { bottom: 8px; }
             .dp-actions .game-btn { padding: 8px; }
@@ -3022,10 +3110,12 @@
         <div class="dp-heading" id="dp-heading"></div>
         <div class="dp-info" id="dp-info"></div>
         <div class="dp-cond">
-            <button type="button" class="dp-cond-arrow" id="dp-cond-prev" aria-label="前の勝利条件" onclick="DeckPicker.stepCond(-1)"></button>
             <div class="dp-cond-head" id="dp-cond-head"></div>
             <div class="dp-cond-box"><div class="dp-cond-num" id="dp-cond-num"></div><div><div class="dp-cond-title" id="dp-cond-title"></div><div class="dp-cond-sum" id="dp-cond-sum"></div></div></div>
-            <button type="button" class="dp-cond-arrow right" id="dp-cond-next" aria-label="次の勝利条件" onclick="DeckPicker.stepCond(1)"></button>
+            <div class="dp-cond-nav">
+                <button type="button" class="dp-cond-arrow up" id="dp-cond-prev" aria-label="前の勝利条件" onclick="DeckPicker.stepCond(-1)"></button>
+                <button type="button" class="dp-cond-arrow down" id="dp-cond-next" aria-label="次の勝利条件" onclick="DeckPicker.stepCond(1)"></button>
+            </div>
         </div>
         <div class="dp-slots" id="dp-slots" style="display:none;"></div>
         <div class="dp-thumbs" id="dp-thumbs"></div>
@@ -3071,11 +3161,11 @@
                 <button type="button" class="hh-card red" style="--i:3;" onclick="sound.playSe('click'); game.openSettingsScreen()">
                     <span class="hh-corner"><b>J</b>♦</span><span class="hh-icon">⚙️</span><span class="hh-label">設定</span><span class="hh-sub">音量など</span><span class="hh-corner br"><b>J</b>♦</span>
                 </button>
-                <button type="button" class="hh-card back" style="--i:4;" aria-label="カードの裏" onclick="sound.playSe('select'); this.classList.remove('wiggle'); void this.offsetWidth; this.classList.add('wiggle');">
-                    <span class="hh-back-pattern">♠♥<br>♦♣</span>
+                <button type="button" class="hh-card red hh-mission" style="--i:4;" onclick="sound.playSe('click'); UNLOCK.openMissions()">
+                    <span class="hh-corner"><b>10</b>♥</span><span class="hh-icon">🔓</span><span class="hh-label">ミッション</span><span class="hh-sub" id="hh-mission-count">6 / 19</span><span class="hh-corner br"><b>10</b>♥</span>
                 </button>
             </div>
-            <div class="title-footer">♠ ♥ ♦ ♣　タクティカルポーカー</div>
+            <div class="title-footer" onclick="UNLOCK.devTap()">♠ ♥ ♦ ♣　タクティカルポーカー</div>
         </div>
     </div>
 
@@ -3085,8 +3175,8 @@
             <h3 style="color:#ffd700; margin-top:0;">⚔️ 対戦モード選択</h3>
             <p style="font-size:0.9rem; color:#ddd; margin-bottom:16px;">遊ぶ対戦形式を選択してください</p>
             <div style="display:flex; flex-direction:column; gap:12px;">
-                <button class="game-btn" style="padding:14px;" onclick="sound.playSe('click'); game.openCpuSetup()">🤖 CPU / ローカル対戦</button>
-                <button class="game-btn blue" style="padding:14px;" onclick="sound.playSe('click'); game.openRoomCodeScreen()">🔐 プライベート対戦（4桁部屋番号）</button>
+                <button class="game-btn" style="padding:14px;" onclick="sound.playSe('click'); game.openCpuSetup()">🤖 シングルプレイ（CPU対戦）</button>
+                <button class="game-btn blue" style="padding:14px;" onclick="sound.playSe('click'); game.openRoomCodeScreen()">🌐 オンライン対戦</button>
             </div>
             <button class="game-btn red" style="margin-top:16px; width:100%;" onclick="sound.playSe('cancel'); game.closeBattleModeModal()">タイトルへ戻る</button>
         </div>
@@ -3108,21 +3198,27 @@
     <!-- 2. オンライン対戦：部屋番号入力＆ロビー画面 -->
     <div id="scr-room-code" class="screen" style="justify-content:center; align-items:center; padding:16px; text-align:center; overflow-y:auto;">
         <div class="modal-box" style="max-width:460px; width:100%;">
-            <h2 style="color:#ffd700; margin-top:0;">🔐 オンライン対戦（4桁の部屋番号）</h2>
+            <h2 style="color:#ffd700; margin-top:0;">🌐 オンライン対戦</h2>
 
             <!-- ステップ1：名前・デッキ・部屋番号 -->
             <div id="room-entry">
                 <p style="font-size:0.84rem; color:#a5d6a7; line-height:1.5; margin:0 0 10px;">
                     ホストが4桁の番号で部屋を作り、ゲストが同じ番号を入力して入室します。<br>
-                    2〜4人で遊べます。
+                    2〜4人で遊べます。デッキは入室後のロビーで選べます。
                 </p>
                 <div class="setting-row">
                     <label for="online-name-input">名前</label>
                     <input id="online-name-input" type="text" maxlength="14" placeholder="プレイヤー" class="online-text-input">
                 </div>
                 <div class="setting-row">
-                    <label for="online-deck-select">使うデッキ</label>
-                    <button type="button" class="deck-pick-btn" data-sel="#online-deck-select" data-who="あなた" data-mode="single" onclick="DeckPicker.openFromBtn(this)"></button>
+                    <label for="online-match-type">対戦の種類</label>
+                    <select id="online-match-type" onchange="sound.playSe('select'); Lobby.onMatchTypeChange(this.value)">
+                        <option value="private">🔒 プライベートマッチ</option>
+                        <option value="open" disabled>🌐 オープンマッチ（準備中）</option>
+                        <option value="random" disabled>🎲 ランダムマッチ（準備中）</option>
+                    </select>
+                </div>
+                <div style="display:none;">
                     <select id="online-deck-select" class="dp-hidden-select">
                         <option value="random">ランダム</option>
                         <option value="standard">スタンダード</option>
@@ -3207,7 +3303,23 @@
                         <option value="wood">ウッドテーブル</option>
                     </select>
                 </div>
+                <div id="lobby-close-note" class="lobby-close-note" style="display:none;"></div>
                 <div id="lobby-host-controls">
+                    <div class="setting-row">
+                        <label for="lobby-cap-select">👥 定員</label>
+                        <select id="lobby-cap-select" onchange="sound.playSe('select'); Lobby.changeCapacity(this.value)">
+                            <option value="2">2人</option>
+                            <option value="3">3人</option>
+                            <option value="4" selected>4人</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <label for="lobby-timer-select">⏱️ 制限時間</label>
+                        <select id="lobby-timer-select" onchange="Lobby.changeModes()">
+                            <option value="off">なし</option>
+                            <option value="on">あり（手番30秒）</option>
+                        </select>
+                    </div>
                     <div class="setting-row">
                         <label for="lobby-quest-select">🎯 クエスト</label>
                         <select id="lobby-quest-select" onchange="Lobby.changeModes()">
@@ -3370,6 +3482,13 @@
                     <select id="quest-mode-select" onchange="sound.playSe('select'); game.updateSetupSummary()">
                         <option value="on">あり</option>
                         <option value="off">なし</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <label for="timer-mode-select"><span class="row-icon">⏱️</span>制限時間</label>
+                    <select id="timer-mode-select" onchange="sound.playSe('select'); game.updateSetupSummary()">
+                        <option value="off">なし</option>
+                        <option value="on">あり（手番30秒）</option>
                     </select>
                 </div>
                 <div class="setting-row">
@@ -3550,6 +3669,7 @@
         <div id="opponents-zone" class="opponents-zone"></div>
 
         <div class="center-table">
+            <div id="act-timer" class="act-timer" style="display:none;"></div>
             <div id="field-status" class="field-status" aria-live="polite"></div>
             <div id="effect-banner" class="effect-banner">下の扇状手札からカードをタップして選択してください</div>
         </div>
@@ -3655,8 +3775,10 @@
         <!-- 特殊勝利確認モーダル -->
         <div id="special-victory-prompt-modal" class="modal-overlay" style="z-index:220;">
             <div class="modal-box" style="max-width:440px;">
-                <h3 style="color:#ffd700; margin:0 0 8px;">🌟 特殊勝利条件 達成確認！</h3>
-                <div id="sv-prompt-player-name" style="font-size:0.95rem; font-weight:900; color:#86efac; margin-bottom:6px;"></div>
+                <h3 id="sv-prompt-title" style="color:#ffd700; margin:0 0 4px;">🌟 特殊勝利条件 達成！</h3>
+                <div id="sv-prompt-player-name" style="font-size:0.95rem; font-weight:900; color:#86efac; margin-bottom:4px;"></div>
+                <div id="sv-showcase" class="sv-showcase"></div>
+                <div id="sv-prompt-actions" class="sv-prompt-actions">
                 <div id="sv-prompt-desc" style="font-size:0.84rem; color:#fffde7; background:rgba(0,0,0,0.45); padding:10px; border-radius:10px; border:1px solid rgba(255,215,0,0.4); margin-bottom:10px; line-height:1.45; white-space:pre-wrap;"></div>
                 <div style="font-size:1.05rem; font-weight:900; color:#fde047; margin-bottom:12px;">
                     ⏱️ 残り時間：<span id="sv-prompt-timer">5</span> 秒
@@ -3664,6 +3786,7 @@
                 <div style="display:flex; gap:10px; justify-content:center;">
                     <button id="sv-prompt-cancel-btn" class="game-btn blue" style="flex:1;" onclick="game.cancelSpecialVictoryPrompt()">キャンセル</button>
                     <button id="sv-prompt-declare-btn" class="game-btn" style="flex:1;" onclick="game.declareSpecialVictoryFromPrompt()">特殊勝利する 🏆</button>
+                </div>
                 </div>
             </div>
         </div>
@@ -4038,7 +4161,7 @@
                 category: 'special',
                 durationPlays: 2,
                 allowMultiple: false,
-                desc: '⚰️【霊廟の盾 / コスト3（スペシャル）】<br>特殊札にある間、相手の手札破壊の対象にならない。自分のターン開始時、残りコスト+1。自分がカードを2回プレイすると、このカードは特殊札から捨て札へ行く。'
+                desc: '⚰️【霊廟の盾 / コスト3（スペシャル）】<br>特殊札にある間、相手の手札破壊の対象にならない。自分のターン開始時、そのターンだけ最大コスト・残りコスト+1。自分がカードを2回プレイすると、このカードは特殊札から捨て札へ行く。'
             },
             fortune: {
                 id: 'fortune',
@@ -4266,7 +4389,7 @@
             aegisSurge: {
                 name: "戦意高揚",
                 category: 'support',
-                desc: (cost) => `🟢【戦意高揚 / コスト${cost}（サポート）】<br>次の自分のターン開始時、残りコスト+2。`
+                desc: (cost) => `🟢【戦意高揚 / コスト${cost}（サポート）】<br>次の自分のターン、最大コスト・残りコスト+2。`
             },
             drainPulse: {
                 name: "魔力搾取",
@@ -7139,6 +7262,7 @@
                     return res;
                 }
                 game.pendingGive = { actorIdx: actor.index, targetIdx, card };
+                game.startGiveTimer(targetIdx);
                 game.openGiveChoice();
                 return {
                     headline: `<span style="color:#fde047;">🎁 7渡し：${opp.name} が捨てるカードを選んでいます…</span>`,
@@ -7920,7 +8044,7 @@
                     { icon: '🔐', name: 'オンライン対戦', pages: [
                         { title: 'オンライン対戦', html: `
                             <div class="tut-flow">
-                                <div>「対戦」→「🔐 プライベート対戦」</div>
+                                <div>「対戦」→「🌐 オンライン対戦」</div>
                                 <div>1人が<b>部屋を作る</b>と4桁の番号が出るので、友達に伝える</div>
                                 <div>友達は番号を入れて<b>入室</b>。部屋を作った人が「対戦開始」</div>
                             </div>
@@ -8419,6 +8543,12 @@
                 clearTimeout(this.remoteTimer);
                 clearTimeout(this.cutinTimer);
                 clearInterval(this.svPromptTimer);
+                clearTimeout(this.autoStageTimer);
+                clearTimeout(this.svRevealTimer);
+                if (this.actTimer) clearTimeout(this.actTimer.handle);
+                if (this.giveTimer) clearTimeout(this.giveTimer.handle);
+                this.actTimer = null;
+                this.giveTimer = null;
                 this.remoteTimer = null;
                 this.cutinTimer = null;
                 this.svPromptTimer = null;
@@ -8464,10 +8594,10 @@
                             <div class="player-config-item rot">
                                 <span class="player-config-label"><span class="seat-chip">${i + 1}</span>${seatName}</span>
                                 <div class="player-config-controls">
-                                    <select class="player-role-sel" data-idx="${i}" onchange="sound.playSe('select')">
+                                    ${i === 0 ? `<select class="player-role-sel" data-idx="${i}" onchange="sound.playSe('select')">
                                         <option value="human" ${role === 'human' ? 'selected' : ''}>👤 人間</option>
                                         <option value="cpu" ${role === 'cpu' ? 'selected' : ''}>🤖 CPU</option>
-                                    </select>
+                                    </select>` : `<select class="player-role-sel role-fixed" data-idx="${i}" disabled title="プレイヤー2以降はCPUです"><option value="cpu" selected>🤖 CPU</option></select>`}
                                 </div>
                                 <div class="pref-row">${DeckPicker.buttonHtml(`.player-pref-sel[data-idx="${i}"]`, seatName, 'multi', count)}<span class="dp-hidden-select">${prefs}</span></div>
                             </div>`;
@@ -8488,10 +8618,10 @@
                         <div class="player-config-item">
                             <span class="player-config-label"><span class="seat-chip">${i + 1}</span>${seatName}</span>
                             <div class="player-config-controls">
-                                <select class="player-role-sel" data-idx="${i}" onchange="sound.playSe('select')">
+                                ${i === 0 ? `<select class="player-role-sel" data-idx="${i}" onchange="sound.playSe('select')">
                                     <option value="human" ${currentRole === 'human' ? 'selected' : ''}>👤 人間</option>
                                     <option value="cpu" ${currentRole === 'cpu' ? 'selected' : ''}>🤖 CPU</option>
-                                </select>
+                                </select>` : `<select class="player-role-sel role-fixed" data-idx="${i}" disabled title="プレイヤー2以降はCPUです"><option value="cpu" selected>🤖 CPU</option></select>`}
                                 ${DeckPicker.buttonHtml(`.player-deck-sel[data-idx="${i}"]`, seatName)}
                                 <select class="player-deck-sel dp-hidden-select" data-idx="${i}" onchange="sound.playSe('select')">
                                     <option value="standard" ${currentDeck === 'standard' ? 'selected' : ''}>スタンダード</option>
@@ -8520,8 +8650,9 @@
                 this.closeCardHubModal();
                 this.hideAllScreens();
                 const sel = document.getElementById('deck-gallery-select');
-                if (sel && sel.options.length === 0) {
-                    sel.innerHTML = Object.keys(DECKS).map(key => `<option value="${key}">${DECKS[key].fullName}</option>`).join('');
+                if (sel) {
+                    sel.innerHTML = Object.keys(DECKS).filter(key => UNLOCK.isUnlocked(key)).map(key => `<option value="${key}">${DECKS[key].fullName}</option>`).join('');
+                    if (!UNLOCK.isUnlocked(this.galleryDeck)) this.galleryDeck = 'standard';
                 }
                 if (sel) sel.value = this.galleryDeck;
                 this.renderDeckGallery();
@@ -8580,22 +8711,53 @@
                     `;
                 }
 
-                const inspectedCard = { s: this.gallerySelectedSuit, r: this.gallerySelectedRank, v: VALUES[this.gallerySelectedRank] };
-                const inspectedSkill = typeof deckObj.getCardSkill === 'function'
-                    ? deckObj.getCardSkill(inspectedCard)
-                    : deckObj.skills[this.gallerySelectedRank];
+                // 同じカード（同じ効果）をまとめる
+                const skillOf = (c) => typeof deckObj.getCardSkill === 'function' ? deckObj.getCardSkill(c) : deckObj.skills[c.r];
+                const groups = [];
+                const byKey = {};
+                const keyOfCard = {};
+                for (const r of RANKS) for (const su of SUITS) {
+                    const c = { s: su, r, v: VALUES[r] };
+                    const sk = skillOf(c);
+                    if (!sk) continue;
+                    const key = `${sk.type}|${sk.n}|${sk.c}|${sk.d}`;
+                    if (!byKey[key]) { byKey[key] = { key, sk, card: c, cards: [] }; groups.push(byKey[key]); }
+                    byKey[key].cards.push(c);
+                    keyOfCard[su + r] = key;
+                }
+                const selKey = keyOfCard[this.gallerySelectedSuit + this.gallerySelectedRank] || (groups[0] && groups[0].key);
+                const sel = byKey[selKey];
+                const catColor = { support: '#4ade80', anti: '#f87171', special: '#38bdf8' };
 
-                if (inspectedSkill) {
-                    inspector.innerHTML = `<strong>【${deckObj.fullName} / ${this.gallerySelectedSuit}${this.gallerySelectedRank}】</strong><br>${inspectedSkill.d}`;
+                if (sel) {
+                    const cat = sel.sk.category || 'support';
+                    const has = new Set(sel.cards.map(c => c.s + c.r));
+                    // 配属表：柄×数字。選んだカードの場所を光らせる。ほかのマスをタップするとそのカードへ
+                    const table = `<table class="gal-matrix"><tr><th></th>${RANKS.map(r => `<th>${r}</th>`).join('')}</tr>${SUITS.map(su => `<tr><th class="${su === '♥' || su === '♦' ? 'red' : ''}">${su}</th>${RANKS.map(r => {
+                        const k = keyOfCard[su + r];
+                        const g = byKey[k];
+                        const on = has.has(su + r);
+                        const c2 = g ? (g.sk.category || 'support') : 'support';
+                        return `<td class="${on ? 'on' : ''}" style="--cc:${catColor[c2] || '#4ade80'};" title="${su}${r}：${g ? g.sk.n : ''}" onclick="sound.playSe('select'); game.inspectGalleryCard('${su}', '${r}')"></td>`;
+                    }).join('')}</tr>`).join('')}</table>`;
+                    inspector.innerHTML = `
+                        <div class="gal-insp-head"><strong>【${sel.sk.n}】</strong>
+                            <span class="tcg-cat-pill ${cat}" style="position:static;">${CATEGORY_LABELS[cat]}</span>
+                            <span class="gal-insp-cost">コスト ${sel.sk.c}</span>
+                            <span class="gal-insp-count">×${sel.cards.length}枚</span></div>
+                        <div class="gal-insp-desc">${sel.sk.d}</div>
+                        <div class="gal-insp-cards">入っている札：${sel.cards.map(c => `<span class="gal-ct ${c.s === '♥' || c.s === '♦' ? 'red' : ''}">${c.s}${c.r}</span>`).join('')}</div>
+                        <div class="gal-matrix-wrap">${table}</div>
+                        <div class="gal-matrix-note">表：デッキ52枚の配置（<span style="color:#4ade80;">■</span>サポート <span style="color:#f87171;">■</span>アンチ <span style="color:#38bdf8;">■</span>スペシャル）。光っているマスが選んだカード。マスをタップするとそのカードを表示</div>`;
                 }
 
-                grid.innerHTML = allCards.map(c => {
-                    const sk = typeof deckObj.getCardSkill === 'function' ? deckObj.getCardSkill(c) : deckObj.skills[c.r];
-                    const isSel = c.s === this.gallerySelectedSuit && c.r === this.gallerySelectedRank;
+                totalBadge && (totalBadge.innerText = `全${allCards.length}枚（${groups.length}種類）`);
+                grid.innerHTML = groups.map(g => {
+                    const isSel = g.key === selKey;
                     return `
-                        <div class="gallery-card-item ${isSel ? 'selected-gallery' : ''}" onclick="sound.playSe('select'); game.inspectGalleryCard('${c.s}', '${c.r}')">
-                            ${renderTcgCardHtml(c, sk)}
-                            <div class="gallery-rank-caption">${c.s}${c.r}：コスト ${sk.c}</div>
+                        <div class="gallery-card-item ${isSel ? 'selected-gallery' : ''}" onclick="sound.playSe('select'); game.inspectGalleryCard('${g.card.s}', '${g.card.r}')">
+                            <div class="gal-card-wrap">${renderTcgCardHtml(g.card, g.sk)}${g.cards.length > 1 ? `<span class="gal-count">×${g.cards.length}</span>` : ''}</div>
+                            <div class="gallery-rank-caption">${g.sk.n}<br>コスト ${g.sk.c}・${g.cards.length}枚</div>
                         </div>
                     `;
                 }).join('');
@@ -8620,7 +8782,7 @@
                 const matchMode = (document.getElementById('match-mode-select') || {}).value || 'single';
                 const roleSelects = Array.from(document.querySelectorAll('.player-role-sel'));
                 const roles = [];
-                for (let i = 0; i < numP; i++) roles.push(roleSelects[i] ? roleSelects[i].value : (i === 0 ? 'human' : 'cpu'));
+                for (let i = 0; i < numP; i++) roles.push(i === 0 ? (roleSelects[0] ? roleSelects[0].value : 'human') : 'cpu');
 
                 if (matchMode === 'rotation') {
                     const prefsList = [];
@@ -8796,6 +8958,8 @@
                 this.pIdx = this.startOffset;
                 const firstHuman = this.players[this.pIdx].isLocal ? this.players[this.pIdx] : this.players.find(p => p.isLocal);
                 this.localPlayerIdx = firstHuman ? firstHuman.index : 0;
+                this.timerOn = (document.getElementById('timer-mode-select') || {}).value === 'on';
+                this.initTimerFields();
                 this.consecutivePasses = 0;
                 this.isPendingMove = false;
                 this.specialVictoryWinner = null;
@@ -8927,7 +9091,7 @@
                手札など非公開情報の表示は、各自の端末で自分の視点にだけ描画する。 */
             isActorMe(idx) {
                 const a = this.players[idx];
-                return !!a && a.isLocal && a.index === this.localPlayerIdx;
+                return !!a && a.isLocal && a.index === this.localPlayerIdx && !(a.isCpu && a.autoMode);
             }
 
             onNoticeContinue() {
@@ -8989,6 +9153,7 @@
                 this.series = cfg.series ? JSON.parse(JSON.stringify(cfg.series)) : null;
                 this.startOffset = this.series ? this.series.round % this.numP : 0;
                 this.mySeat = Math.max(0, cfg.players.findIndex(pl => pl.pid === myPid));
+                this.seatPids = cfg.players.map(pl => pl && pl.pid);
 
                 this.players = [];
                 this.nextTurnCostModifiers = {};
@@ -8996,9 +9161,11 @@
                 this.nextTurnCostOverride19 = {};
                 for (let i = 0; i < this.numP; i++) {
                     const info = cfg.players[i];
-                    const p = new Player(i, validDeck(info.deck), i === this.mySeat ? 'human' : 'online', { questsOn: this.questMode !== 'off' });
+                    const role = info.cpu ? 'cpu' : (i === this.mySeat ? 'human' : 'online');
+                    const p = new Player(i, validDeck(info.deck), role, { questsOn: this.questMode !== 'off' });
                     p.name = cleanName(info.name, `プレイヤー ${i + 1}`);
                     p.avatar = validAvatar(info.avatar) || AVATARS[i % AVATARS.length];
+                    if (info.dq) { p.dq = true; p.autoMode = 'drop'; } else if (info.cpu) p.autoMode = 'cpu';
                     p.drawUpToLimit(HAND_LIMIT);
                     if (p.deckType === 'indian') this.replaceFuse(p);
                     p.evaluateQuests();
@@ -9008,6 +9175,9 @@
                     this.nextTurnCostOverride19[i] = false;
                 }
                 this.localPlayerIdx = this.mySeat;
+                this.timerOn = !!cfg.timer;
+                this.__afkRemoved = false;
+                this.initTimerFields();
                 this.turn = 1;
                 this.pIdx = this.startOffset;
                 this.consecutivePasses = 0;
@@ -9038,6 +9208,9 @@
                 // 全員が勝利条件のお知らせを閉じるまで、対戦は始まらない
                 this.waitingReady = true;
                 this.readySeats = new Set();
+                // CPUが操作する席は、確認済みとして扱う
+                this.players.forEach(pl => { if (pl.isCpu) this.readySeats.add(pl.index); });
+                if (this.timerOn) this.startActTimer('ready', -1, READY_SEC);
                 this.addLog('⏳ 全員が勝利条件を確認するのを待っています…');
                 this.render();
                 const questsOn = this.questMode !== 'off';
@@ -9062,6 +9235,9 @@
                 this.readySeats.add(pi);
                 if (this.readySeats.size >= this.numP) {
                     this.waitingReady = false;
+                    this.clearActTimer();
+                    // 時間切れで確認済みになった人のお知らせは閉じる
+                    if (this.online) document.getElementById('scr-mask').classList.remove('active');
                     this.addLog('✅ 全員が勝利条件を確認しました。対戦スタート！');
                     try { sound.playSe('start'); } catch (e) {}
                     this.revealNextPlayer();
@@ -9106,9 +9282,10 @@
             /* ===== 対戦ステージ（テーブル）設定 ===== */
             getStage() {
                 const st = localStorage.getItem('tactical_poker_stage') || 'felt';
-                return ['felt', 'casino', 'night', 'wood'].includes(st) ? st : 'felt';
+                return ['felt', 'casino', 'night', 'wood'].includes(st) && UNLOCK.isStageUnlocked(st) ? st : 'felt';
             }
             setStage(stage) {
+                if (!UNLOCK.isStageUnlocked(stage)) stage = 'felt';
                 localStorage.setItem('tactical_poker_stage', stage);
                 this.applyStage();
             }
@@ -9155,6 +9332,7 @@
                 this.lastPlayedCard = null;
                 this.prevPlayedCard = null;
                 this.lastPlayedBy = {};
+                this.__progressDone = false;
                 this.weather = null;
                 this.nextWeather = null;
                 this.wxKnown = {};
@@ -9272,8 +9450,244 @@
 
             /* 操作を実行する（オンライン時は他の全員にも送る） */
             dispatch(a) {
+                // 自動操作になった自分の席は、画面から操作できない（ホストやCPUの操作は _drv で通す）
+                if (!this._drv && a && this.players && this.players.length) {
+                    const seat = this.actSeat(a);
+                    const sp = seat >= 0 ? this.players[seat] : null;
+                    if (sp && sp.isCpu && sp.autoMode && seat === this.localPlayerIdx) return;
+                    // ゲスト：自分の画面で残り0秒になったら、もう操作しない（ホストの「時間切れ」と行き違いにならないように）
+                    if (this.online && !Net.isHost && seat === this.localPlayerIdx && ['play', 'pass', 'skip', 'stage', 'call'].includes(a.t)) {
+                        const t = (a.t === 'call' && a.fn === 'resolveGive') ? this.giveTimer : this.actTimer;
+                        if (t && t.pi === seat && Date.now() > t.deadline) return;
+                    }
+                }
                 this.applyAct(a);
                 if (this.online) Net.sendAct(a, this.stateHash());
+            }
+
+            /* その操作を行うのは、どの席の人か */
+            actSeat(a) {
+                switch (a.t) {
+                    case 'play': case 'pass': case 'skip': case 'stage': return this.pIdx;
+                    case 'call': return (a.fn === 'resolveGive' && this.pendingGive) ? this.pendingGive.targetIdx : this.pIdx;
+                    case 'ready': case 'rsv': return typeof a.pi === 'number' ? a.pi : -1;
+                    case 'sv': return this.currentSvPromptPlayer ? this.currentSvPromptPlayer.index : -1;
+                    default: return -1;
+                }
+            }
+
+            /* ===== 制限時間・自動操作・回線切断（ホスト／シングルプレイの端末が判定する） ===== */
+            isAuthority() { return !this.online || Net.isHost; }
+            drvDispatch(a) {
+                this._drv = true;
+                try { this.dispatch(a); } finally { this._drv = false; }
+            }
+            initTimerFields() {
+                (this.players || []).forEach(p => {
+                    p.tLevel = 0;
+                    p.timeouts = 0;
+                    p.reserveUsed = false;
+                    if (!p.autoMode) p.autoMode = null;
+                    p.dq = !!p.dq;
+                });
+                this.actTimer = null;
+                this.giveTimer = null;
+                this.timerTokenSeq = this.timerTokenSeq || 0;
+                this.renderActTimer();
+            }
+            startActTimer(kind, pi, sec, keepActed = false) {
+                if (!this.timerOn) return;
+                const prev = this.actTimer;
+                if (prev) clearTimeout(prev.handle);
+                const token = ++this.timerTokenSeq;
+                const t = { kind, pi, token, deadline: Date.now() + sec * 1000, total: sec, acted: !!(keepActed && prev && prev.pi === pi && prev.acted), reserve: false };
+                this.actTimer = t;
+                if (this.isAuthority()) {
+                    // オンラインでは、操作が届くまでの時間を見込んで少しだけ待つ
+                    t.handle = setTimeout(() => this.onActTimerExpire(token), sec * 1000 + (this.online ? ONLINE_GRACE_MS : 0));
+                }
+                this.renderActTimer();
+            }
+            clearActTimer() {
+                if (this.actTimer) clearTimeout(this.actTimer.handle);
+                this.actTimer = null;
+                this.renderActTimer();
+            }
+            /* 操作した：手番の時間を1段戻す（時間切れ以外） */
+            noteActed(kind) {
+                const p = this.players[this.pIdx];
+                if (!p) return;
+                if (this.actTimer && this.actTimer.pi === p.index) {
+                    if (kind === 'play') this.actTimer.acted = true;
+                    else this.clearActTimer();
+                }
+                if (this.timerOn && !p.isCpu) p.tLevel = Math.max(0, (p.tLevel || 0) - 1);
+            }
+            lowestIdx(pl) {
+                let b = 0;
+                (pl && pl.hand || []).forEach((c, i) => { if (c.v < pl.hand[b].v) b = i; });
+                return b;
+            }
+            /* 選ぶ場面で時間切れ・自動操作になったときの選び方（乱数は使わない） */
+            autoChoiceAct() {
+                const call = (fn, args) => ({ t: 'call', fn, args });
+                const P = (i) => this.players[i];
+                const pid = this.pendingInteractiveDiscard;
+                if (pid && !pid.used && P(pid.targetIdx) && P(pid.targetIdx).hand.length) return call('resolveVerdantDiscard', [pid.targetIdx, 0]);
+                const pd2 = this.pendingDiscardDraw2;
+                if (pd2 && !pd2.used && P(pd2.actorIdx) && P(pd2.actorIdx).hand.length) return call('resolveDiscardDraw2', [pd2.actorIdx, this.lowestIdx(P(pd2.actorIdx))]);
+                const pdt = this.pendingDiscardThen;
+                if (pdt && P(pdt.actorIdx) && P(pdt.actorIdx).hand.length) return call('resolveDiscardThen', [pdt.actorIdx, this.lowestIdx(P(pdt.actorIdx))]);
+                const pgr = this.pendingGraveRetrieve;
+                if (pgr && !pgr.used) return call('resolveGraveRetrieve', [pgr.actorIdx, -1]);
+                const pm = this.pendingMerchantPick;
+                if (pm) return call('resolveMerchantPick', [pm.actorIdx, 0]);
+                const pe = this.pendingExchange;
+                if (pe && P(pe.actorIdx)) {
+                    const i = P(pe.actorIdx).hand.findIndex(c => c.s !== '♦');
+                    if (i >= 0) return call('resolveExchange', [pe.actorIdx, i]);
+                }
+                const pa = this.pendingAltar;
+                if (pa) return call('resolveAltar', [pa.actorIdx, -1]);
+                const pb = this.pendingBomber;
+                if (pb) return call('resolveBomber', [pb.actorIdx, 0]);
+                const ps = this.pendingSwapFuse;
+                if (ps && P(ps.actorIdx) && P(ps.actorIdx).hand.length) return call('resolveSwapFuse', [ps.actorIdx, 0]);
+                const po = this.pendingOption;
+                if (po) return call('resolveOption', [po.actorIdx, 0]);
+                const cur = P(this.pIdx);
+                if (cur && cur.returnCirclePending && cur.hasSpecialCard('returnCircle') && this.isPendingMove) return call('resolveReturnCircle', [cur.index, cur.hand.length ? this.lowestIdx(cur) : -1]);
+                return null;
+            }
+            onActTimerExpire(token) {
+                const t = this.actTimer;
+                if (!t || t.token !== token || this.gameOverShown || this.specialVictoryWinner || this.finalPhase) return;
+                if (t.kind === 'ready') {
+                    if (!this.waitingReady) return;
+                    this.players.forEach(pl => { if (this.waitingReady && !this.readySeats.has(pl.index)) this.drvDispatch({ t: 'ready', pi: pl.index }); });
+                    return;
+                }
+                const p = this.players[t.pi];
+                if (!p || this.players[this.pIdx] !== p) { this.clearActTimer(); return; }
+                // まだ何もしていなければ、まず予備時間を使う
+                if (!t.acted && !p.reserveUsed && !p.isCpu) { this.drvDispatch({ t: 'rsv', pi: p.index }); return; }
+                // 相手が選んでいる間は待つ
+                if (this.pendingGive) { this.startActTimer(t.kind, t.pi, 5, true); return; }
+                const auto = this.autoChoiceAct();
+                if (auto) this.drvDispatch(auto);
+                if (t.acted) {
+                    // カードは出した：演出を閉じるだけ（時間切れには数えない）
+                    if (this.pendingStageCallback) this.drvDispatch({ t: 'stage' });
+                    return;
+                }
+                this.drvDispatch({ t: 'tmo', pi: p.index });
+            }
+            startGiveTimer(targetIdx) {
+                const opp = this.players[targetIdx];
+                if (!this.timerOn || !opp || opp.isCpu) return;
+                if (this.giveTimer) clearTimeout(this.giveTimer.handle);
+                const token = ++this.timerTokenSeq;
+                this.giveTimer = { kind: 'give', pi: targetIdx, token, deadline: Date.now() + GIVE_SEC * 1000, total: GIVE_SEC };
+                if (this.isAuthority()) {
+                    this.giveTimer.handle = setTimeout(() => {
+                        const pg = this.pendingGive;
+                        if (!this.giveTimer || this.giveTimer.token !== token || !pg) return;
+                        this.drvDispatch({ t: 'call', fn: 'resolveGive', args: [pg.targetIdx, this.lowestIdx(this.players[pg.targetIdx])] });
+                    }, GIVE_SEC * 1000 + (this.online ? ONLINE_GRACE_MS : 0));
+                }
+                this.renderActTimer();
+            }
+            /* 自動操作に切り替える（why: 'afk' 時間切れが続いた／'drop' 回線切断＝失格） */
+            setAuto(p, why) {
+                if (!p) return;
+                const wasCpu = p.isCpu;
+                p.isCpu = true;
+                p.isOnline = false;
+                p.autoMode = why;
+                if (why === 'drop') p.dq = true;
+                this.addLog(why === 'drop' ? `📴 ${p.name} の回線が切れたため、CPUが代わりに操作します（失格）` : `🤖 ${p.name} は時間切れが続いたため、自動操作になりました`);
+                if (this.waitingReady) this.markReady(p.index);
+                this.render();
+                if (!wasCpu && this.isAuthority()) setTimeout(() => this.kickAuto(p), 300);
+            }
+            /* 自動操作になった人の手番が止まっていたら、CPUに続きをさせる（ホスト／シングルプレイの端末のみ） */
+            kickAuto(p) {
+                if (this.gameOverShown || this.onlineFinished && this.online || this.specialVictoryWinner || this.finalPhase) return;
+                if (this.currentSvPromptPlayer === p) { this.drvDispatch({ t: 'sv', d: false, pi: p.index }); return; }
+                if (this.pendingGive && this.pendingGive.targetIdx === p.index) this.drvDispatch({ t: 'call', fn: 'resolveGive', args: [p.index, this.lowestIdx(p)] });
+                if (this.players[this.pIdx] !== p) return;
+                if (this.actTimer && this.actTimer.pi === p.index) this.clearActTimer();
+                const auto = this.autoChoiceAct();
+                if (auto) this.drvDispatch(auto);
+                if (this.pendingStageCallback) { this.scheduleAutoStage(); return; }
+                if (!this.isPendingMove) this.runCpuTurn();
+            }
+            /* 自動操作・オンラインのCPUのカード演出を、少し見せてから閉じる */
+            scheduleAutoStage() {
+                const cb = this.pendingStageCallback;
+                clearTimeout(this.autoStageTimer);
+                this.autoStageTimer = setTimeout(() => {
+                    if (!cb || this.pendingStageCallback !== cb || this.specialVictoryWinner) return;
+                    if (this.pendingGive) { this.scheduleAutoStage(); return; }
+                    const auto = this.autoChoiceAct();
+                    if (auto) this.drvDispatch(auto);
+                    if (this.pendingStageCallback === cb) this.drvDispatch({ t: 'stage' });
+                }, STAGE_AUTO_MS);
+            }
+            /* 2人対戦で相手の回線が切れた：その場で終了（残った人の勝ち） */
+            endByDrop(p) {
+                this.clearAllTimers();
+                this.isPendingMove = true;
+                this.pendingStageCallback = null;
+                ['give-choice-modal', 'return-circle-modal', 'turnfx-modal'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('active'); });
+                this.addLog(`📴 ${p.name} の回線が切れたため、対戦を終了します`);
+                this.showGameOverScreen(false);
+                const d = document.getElementById('gameover-desc');
+                if (d) d.innerHTML = `${p.name} の回線が切れたため、対戦を終了しました。<br>${p.name} は失格となります。`;
+            }
+            /* 残り時間の表示 */
+            renderActTimer() {
+                const scr = document.getElementById('scr-game');
+                if (!scr) return;
+                let el = document.getElementById('act-timer');
+                if (!el) { el = document.createElement('div'); el.id = 'act-timer'; el.className = 'act-timer'; scr.appendChild(el); }
+                const t = (this.giveTimer && this.pendingGive) ? this.giveTimer : this.actTimer;
+                if (!this.timerOn || !t || !scr.classList.contains('active') || this.gameOverShown) { el.style.display = 'none'; return; }
+                const left = Math.max(0, Math.ceil((t.deadline - Date.now()) / 1000));
+                let mine = false, label = '';
+                if (t.kind === 'ready') {
+                    mine = !(this.readySeats && this.readySeats.has(this.localPlayerIdx));
+                    label = `勝利条件の確認 残り ${left}秒`;
+                } else {
+                    const p = this.players[t.pi];
+                    if (!p) { el.style.display = 'none'; return; }
+                    mine = t.pi === this.localPlayerIdx && !p.isCpu;
+                    if (t.kind === 'give') label = mine ? `渡すカードを選ぶまで ${left}秒` : `${p.name} が選んでいます ${left}秒`;
+                    else label = mine ? `あなたの手番 ${left}秒` : `${p.name} の手番 ${left}秒`;
+                    if (t.reserve) label += '（予備時間）';
+                    else if (mine && t.kind === 'turn' && !p.reserveUsed && !t.acted) label += ` <small>＋予備${RESERVE_SEC}秒</small>`;
+                }
+                el.style.display = '';
+                el.className = `act-timer ${mine ? 'mine' : ''} ${left <= 5 ? 'urgent' : ''}`;
+                el.innerHTML = `⏱️ ${label}`;
+            }
+
+            /* ホスト用：席 seat の人がこの操作をしてよいか（他人の手番を勝手に操作させない） */
+            isActAllowedFrom(a, seat) {
+                if (!a || typeof a !== 'object' || typeof seat !== 'number' || seat < 0 || seat >= this.numP) return false;
+                const seatP = this.players[seat];
+                if (seatP && seatP.isCpu && a.t !== 'ready') return false;
+                switch (a.t) {
+                    case 'rsv': return a.pi === seat;
+                    case 'ready': return a.pi === seat;
+                    case 'sv': return !!this.currentSvPromptPlayer && this.currentSvPromptPlayer.index === seat;
+                    case 'call':
+                        if (a.fn === 'resolveGive' && this.pendingGive && this.pendingGive.targetIdx === seat) return true;
+                        return this.pIdx === seat;
+                    case 'pass': case 'skip': return this.pIdx === seat && a.pi === seat;
+                    case 'play': case 'stage': return this.pIdx === seat;
+                    default: return false;
+                }
             }
 
             applyNetAct(a, h) {
@@ -9287,12 +9701,14 @@
                 switch (a.t) {
                     case 'play':
                         if (this.isPendingMove || this.specialVictoryWinner) return;
+                        this.noteActed('play');
                         this.executeCardPlay(a.i, a.tg);
                         break;
                     case 'pass': {
                         if (this.isPendingMove || this.specialVictoryWinner) return;
                         const p = this.players[this.pIdx];
                         if (!p || p.index !== a.pi) return;
+                        this.noteActed('pass');
                         this.endHandFor(p, a.m || `${p.name} が手番を終了しました`);
                         break;
                     }
@@ -9300,7 +9716,41 @@
                         if (this.isPendingMove || this.specialVictoryWinner) return;
                         const p = this.players[this.pIdx];
                         if (!p || p.index !== a.pi) return;
+                        this.noteActed('skip');
                         this.skipHandFor(p, a.m || `${p.name} が手番をスキップしました`);
+                        break;
+                    }
+                    case 'tmo': {
+                        // 時間切れ：パス（次の人へ）。時間を1段短くし、回数が多ければ自動操作に
+                        const p = this.players[a.pi];
+                        if (!p || this.players[this.pIdx] !== p || this.specialVictoryWinner) return;
+                        p.timeouts = (p.timeouts || 0) + 1;
+                        p.tLevel = Math.min(TIMER_STEPS.length - 1, (p.tLevel || 0) + 1);
+                        this.clearActTimer();
+                        const msg = `⏱️ ${p.name} は時間切れのためパス（${p.timeouts}回目）`;
+                        if (p.timeouts >= AFK_LIMIT && !p.isCpu) this.setAuto(p, 'afk');
+                        if (!this.isPendingMove) {
+                            if (this.canSkipFor(p)) this.skipHandFor(p, msg);
+                            else this.endHandFor(p, msg);
+                        } else this.addLog(msg);
+                        break;
+                    }
+                    case 'rsv': {
+                        const p = this.players[a.pi];
+                        if (!p || p.reserveUsed) return;
+                        p.reserveUsed = true;
+                        this.addLog(`⏳ ${p.name} が予備時間（${RESERVE_SEC}秒）を使いました`);
+                        if (this.actTimer && this.actTimer.pi === a.pi && this.actTimer.kind === 'turn') {
+                            this.startActTimer('turn', a.pi, RESERVE_SEC, true);
+                            if (this.actTimer) this.actTimer.reserve = true;
+                        }
+                        break;
+                    }
+                    case 'drop': {
+                        const p = this.players[a.pi];
+                        if (!p || p.dq) return;
+                        this.setAuto(p, 'drop');
+                        if (this.players.filter(x => !x.dq).length <= 1 && !this.gameOverShown) this.endByDrop(p);
                         break;
                     }
                     case 'call':
@@ -9312,7 +9762,7 @@
                         this.doCompletePlayStage();
                         break;
                     case 'sv':
-                        this.applySvDecision(!!a.d);
+                        this.applySvDecision(!!a.d, a.pi);
                         break;
                     case 'ready':
                         this.markReady(a.pi);
@@ -9416,8 +9866,10 @@
                     logs.push({ icon: '🌀', name: '回帰の魔法陣', owner: p, text: `${p.name} は手番開始時に、捨てる手札を1枚選び、魔法陣を手札に戻す` });
                 }
                 if (p.hasSpecialCard('graveWard')) {
+                    // このターンだけ最大コストも+1（上限で切り捨てられないように）
+                    p.maxCost += 1;
                     p.cost = Math.min(p.maxCost, p.cost + 1);
-                    logs.push({ icon: '⚰️', name: '霊廟の盾', owner: p, text: `${p.name} の残りコスト +1` });
+                    logs.push({ icon: '⚰️', name: '霊廟の盾', owner: p, text: `${p.name} はこのターン、最大コスト・残りコスト +1` });
                 }
                 if (p.hasSpecialCard('suzaku')) {
                     const top = p.draw((m) => this.addLog(m));
@@ -9472,8 +9924,12 @@
                         p.maxCost = DEFAULT_MAX_COST;
                         const mod = this.nextTurnCostModifiers[p.index] || 0;
                         if (mod < 0) startNotes.push({ icon: '🔻', name: 'コスト減少', owner: p, text: `${p.name} の開始時の残りコスト ${mod}` });
-                        if (mod > 0) startNotes.push({ icon: '🔺', name: 'コスト増加', owner: p, text: `${p.name} の開始時の残りコスト +${mod}` });
-                        p.cost = Math.max(0, Math.min(p.maxCost, p.maxCost + mod));
+                        if (mod > 0) {
+                            // 上限で切り捨てられないよう、このターンだけ最大コストも増やす
+                            p.maxCost = DEFAULT_MAX_COST + mod;
+                            startNotes.push({ icon: '🔺', name: 'コスト増加', owner: p, text: `${p.name} はこのターン、最大コスト・残りコスト +${mod}（${p.maxCost}）` });
+                        }
+                        p.cost = Math.max(0, Math.min(p.maxCost, p.maxCost + Math.min(0, mod)));
                         this.nextTurnCostModifiers[p.index] = 0;
                     }
                 }
@@ -9622,6 +10078,9 @@
                 this.checkSpecialVictoryQueue(() => {
                     if (this.specialVictoryWinner) return;
                     if (this.handleForcedSkip(p)) return;
+                    // 制限時間：人の手番が来るたびに、その人の段階の秒数で数え始める
+                    if (p.isCpu) this.clearActTimer();
+                    else if (this.timerOn) this.startActTimer('turn', p.index, TIMER_STEPS[p.tLevel || 0]);
                     if (p.returnCirclePending && p.hasSpecialCard('returnCircle')) {
                         this.startReturnCircleChoice(p);
                         return;
@@ -9633,7 +10092,8 @@
                     }
                     this.suppressTurnCutin = false;
                     if (p.isCpu) {
-                        this.runCpuTurn();
+                        // オンラインのCPU（自動操作）は、ホストの端末だけが手を考えて全員に送る
+                        if (!this.online || Net.isHost) this.runCpuTurn();
                     } else if (p.isOnline) {
                         // 相手プレイヤーの操作がネットワークから届くのを待つ
                     } else if (!p.canAct()) {
@@ -9653,6 +10113,14 @@
                 this.isPendingMove = true;
                 if (p.hand.length === 0) {
                     this.resolveReturnCircle(p.index, -1);
+                    return;
+                }
+                if (p.isCpu && this.online) {
+                    if (!Net.isHost) return;
+                    clearTimeout(this.remoteTimer);
+                    this.remoteTimer = setTimeout(() => {
+                        this.drvDispatch({ t: 'call', fn: 'resolveReturnCircle', args: [p.index, this.lowestIdx(p)] });
+                    }, 700);
                     return;
                 }
                 if (p.isCpu) {
@@ -9712,9 +10180,54 @@
                 this.revealNextPlayer();
             }
 
+            /* 特殊勝利の「決め手」：前回の確認から新しく手に入れた札（手札・特殊札）のうち、勝利に欠かせないもの */
+            findSvKeyCards(pl) {
+                const snap = pl.__svSnap;
+                const deck = DECKS[pl.deckType];
+                const essential = (c) => { try { return !deck.checkSpecialVictory(pl.hand.filter(x => x !== c), pl); } catch (e) { return false; } };
+                const newHand = snap ? pl.hand.filter(c => !snap.hand.has(c) || snap.hand.get(c) !== c.s + c.r) : [];
+                const keyHand = newHand.filter(essential);
+                if (keyHand.length) { pl.svKeyLabel = '🌟 決め手の札'; return keyHand.slice(0, 3); }
+                if (snap) {
+                    const sp = [];
+                    const seen = new Set();
+                    pl.specialCards.forEach(sc => {
+                        if (seen.has(sc.id)) return;
+                        seen.add(sc.id);
+                        if (pl.countSpecialCard(sc.id) > (snap.sp[sc.id] || 0)) {
+                            const last = [...pl.specialCards].reverse().find(x => x.id === sc.id);
+                            sp.push(last.sourceCard || { s: last.icon || '★', r: last.name || '', v: 0, isSpecialOrigin: true });
+                        }
+                    });
+                    if (sp.length) { pl.svKeyLabel = '🌟 決め手の札'; return sp.slice(0, 3); }
+                }
+                // 新しい札が決め手でないとき（コスト0になった等）は、そろっている札を見せる
+                pl.svKeyLabel = '🌟 そろった札';
+                return pl.hand.filter(essential).slice(0, 5);
+            }
+            snapshotSvState() {
+                this.players.forEach(pl => {
+                    const sp = {};
+                    pl.specialCards.forEach(sc => { sp[sc.id] = (sp[sc.id] || 0) + 1; });
+                    pl.__svSnap = { hand: new Map(pl.hand.map(c => [c, c.s + c.r])), sp };
+                });
+            }
+            svShowcaseHtml(pl) {
+                const keys = pl.svKeyCards || [];
+                const inHand = keys.filter(k => pl.hand.includes(k));
+                let html = `<div class="svk-rays"></div>${Array.from({ length: 12 }, (_, i) => `<i class="svk-spark" style="--a:${i * 30}deg; animation-delay:${(i % 4) * 0.4}s;">${['✦', '★', '✧'][i % 3]}</i>`).join('')}<div class="svk-label">${pl.svKeyLabel || '🌟 決め手の札'}</div>`;
+                html += `<div class="svk-row">${keys.map(c => `<div class="svk-big" ${keys.length > 2 ? 'style="zoom:1.45"' : keys.length > 1 ? 'style="zoom:1.7"' : ''}>${renderVisualMiniCardHtml(c, 'normal', '🌟')}</div>`).join('')}</div>`;
+                if (pl.hand.length) {
+                    html += `<div class="svk-hand">${pl.hand.map(c => `<div class="${inHand.includes(c) ? 'svk-hit' : ''}">${renderVisualMiniCardHtml(c, 'normal', ' ')}</div>`).join('')}</div>`;
+                }
+                return html;
+            }
+
             checkSpecialVictoryQueue(onFinishedAll) {
                 const handSig = (pl) => pl.hand.map(c => c.s + c.r).sort().join(',');
-                const candidates = this.players.filter(pl => pl.hasSpecialVictory() && pl.svDeclinedSig !== handSig(pl));
+                const candidates = this.players.filter(pl => !pl.dq && pl.hasSpecialVictory() && pl.svDeclinedSig !== handSig(pl));
+                candidates.forEach(pl => { pl.svKeyCards = this.findSvKeyCards(pl); });
+                this.snapshotSvState();
                 if (candidates.length === 0) {
                     if (onFinishedAll) onFinishedAll();
                     return;
@@ -9747,8 +10260,9 @@
                 if (candidate.isOnline) {
                     // 相手プレイヤーが宣言するかどうかの返事を待つ
                     this.currentSvPromptPlayer = candidate;
-                    this.addLog(`🌟 ${candidate.name} の特殊勝利宣言を待っています…`);
-                    this.setBanner(`🌟 <strong>${candidate.name}</strong> が特殊勝利を宣言するか確認中です…`);
+                    // だれが特殊勝利できるかは伏せる（麻雀の「ツモ」と同じく、宣言するまで分からないように）
+                    this.addLog('⏳ 特殊勝利の判定中です…');
+                    this.setBanner('⏳ 特殊勝利の判定中です。しばらくお待ちください…');
                     return;
                 }
 
@@ -9773,46 +10287,72 @@
 
                 let remain = 5;
                 if (timerEl) timerEl.innerText = String(remain);
+                // 同じ端末で人間が2人以上遊んでいるときは、見送ったときに手札がばれないよう、宣言するまで札を見せない
+                const sharedScreen = this.players.filter(pl => pl.isLocal).length > 1;
+                const show = document.getElementById('sv-showcase');
+                if (show) show.innerHTML = sharedScreen ? '' : this.svShowcaseHtml(player);
+                const acts = document.getElementById('sv-prompt-actions');
+                if (acts) acts.classList.add('hidden');
+                const title = document.getElementById('sv-prompt-title');
+                if (title) title.textContent = '🌟 特殊勝利条件 達成！';
                 if (modal) modal.classList.add('active');
                 sound.playSe('special');
+                this.svShownFor = sharedScreen ? null : player;
 
+                // 決め手の札を見せてから、ボタンと残り時間を出す
+                clearTimeout(this.svRevealTimer);
+                this.svRevealTimer = setTimeout(() => {
+                if (acts) acts.classList.remove('hidden');
+                if (this.currentSvPromptPlayer !== player) return;
                 this.svPromptTimer = setInterval(() => {
                     remain -= 1;
                     if (timerEl) timerEl.innerText = String(Math.max(0, remain));
                     if (remain <= 0) {
+                        // 制限時間ありの対戦では、予備時間が残っていれば一度だけ延ばす
+                        if (this.timerOn && !player.reserveUsed && this.currentSvPromptPlayer === player) {
+                            this.dispatch({ t: 'rsv', pi: player.index });
+                            remain = RESERVE_SEC;
+                            if (timerEl) timerEl.innerText = `${remain}（予備時間）`;
+                            return;
+                        }
                         clearInterval(this.svPromptTimer);
                         this.svPromptTimer = null;
                         this.cancelSpecialVictoryPrompt();
                     }
                 }, 1000);
+                }, sharedScreen ? 0 : 1100);
             }
 
             cancelSpecialVictoryPrompt() {
+                clearTimeout(this.svRevealTimer);
                 clearInterval(this.svPromptTimer);
                 this.svPromptTimer = null;
                 const modal = document.getElementById('special-victory-prompt-modal');
                 if (modal) modal.classList.remove('active');
-                this.dispatch({ t: 'sv', d: false });
+                this.dispatch({ t: 'sv', d: false, pi: this.currentSvPromptPlayer ? this.currentSvPromptPlayer.index : undefined });
             }
 
             declareSpecialVictoryFromPrompt() {
+                clearTimeout(this.svRevealTimer);
                 clearInterval(this.svPromptTimer);
                 this.svPromptTimer = null;
                 const modal = document.getElementById('special-victory-prompt-modal');
                 if (modal) modal.classList.remove('active');
-                this.dispatch({ t: 'sv', d: true });
+                this.dispatch({ t: 'sv', d: true, pi: this.currentSvPromptPlayer ? this.currentSvPromptPlayer.index : undefined });
             }
 
             /* 特殊勝利の宣言／見送りを全員の画面で反映する */
-            applySvDecision(declare) {
+            applySvDecision(declare, pi) {
                 const cand = this.currentSvPromptPlayer;
+                if (cand && typeof pi === 'number' && cand.index !== pi) return;
                 this.currentSvPromptPlayer = null;
                 if (!cand) return;
                 if (declare) {
                     this.grantSpecialVictoryTo(cand);
                 } else {
                     cand.svDeclinedSig = cand.hand.map(c => c.s + c.r).sort().join(',');
-                    this.addLog(`${cand.name} は特殊勝利宣言を見送りました`);
+                    // オンラインの相手が見送ったときは、だれだったかを伏せる
+                    this.addLog(cand.isOnline ? '特殊勝利の判定が終わりました' : `${cand.name} は特殊勝利宣言を見送りました`);
                     this.processNextSpecialVictoryCandidate();
                 }
             }
@@ -9826,9 +10366,26 @@
                 this.svCandidateQueue = [];
                 this.svPromptFinishCb = null;
                 this.addLog(`🌟 ${winner.name} が特殊勝利条件を達成！（勝利ポイント +1）`);
-                this.triggerSpecialVictoryCutin(winner, () => {
+                const goCutin = () => this.triggerSpecialVictoryCutin(winner, () => {
                     this.showGameOverScreen(true, winner);
                 });
+                const alreadyShown = this.svShownFor === winner;
+                this.svShownFor = null;
+                if (alreadyShown || !(winner.svKeyCards && winner.svKeyCards.length)) { goCutin(); return; }
+                // 決め手の札を画面の中央で見せてから、特殊勝利の演出へ
+                const modal = document.getElementById('special-victory-prompt-modal');
+                const show = document.getElementById('sv-showcase');
+                const acts = document.getElementById('sv-prompt-actions');
+                const nameEl = document.getElementById('sv-prompt-player-name');
+                const title = document.getElementById('sv-prompt-title');
+                if (!modal || !show) { goCutin(); return; }
+                if (title) title.textContent = '🌟 特殊勝利！';
+                if (nameEl) nameEl.innerText = `${winner.name}（${DECKS[winner.deckType].name}デッキ）`;
+                show.innerHTML = this.svShowcaseHtml(winner);
+                if (acts) acts.classList.add('hidden');
+                modal.classList.add('active');
+                sound.playSe('special');
+                setTimeout(() => { modal.classList.remove('active'); goCutin(); }, 2200);
             }
 
             triggerCostDefenseIfNeeded(targetPlayer, amountLost) {
@@ -9961,6 +10518,7 @@
             resolveGive(targetIdx, handIdx) {
                 const pg = this.pendingGive;
                 if (!pg || pg.targetIdx !== targetIdx) return;
+                if (this.giveTimer) { clearTimeout(this.giveTimer.handle); this.giveTimer = null; this.renderActTimer(); }
                 const opp = this.players[targetIdx];
                 if (!opp.hand[handIdx]) return;
                 this.pendingGive = null;
@@ -10715,7 +11273,7 @@
                     const av = viewer.avatar || '🙂';
                     selfAvatarEl.innerHTML = avatarHtml(av);
                 }
-                document.getElementById('self-name').textContent = viewer.name;
+                document.getElementById('self-name').textContent = viewer.name + (viewer.autoMode === 'afk' ? '（🤖自動操作中）' : '');
                 document.getElementById('self-deck-tag').textContent = `[${DECKS[viewer.deckType].name}]`;
 
                 document.getElementById('self-cost-val').innerText = viewer.cost;
@@ -10808,7 +11366,7 @@
                             </div>
                             <div class="opp-seat">
                                 <div class="opp-frame">
-                                    <div class="opp-name">${opp.name}</div>
+                                    <div class="opp-name">${opp.name}${opp.dq ? ' <span class="auto-badge dq">📴失格</span>' : (opp.autoMode === 'afk' ? ' <span class="auto-badge">🤖自動</span>' : (this.online && opp.isCpu ? ' <span class="auto-badge">🤖CPU</span>' : ''))}</div>
                                     <div class="opp-deck-tag">[${DECKS[opp.deckType].name}]</div>
                                     <div class="opp-avatar">
                                         ${avatarHtml(opp.avatar || '')}
@@ -11422,6 +11980,8 @@
 
                 layer.classList.add('active');
                 this.updateStageChoiceStyle();
+                // オンラインのCPU・自動操作の人のカード演出は、ホスト（シングルなら自分）が少し見せてから閉じる
+                if (actor && actor.isCpu && (this.online || actor.autoMode) && this.isAuthority()) this.scheduleAutoStage();
             }
 
             /* 選択の種類でウィンドウの色を変える（自分の手札＝青 / 相手の手札＝赤 / 捨て札から回収＝紫） */
@@ -11642,11 +12202,14 @@
             continueCpuTurn() {
                 const cpu = this.players[this.pIdx];
                 if (!cpu || !cpu.isCpu || this.isPendingMove || this.specialVictoryWinner) return;
+                if (this.online && !Net.isHost) return;
                 if (this.isOpeningBlocking()) {
                     clearTimeout(this.remoteTimer);
                     this.remoteTimer = setTimeout(() => this.continueCpuTurn(), 400);
                     return;
                 }
+                // オンラインでは、手を考えるときに使った乱数を元に戻す（全員の乱数の進み方をそろえるため）
+                const savedRng = rngState;
 
                 const playable = cpu.hand
                     .map((c, idx) => ({ c, idx, sk: cpu.getSkill(c), effCost: this.getEffectiveCardCost(cpu, c, cpu.getSkill(c)) }))
@@ -11667,6 +12230,7 @@
                     });
 
                 if (playable.length === 0) {
+                    if (this.online) rngState = savedRng;
                     this.addLog(`${cpu.name} はパスしました`);
                     this.passTurn(true);
                     return;
@@ -11688,6 +12252,11 @@
                     targetIdx = validTargets.length > 0 ? validTargets[Math.floor(rnd() * validTargets.length)] : -1;
                 }
 
+                if (this.online) {
+                    rngState = savedRng;
+                    this.drvDispatch({ t: 'play', i: chosen.idx, tg: targetIdx });
+                    return;
+                }
                 this.executeCardPlay(chosen.idx, targetIdx);
             }
 
@@ -11695,6 +12264,7 @@
                 if (this.isPendingMove || this.specialVictoryWinner) return;
                 const p = this.players[this.pIdx];
                 if (!isAuto && (!p.isLocal || p.index !== this.localPlayerIdx)) return;
+                if (isAuto) { this.drvDispatch({ t: 'pass', pi: p.index, m: `${p.name} が手番を終了しました` }); return; }
                 this.dispatch({ t: 'pass', pi: p.index, m: `${p.name} が手番を終了しました` });
             }
 
@@ -11758,6 +12328,7 @@
             /* 最終ターン終了：全員5枚まで引く → 特殊勝利の確認 → クエストの確認 → 終了画面 */
             beginFinalCheck(reasonMsg) {
                 this.finalPhase = true;
+                this.clearActTimer();
                 this.seatFxQueue = (this.seatFxQueue || []).filter(f => f.kind !== 'skipped' && f.kind !== 'nocost');
                 this.isPendingMove = true;
                 this.selIdx = null;
@@ -11851,7 +12422,8 @@
                     questPoints: p.questVpEarned || 0
                 }));
 
-                const handSorted = [...res].sort((a, b) => this.compareHands(b.ev, a.ev));
+                // 失格（回線切断）の人は手札役の順位に入れない
+                const handSorted = [...res].filter(x => !x.p.dq).sort((a, b) => this.compareHands(b.ev, a.ev));
                 // 特殊勝利でゲームが終了した場合、手札役順位のポイントは誰にも入らない
                 handSorted.forEach((item, idx) => {
                     item.handPoints = this.specialVictoryWinner ? 0 : Math.max(0, 3 - idx);
@@ -11861,13 +12433,46 @@
                     item.totalPoints = item.p.victoryPoints + item.handPoints + item.questPoints;
                 });
 
+                res.forEach(item => { if (item.p.dq) { item.handPoints = 0; item.questPoints = 0; item.totalPoints = 0; } });
                 res.sort((a, b) => {
+                    if (!!a.p.dq !== !!b.p.dq) return a.p.dq ? 1 : -1;
                     if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
                     return this.compareHands(b.ev, a.ev);
                 });
 
                 const questsOn = this.questMode !== 'off';
-                if (!questsOn) res.forEach(item => { item.questPoints = 0; item.totalPoints = item.p.victoryPoints + item.handPoints; });
+                if (!questsOn) res.forEach(item => { item.questPoints = 0; item.totalPoints = item.p.dq ? 0 : item.p.victoryPoints + item.handPoints; });
+                // デッキ交換モード：失格者を覚えておく（通算成績でも最下位）
+                if (this.series) {
+                    this.series.dq = this.series.dq || [];
+                    this.players.forEach(pl => { if (pl.dq && !this.series.dq.includes(pl.index)) this.series.dq.push(pl.index); });
+                }
+                // オンライン（ホスト）：時間切れが続いて自動操作になった人は、対戦後に部屋から出す
+                if (this.online && Net.isHost && !this.__afkRemoved) {
+                    this.__afkRemoved = true;
+                    this.players.forEach(pl => {
+                        if (pl.autoMode !== 'afk') return;
+                        const pid = (this.seatPids || [])[pl.index];
+                        const seat = Lobby.seats.find(x => x.pid === pid && x.conn);
+                        if (!seat) return;
+                        safeSend(seat.conn, { t: 'removed', reason: '時間切れが続いたため、部屋から退出しました。' });
+                        setTimeout(() => { try { seat.conn.close(); } catch (e) {} }, 600);
+                    });
+                }
+                // デッキ解放のための記録（1回の対戦につき1回だけ）
+                if (!this.__progressDone) {
+                    this.__progressDone = true;
+                    const newly = UNLOCK.record(this, [...res].sort((a, b) => b.totalPoints - a.totalPoints));
+                    const newStages = UNLOCK.newStages || [];
+                    if (newly.length || newStages.length) {
+                        setTimeout(() => {
+                            const l = document.getElementById('f-results');
+                            if (l && newStages.length) l.insertAdjacentHTML('afterbegin', `<div class="unlock-banner">🔓 新しいステージが解放されました！<br>${newStages.map(k => `<span class="unlock-deck">🎴 ${STAGE_NAMES[k]}</span>`).join('')}<div style="font-size:0.75rem; color:#fde68a; margin-top:4px;">設定のステージで選べるようになりました</div></div>`);
+                            if (l && newly.length) l.insertAdjacentHTML('afterbegin', `<div class="unlock-banner">🔓 新しいデッキが解放されました！<br>${newly.map(k => `<span class="unlock-deck">${PokerGame.prototype.deckLook.call(null, k).icon} ${DECKS[k].name}</span>`).join('')}<div style="font-size:0.75rem; color:#fde68a; margin-top:4px;">デッキ選択画面で使えるようになりました</div></div>`);
+                            try { sound.playSe('victory'); } catch (e) {}
+                        }, 0);
+                    }
+                }
                 const sr = this.series;
                 // デッキ交換モード：この回の得点を記録して通算に加える（1回だけ）
                 if (sr && sr.history.length === sr.round) {
@@ -11880,9 +12485,9 @@
 
                 const list = document.getElementById('f-results');
                 list.innerHTML = res.map((r, i) => `
-                    <div class="result-card-row" style="${i === 0 ? 'border:2px solid #ffd700; background:rgba(255,215,0,0.14);' : ''}">
+                    <div class="result-card-row ${r.p.isLocal ? 'result-me' : ''}">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-                            <strong style="font-size:1.08rem;">${i === 0 ? '👑 優勝' : (i + 1) + '位'}: ${r.p.name}</strong>
+                            <strong style="font-size:1.08rem;">${r.p.dq ? '失格' : (i === 0 ? '👑 優勝' : (i + 1) + '位')}: ${r.p.name}${r.p.isLocal ? ' <span class="result-me-tag">あなた</span>' : ''}${r.p.dq ? ' <span class="result-dq-tag">📴 回線切断のため失格</span>' : (r.p.autoMode === 'afk' ? ' <span class="result-dq-tag afk">🤖 途中から自動操作</span>' : '')}</strong>
                             <span style="background:#ffd700; color:#111; font-weight:900; padding:3px 10px; border-radius:999px; font-size:0.86rem;">
                                 🏆 合計 ${r.totalPoints} VP
                             </span>
@@ -11912,7 +12517,8 @@
             renderSeriesTable(isFinal) {
                 const sr = this.series;
                 if (!sr) return '';
-                const order = this.players.map((pl, i) => i).sort((a, b) => (sr.totals[b] || 0) - (sr.totals[a] || 0));
+                const dqs = sr.dq || [];
+                const order = this.players.map((pl, i) => i).sort((a, b) => (dqs.includes(a) - dqs.includes(b)) || ((sr.totals[b] || 0) - (sr.totals[a] || 0)));
                 const head = Array.from({ length: sr.rounds }, (_, r) => `<th>第${r + 1}戦</th>`).join('');
                 const rows = order.map((i, rank) => {
                     const pl = this.players[i];
@@ -11921,8 +12527,8 @@
                         const d = rotatedDeck(sr.baseDecks, i, r);
                         return `<td>${h ? `${h.points[i]}` : '-'}<span class="series-deck">${DECKS[d].name}</span></td>`;
                     }).join('');
-                    const medal = isFinal ? (rank === 0 ? '👑 ' : `${rank + 1}位 `) : '';
-                    return `<tr><td class="name">${medal}${pl.name}</td>${cells}<td class="total">${sr.totals[i] || 0}</td></tr>`;
+                    const medal = isFinal ? (dqs.includes(i) ? '失格 ' : (rank === 0 ? '👑 ' : `${rank + 1}位 `)) : (dqs.includes(i) ? '📴 ' : '');
+                    return `<tr class="${pl.isLocal ? 'series-me' : ''}"><td class="name">${medal}${pl.name}${pl.isLocal ? ' <span class="result-me-tag">あなた</span>' : ''}</td>${cells}<td class="total">${sr.totals[i] || 0}</td></tr>`;
                 }).join('');
                 return `
                     <div class="series-box">
@@ -11967,7 +12573,8 @@
                 if (!sr) return;
                 sr.finished = true;
                 document.getElementById('result-title').innerText = `👑 総合結果（全${sr.rounds}戦）`;
-                const order = this.players.map((pl, i) => i).sort((a, b) => (sr.totals[b] || 0) - (sr.totals[a] || 0));
+                const dqs = sr.dq || [];
+                const order = this.players.map((pl, i) => i).sort((a, b) => (dqs.includes(a) - dqs.includes(b)) || ((sr.totals[b] || 0) - (sr.totals[a] || 0)));
                 const champ = this.players[order[0]];
                 document.getElementById('f-results').innerHTML = `
                     <div class="result-card-row" style="border:2px solid #ffd700; background:rgba(255,215,0,0.16); text-align:center;">
@@ -11993,6 +12600,15 @@
         const ROOM_PREFIX = 'tacticalpoker-v1-';
         const DECK_LABELS = { standard: 'スタンダード', magic: 'マジック', elf: 'エルフ', undead: 'アンデット', onmyoji: '陰陽師', diamond: 'ダイヤ採掘', detective: '探偵', merchant: '商人', summoner: '召喚士', daifugo: '大富豪', indian: 'インディアン' };
         const MAX_ONLINE_PLAYERS = 4;
+        const LOBBY_IDLE_MS = 30 * 60 * 1000;
+        /* 制限時間：手番の秒数（時間切れのたびに1段短く、時間内に操作すると1段戻る）・予備時間など */
+        const TIMER_STEPS = [30, 20, 10];
+        const RESERVE_SEC = 20;      // 1対戦に1回だけ使える予備時間
+        const READY_SEC = 30;        // 対戦開始時の確認
+        const GIVE_SEC = 20;         // 相手に選ばされる場面
+        const AFK_LIMIT = 4;         // 時間切れがこの回数になったら自動操作
+        const STAGE_AUTO_MS = 1600;  // 自動操作の人のカード演出を閉じるまで
+        const ONLINE_GRACE_MS = 2500; // ホストは、ゲストの操作が届くのを見込んでこれだけ長く待つ   // ロビーで対戦が始まらないまま、この時間たつと部屋を閉じる
         const ICE_CONFIG = {
             iceServers: [
                 { urls: 'stun:stun.l.google.com:19302' },
@@ -12011,7 +12627,11 @@
         }
         function validDeck(d) { return Object.prototype.hasOwnProperty.call(DECK_LABELS, d) ? d : 'standard'; }
         /* デッキ選択の「ランダム」：対戦が始まるまでは 'random' のまま持ち、開始時に決める */
-        function randomDeckKey() { const ks = Object.keys(DECKS); return ks[Math.floor(Math.random() * ks.length)]; }
+        function randomDeckKey(pool) {
+            const given = Array.isArray(pool) ? pool.filter(k => DECKS[k]) : [];
+            const ks = given.length ? given : (typeof UNLOCK !== 'undefined' ? UNLOCK.pool() : Object.keys(DECKS));
+            return ks[Math.floor(Math.random() * ks.length)];
+        }
         function validDeckOrRandom(d) { return d === 'random' ? 'random' : validDeck(d); }
         function safeSend(conn, msg) {
             try { if (conn && conn.open) conn.send(msg); } catch (e) { console.warn('send failed', e); }
@@ -12062,6 +12682,10 @@
             started: false,
             busy: false,
             inLobby: false,
+            capacity: 4,          // 定員（ホストが決める）
+            timerMode: 'off',     // 制限時間（ホストが決める）
+            lobbySince: 0,        // ホスト：ロビーで待ち始めた時刻
+            closeDeadline: 0,     // 全員：部屋が閉じる時刻（自分の端末の時計）
 
             resetState() {
                 this.seats = [];
@@ -12069,6 +12693,56 @@
                 this.started = false;
                 this.busy = false;
                 this.inLobby = false;
+                this.capacity = 4;
+                this.timerMode = 'off';
+                this.lobbySince = 0;
+                this.closeDeadline = 0;
+            },
+
+            onMatchTypeChange(v) {
+                // いまはプライベートマッチのみ（オープン・ランダムは準備中）
+                const mt = this.$('online-match-type');
+                if (mt && v !== 'private') mt.value = 'private';
+            },
+
+            /* 定員の変更（ホスト）。今いる人数より少なくはできない */
+            changeCapacity(v) {
+                if (!Net.isHost || this.started) return;
+                const n = Math.max(2, Math.min(MAX_ONLINE_PLAYERS, parseInt(v, 10) || 4));
+                if (n < this.seats.length) {
+                    this.$('lobby-cap-select').value = String(this.capacity);
+                    this.showNotice(`今いる人数（${this.seats.length}人）より少ない定員にはできません。`);
+                    return;
+                }
+                this.capacity = n;
+                this.broadcastLobby();
+            },
+
+            /* ロビーで30分待っても対戦が始まらなければ、部屋を閉じる */
+            tick() {
+                const note = this.$('lobby-close-note');
+                const waiting = this.inLobby && !this.started && Net.peer && document.getElementById('scr-room-code').classList.contains('active');
+                if (Net.isHost && this.inLobby && !this.started && this.lobbySince) {
+                    this.closeDeadline = this.lobbySince + LOBBY_IDLE_MS;
+                    if (Date.now() >= this.closeDeadline) {
+                        Net.broadcast({ t: 'closed' });
+                        setTimeout(() => {
+                            this.showEntry();
+                            this.err('30分間対戦が始まらなかったため、部屋を閉じました。');
+                        }, 300);
+                        this.lobbySince = 0;
+                        return;
+                    }
+                }
+                if (!note) return;
+                const left = this.closeDeadline - Date.now();
+                if (waiting && this.closeDeadline && left <= 5 * 60 * 1000) {
+                    const sec = Math.max(0, Math.ceil(left / 1000));
+                    note.style.display = '';
+                    note.textContent = `⏳ あと ${Math.floor(sec / 60)}分${String(sec % 60).padStart(2, '0')}秒 で部屋が閉じます（対戦を始めると時間は戻ります）`;
+                } else {
+                    note.style.display = 'none';
+                }
             },
 
             $(id) { return document.getElementById(id); },
@@ -12086,7 +12760,8 @@
                 this.$('room-lobby').style.display = 'none';
                 this.$('room-create-btn').disabled = false;
                 this.$('room-join-btn').disabled = false;
-                this.setStatus('名前とデッキを選び、4桁の番号（例: 1234）を入力してください。');
+                const mt = this.$('online-match-type'); if (mt) mt.value = 'private';
+                this.setStatus('名前を入れて、4桁の番号（例: 1234）を入力してください。');
             },
 
             showNotice(msg) {
@@ -12152,7 +12827,7 @@
                 Net.myPid = 'host';
                 peer.on('open', () => {
                     if (token !== Net.token) return;
-                    this.seats = [{ pid: 'host', name, deck, prefs: this.loadMyPrefs(), avatar: game.getSavedAvatar(), conn: null }];
+                    this.seats = [{ pid: 'host', name, deck, prefs: this.loadMyPrefs(), avatar: game.getSavedAvatar(), pool: UNLOCK.pool(), conn: null }];
                     this.started = false;
                     this.busy = false;
                     this.showLobby(code);
@@ -12184,13 +12859,13 @@
                 if (!d || typeof d !== 'object') return;
                 if (d.t === 'hello') {
                     if (this.started) { safeSend(conn, { t: 'reject', reason: 'この部屋ではすでに対戦が始まっています。' }); setTimeout(() => { try { conn.close(); } catch (e) {} }, 300); return; }
-                    if (this.seats.length >= MAX_ONLINE_PLAYERS) { safeSend(conn, { t: 'reject', reason: 'この部屋は満員です（最大4人）。' }); setTimeout(() => { try { conn.close(); } catch (e) {} }, 300); return; }
+                    if (this.seats.length >= Math.min(MAX_ONLINE_PLAYERS, this.capacity)) { safeSend(conn, { t: 'reject', reason: `この部屋は満員です（定員${this.capacity}人）。` }); setTimeout(() => { try { conn.close(); } catch (e) {} }, 300); return; }
                     if (this.seats.some(s => s.conn === conn)) return;
                     let nm = cleanName(d.name);
                     const base = nm;
                     let n = 2;
                     while (this.seats.some(s => s.name === nm)) nm = `${base}${n++}`;
-                    this.seats.push({ pid: conn.peer, name: nm, deck: validDeckOrRandom(d.deck), prefs: this.cleanPrefs(d.prefs), avatar: validAvatar(d.avatar), conn });
+                    this.seats.push({ pid: conn.peer, name: nm, deck: validDeckOrRandom(d.deck), prefs: this.cleanPrefs(d.prefs), avatar: validAvatar(d.avatar), pool: Array.isArray(d.pool) ? d.pool.filter(k => DECKS[k]).slice(0, 40) : null, conn });
                     Net.guests.push({ conn });
                     sound.playSe('select');
                     this.broadcastLobby();
@@ -12198,11 +12873,14 @@
                     const seat = this.seats.find(s => s.conn === conn);
                     if (seat && !this.started) {
                         if (d.deck) seat.deck = validDeckOrRandom(d.deck);
+                        if (Array.isArray(d.pool)) seat.pool = d.pool.filter(k => DECKS[k]).slice(0, 40);
                         if (d.prefs) seat.prefs = this.cleanPrefs(d.prefs);
                         this.broadcastLobby();
                     }
                 } else if (d.t === 'act') {
                     if (!game.online) return;
+                    const seat = (game.seatPids || []).indexOf(conn.peer);
+                    if (!game.isActAllowedFrom(d.a, seat)) { console.warn('rejected act from seat', seat, d.a); return; }
                     game.applyNetAct(d.a, d.h);
                     Net.broadcast(d, conn);   // 他のゲストへ中継
                 }
@@ -12215,11 +12893,10 @@
                 this.seats.splice(idx, 1);
                 Net.guests = Net.guests.filter(g => g.conn !== conn);
                 if (this.started) {
-                    if (game.online && !game.onlineFinished) {
-                        const message = `${seat.name} との接続が切れたため、対戦を終了しました。`;
-                        Net.broadcast({ t: 'abort', message });
-                        // 通知が届くよう、少し待ってから自分も終了する
-                        setTimeout(() => game.abortOnline(message), 300);
+                    if (game.online && !game.onlineFinished && !game.gameOverShown) {
+                        // ゲストの回線が切れた：その席はCPUが代わりに操作し、失格（2人対戦ならその場で終了）
+                        const pi = (game.seatPids || []).indexOf(seat.pid);
+                        if (pi >= 0) game.drvDispatch({ t: 'drop', pi });
                     }
                 } else {
                     this.broadcastLobby();
@@ -12229,7 +12906,7 @@
             broadcastLobby() {
                 this.view = this.seats.map(s => ({ pid: s.pid, name: s.name, deck: s.deck, prefs: s.prefs || [], avatar: s.avatar || '' }));
                 this.seats.forEach(s => {
-                    if (s.conn) safeSend(s.conn, { t: 'lobby', seats: this.view, you: s.pid, maxTurns: this.maxTurns, questMode: this.questMode, matchMode: this.matchMode });
+                    if (s.conn) safeSend(s.conn, { t: 'lobby', seats: this.view, you: s.pid, maxTurns: this.maxTurns, questMode: this.questMode, matchMode: this.matchMode, capacity: this.capacity, timer: this.timerMode, closeIn: this.lobbySince ? Math.max(0, this.lobbySince + LOBBY_IDLE_MS - Date.now()) : 0 });
                 });
                 this.renderLobby();
             },
@@ -12269,6 +12946,7 @@
                 if (!Net.isHost || this.started) return;
                 this.questMode = this.$('lobby-quest-select').value === 'off' ? 'off' : 'on';
                 this.matchMode = this.$('lobby-match-select').value === 'rotation' ? 'rotation' : 'single';
+                this.timerMode = this.$('lobby-timer-select').value === 'on' ? 'on' : 'off';
                 sound.playSe('select');
                 this.broadcastLobby();
             },
@@ -12281,7 +12959,7 @@
                     if (me) me.deck = deck;
                     this.broadcastLobby();
                 } else {
-                    safeSend(Net.hostConn, { t: 'profile', deck });
+                    safeSend(Net.hostConn, { t: 'profile', deck, pool: UNLOCK.pool() });
                 }
             },
 
@@ -12289,7 +12967,7 @@
                 if (!Net.isHost || this.started || this.seats.length < 2) return;
                 this.started = true;
                 // 手番順をランダムに決める
-                const order = this.seats.map(s => ({ pid: s.pid, name: s.name, deck: s.deck, prefs: s.prefs || [], avatar: s.avatar || '' }));
+                const order = this.seats.map(s => ({ pid: s.pid, name: s.name, deck: s.deck, prefs: s.prefs || [], avatar: s.avatar || '', pool: s.pool || null }));
                 for (let i = order.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
                     [order[i], order[j]] = [order[j], order[i]];
@@ -12303,13 +12981,14 @@
                     order.forEach((o, i) => { o.deck = rotatedDeck(baseDecks, i, 0); });
                 }
                 // 「ランダム」を選んだ人のデッキをここで決める（決めた結果を全員に送る）
-                order.forEach(o => { if (o.deck === 'random') o.deck = randomDeckKey(); });
-                order.forEach(o => { delete o.prefs; });
+                order.forEach(o => { if (o.deck === 'random') o.deck = randomDeckKey(o.pool); });
+                order.forEach(o => { delete o.prefs; delete o.pool; });
                 this.seriesOrder = order;
                 const cfg = {
                     seed: Math.floor(Math.random() * 4294967296) >>> 0,
                     maxTurns: this.maxTurns,
                     questMode: this.questMode,
+                    timer: this.timerMode === 'on',
                     players: order,
                     series
                 };
@@ -12323,13 +13002,19 @@
                 const sr = JSON.parse(JSON.stringify(game.series));
                 sr.round += 1;
                 if (sr.round >= sr.rounds) return;
-                const players = this.seriesOrder.map((o, i) => ({ ...o, deck: rotatedDeck(sr.baseDecks, i, sr.round) }));
-                // 途中で抜けた人がいれば続けられない
-                if (players.some(o => o.pid !== 'host' && !this.seats.some(s => s.pid === o.pid))) {
+                const dqs = sr.dq || [];
+                const players = this.seriesOrder.map((o, i) => {
+                    // 途中で抜けた人の席は、CPUが代わりに操作する（失格のまま）
+                    const gone = o.pid !== 'host' && !this.seats.some(s => s.pid === o.pid);
+                    const dq = !!o.dq || gone || dqs.includes(i);
+                    return { ...o, deck: rotatedDeck(sr.baseDecks, i, sr.round), cpu: !!o.cpu || dq, dq };
+                });
+                if (players.filter(o => !o.dq).length <= 1) {
                     Lobby.showNotice('参加者が抜けたため、次の対戦を開始できません。');
                     return;
                 }
-                const cfg = { seed: Math.floor(Math.random() * 4294967296) >>> 0, maxTurns: this.maxTurns, questMode: this.questMode, players, series: sr };
+                this.seriesOrder = players;
+                const cfg = { seed: Math.floor(Math.random() * 4294967296) >>> 0, maxTurns: this.maxTurns, questMode: this.questMode, timer: this.timerMode === 'on', players, series: sr };
                 Net.broadcast({ t: 'start', cfg });
                 game.startOnline(cfg, 'host');
             },
@@ -12356,7 +13041,7 @@
                         if (token !== Net.token) return;
                         opened = true;
                         clearTimeout(timer);
-                        conn.send({ t: 'hello', name, deck, prefs: this.loadMyPrefs(), avatar: game.getSavedAvatar() });
+                        conn.send({ t: 'hello', name, deck, prefs: this.loadMyPrefs(), avatar: game.getSavedAvatar(), pool: UNLOCK.pool() });
                         this.setStatus('✅ 接続しました。ホストの応答を待っています…');
                     });
                     conn.on('data', d => { if (token === Net.token) this.onHostMessage(d); });
@@ -12375,8 +13060,17 @@
                 if (!d || typeof d !== 'object') return;
                 switch (d.t) {
                     case 'lobby':
-                        this.view = Array.isArray(d.seats) ? d.seats : [];
-                        this.maxTurns = d.maxTurns || 5;
+                        this.view = (Array.isArray(d.seats) ? d.seats : []).slice(0, MAX_ONLINE_PLAYERS).map((x, i) => ({
+                            pid: (x && typeof x.pid === 'string') ? x.pid.slice(0, 64) : '',
+                            name: cleanName(x && x.name, `プレイヤー ${i + 1}`),
+                            deck: validDeckOrRandom(x && x.deck),
+                            prefs: this.cleanPrefs(x && x.prefs),
+                            avatar: validAvatar(x && x.avatar)
+                        }));
+                        this.maxTurns = [3, 4, 5, 7, 10].includes(Number(d.maxTurns)) ? Number(d.maxTurns) : 5;
+                        this.capacity = [2, 3, 4].includes(Number(d.capacity)) ? Number(d.capacity) : 4;
+                        this.timerMode = d.timer === 'on' ? 'on' : 'off';
+                        this.closeDeadline = Number(d.closeIn) > 0 ? Date.now() + Math.min(Number(d.closeIn), LOBBY_IDLE_MS) : 0;
                         this.questMode = d.questMode === 'off' ? 'off' : 'on';
                         this.matchMode = d.matchMode === 'rotation' ? 'rotation' : 'single';
                         this.busy = false;
@@ -12384,13 +13078,25 @@
                         this.renderLobby();
                         break;
                     case 'reject': {
-                        const reason = d.reason || '入室できませんでした。';
+                        const reason = (typeof d.reason === 'string' ? d.reason.replace(/[<>&"'`\\]/g, '').slice(0, 80) : '') || '入室できませんでした。';
                         this.failEntry(reason);
                         break;
                     }
                     case 'start':
                         this.started = true;
                         game.startOnline(d.cfg, Net.myPid);
+                        // 対戦が始まったら、ゲストは受付（PeerJSのサーバー）から抜ける。ホストとの直接の通信は残る
+                        try { if (Net.peer && !Net.peer.disconnected) Net.peer.disconnect(); } catch (e) {}
+                        break;
+                    case 'closed':
+                        if (!this.started) {
+                            this.showEntry();
+                            this.err('ホストの部屋が、30分間対戦が始まらなかったため閉じられました。');
+                        }
+                        break;
+                    case 'removed':
+                        Lobby.showNotice(typeof d.reason === 'string' ? d.reason.replace(/[<>&"'`\\]/g, '').slice(0, 80) : '部屋から退出しました。');
+                        Net.close();
                         break;
                     case 'act':
                         game.applyNetAct(d.a, d.h);
@@ -12443,6 +13149,7 @@
                 this.$('lobby-guest-note').style.display = Net.isHost ? 'none' : '';
                 this.$('lobby-deck-select').value = validDeckOrRandom(localStorage.getItem('tactical_poker_online_deck'));
                 this.$('lobby-turns-select').value = String(this.maxTurns);
+                if (Net.isHost) this.lobbySince = Date.now();
                 this.setStatus(Net.isHost
                     ? '🏠 部屋を立てました。この番号を友達に伝えてください。2人以上集まったら開始できます。'
                     : '✅ 入室しました。ホストが対戦を開始するまでお待ちください。');
@@ -12452,7 +13159,8 @@
                 const list = this.$('lobby-seat-list');
                 if (!list) return;
                 let html = '';
-                for (let i = 0; i < MAX_ONLINE_PLAYERS; i++) {
+                const cap = Math.max(this.capacity || MAX_ONLINE_PLAYERS, this.view.length);
+                for (let i = 0; i < cap; i++) {
                     const s = this.view[i];
                     if (!s) { html += `<div class="lobby-seat empty">空席</div>`; continue; }
                     const isMe = s.pid === Net.myPid;
@@ -12470,7 +13178,7 @@
                 // モード表示と、デッキ選択欄の切り替え
                 const rot = this.matchMode === 'rotation';
                 const info = this.$('lobby-mode-info');
-                if (info) info.innerHTML = `🎯 クエスト：<b>${this.questMode === 'off' ? 'なし' : 'あり'}</b>　🔁 対戦形式：<b>${rot ? `デッキ交換（${Math.max(2, this.view.length)}戦）` : '1回勝負'}</b>` +
+                if (info) info.innerHTML = `👥 定員：<b>${this.view.length} / ${this.capacity}人</b>　⏱️ 制限時間：<b>${this.timerMode === 'on' ? 'あり' : 'なし'}</b><br>🎯 クエスト：<b>${this.questMode === 'off' ? 'なし' : 'あり'}</b>　🔁 対戦形式：<b>${rot ? `デッキ交換（${Math.max(2, this.view.length)}戦）` : '1回勝負'}</b>` +
                     (rot ? '<br>希望順位をもとに全員のデッキが被らないよう配り、1戦ごとに時計回りで交換します。' : '');
                 this.$('lobby-pref-box').style.display = rot ? '' : 'none';
                 this.$('lobby-deck-box').style.display = rot ? 'none' : '';
@@ -12479,6 +13187,10 @@
                 const qs = this.$('lobby-quest-select'), ms = this.$('lobby-match-select');
                 if (qs) qs.value = this.questMode;
                 if (ms) ms.value = this.matchMode;
+                const cs = this.$('lobby-cap-select'), ts = this.$('lobby-timer-select');
+                if (cs) cs.value = String(this.capacity);
+                if (ts) ts.value = this.timerMode;
+                this.tick();
                 const startBtn = this.$('lobby-start-btn');
                 if (Net.isHost && startBtn) {
                     const n = this.view.length;
@@ -12489,6 +13201,7 @@
                 }
             }
         };
+        setInterval(() => { try { Lobby.tick(); } catch (e) {} }, 1000);
 
         /* =====================================================================
            追加デッキ（ブラックジャック・ババ抜き・麻雀・ものまね師・天気予報士・錬金術師・ギャンブラー・海賊）
@@ -12610,7 +13323,7 @@
             const sp = (id, name, icon, extra = {}) => Object.assign({ id, name, icon, cost: 0, category: 'special', durationPlays: null, allowMultiple: false }, extra);
             Object.assign(SPECIAL_CARD_DEFS, {
                 bjWin: sp('bjWin', '勝ち', '🎖️', { allowMultiple: true, indestructible: true, desc: '🎖️【勝ち】ブラックジャックデッキで勝負に勝った数。' }),
-                bjDouble: sp('bjDouble', 'ダブルダウン', '⏫', { cost: 3, desc: '⏫【ダブルダウン】次のスタンド勝負でもらえる🎖️が2倍になる（使うと捨て札へ）。' }),
+                bjDouble: sp('bjDouble', 'ダブルダウン', '⏫', { cost: 3, desc: '⏫【ダブルダウン】次にスタンド勝負かブラックジャックでもらえる🎖️が2倍になる（使うと捨て札へ）。' }),
                 bjHighRoller: sp('bjHighRoller', 'ハイローラー', '💎', { cost: 5, durationPlays: 3, desc: '💎【ハイローラー】特殊札にある間、スタンド勝負で勝つと🎖️がさらに+1。自分がカードを3回プレイすると捨て札へ。' }),
                 pairOut: sp('pairOut', '捨てたペア', '🗑️', { allowMultiple: true, indestructible: true, desc: '🗑️【捨てたペア】ババ抜きデッキでペアを捨てた組数。' }),
                 baba: sp('baba', 'ババ', '🤡', { indestructible: true, desc: '🤡【ババ】付いている間、自分のターン開始時に残りコスト−1。ババ抜きデッキの人は、ババがあると一部の特殊勝利ができない。' }),
@@ -12647,7 +13360,7 @@
             // ブラックジャック
             T('bjBlackjack', 'ブラックジャック', 'support', 'このカード（A）と手札の10点札（10・J・Q・K）でブラックジャック！ 🎖️勝ち+2。手札に10点札がなければ不発。');
             T('bjStand', 'スタンド勝負', 'support', '手札の2〜3枚で作れる「21以下で一番大きい合計」（自動。A＝1か11、J・Q・K＝10）と、ディーラー（自分の山札の上2枚）で勝負。ディーラーが22以上か、自分の方が大きければ🎖️+1（ちょうど21なら+2）。めくった山札は捨て札へ。');
-            T('bjDouble', 'ダブルダウン', 'special', '特殊札へ。次のスタンド勝負でもらえる🎖️が2倍になる。', SPC('bjDouble', 'bjDouble'));
+            T('bjDouble', 'ダブルダウン', 'special', '特殊札へ。次にスタンド勝負かブラックジャックでもらえる🎖️が2倍になる。', SPC('bjDouble', 'bjDouble'));
             T('bjCount', 'カードカウンティング', 'support', '山札の上3枚を見て、1枚を選んで手札に加える。残りは山札の一番下へ。');
             T('bjFace', 'フェイスカード', 'support', '山札から10点札（10・J・Q・K）を1枚探して手札に加える。');
             T('bjHighRoller', 'ハイローラー', 'special', '特殊札へ（自分がカードを3回プレイするまで）。スタンド勝負で勝つと🎖️がさらに+1。', SPC('bjHighRoller', 'bjHighRoller'));
@@ -12665,7 +13378,7 @@
             T('mjPon', 'ポン', 'support', '誰か（自分以外）の「直前の札」のうち、手札に同じ数字があるものを1枚選ぶ。このカードがその札と同じ柄・数字になって手札に戻る。');
             T('mjChi', 'チー', 'support', '誰か（自分以外）の「直前の札」のうち、手札に同じ柄で数字が1〜2つ違う札があるものを1枚選ぶ。このカードがその札と同じ柄・数字になって手札に戻る。');
             T('mjRon', 'ロン', 'support', '誰か（自分以外）の「直前の札」を1枚選ぶ。このカードがその札と同じ柄・数字になって手札に戻る（条件なし）。');
-            T('mjKan', 'カン', 'support', '手札に同じ数字が3枚あれば、次の自分のターン開始時に残りコスト+3。なければ不発。');
+            T('mjKan', 'カン', 'support', '手札に同じ数字が3枚あれば、次の自分のターン、最大コスト・残りコスト+3。なければ不発。');
             T('mjRyukyoku', '流局', 'anti', '相手全員の「直前の札」を消し、相手全員（シールド中は除く）の残りコストを1減らす。');
             T('mjYukou', '有効牌', 'support', '山札から、勝利条件（順子・雀頭など）に一番役立つカードを1枚探して手札に加える。');
             // ものまね師
@@ -12813,9 +13526,12 @@
                 bjBlackjack(game, actor, card, _t, skill) {
                     const ten = actor.hand.find(tenPt);
                     if (!ten) return NX.fail('🃏 ブラックジャック：手札に10点札がなかった（不発）');
-                    const n = NX.addCounter(actor, 'bjWin', 2);
-                    game.addLog(`🃏 ${actor.name} の【${skill.n}】！ ${card.s}A＋${ten.s}${ten.r} で🎖️+2（計${n}）`);
-                    return NX.R(`<span style="color:#fde047;">🃏 ブラックジャック！ 🎖️+2</span>`, NX.mini(ten, '10点札') + counterTile('🎖️', `勝ち ${n}`));
+                    let gain = 2;
+                    const dbl = actor.hasSpecialCard('bjDouble');
+                    if (dbl) { NX.removeSpecial(actor, 'bjDouble'); gain *= 2; }
+                    const n = NX.addCounter(actor, 'bjWin', gain);
+                    game.addLog(`🃏 ${actor.name} の【${skill.n}】！ ${card.s}A＋${ten.s}${ten.r} で🎖️+${gain}${dbl ? '（ダブルダウン）' : ''}（計${n}）`);
+                    return NX.R(`<span style="color:#fde047;">🃏 ブラックジャック！ 🎖️+${gain}${dbl ? '（⏫ダブルダウンで2倍）' : ''}</span>`, NX.mini(ten, '10点札') + counterTile('🎖️', `勝ち ${n}`));
                 },
                 bjStand(game, actor, _c, _t, skill) {
                     const me = bjBest(actor.hand);
@@ -13511,13 +14227,193 @@
                 });
             };
         })();
+        /* =====================================================================
+           デッキ解放（ミッション）
+           ※ この機能をまるごと止めるときは UNLOCK_ENABLED を false にする（全デッキ使える状態に戻る）
+           ===================================================================== */
+        const UNLOCK_ENABLED = true;
+        const STARTER_DECKS = ['standard', 'elf', 'diamond', 'pirate', 'babanuki', 'daifugo'];
+        const DECK_MISSIONS = [
+            { deck: 'merchant', text: '初めて勝利する', need: 1, cur: s => s.wins },
+            { deck: 'gambler', text: '対戦を合計3回遊ぶ', need: 3, cur: s => s.games },
+            { deck: 'magic', text: '残りコストを0にする（累計）', need: 5, cur: s => s.zeroCost },
+            { deck: 'undead', text: '1回の対戦で、捨て札（墓地）を15枚以上ためる', need: 15, cur: s => s.maxGrave },
+            { deck: 'detective', text: 'クエストを累計3個達成する', need: 3, cur: s => s.quests },
+            { deck: 'blackjack', text: '合計2回勝利する', need: 2, cur: s => s.wins },
+            { deck: 'weather', text: '3種類の違うデッキで対戦する', need: 3, cur: s => Object.keys(s.deckPlayed).length },
+            { deck: 'indian', text: '大富豪デッキで勝利する', need: 1, cur: s => s.deckWins.daifugo || 0 },
+            { deck: 'summoner', text: 'スペシャルのカードを累計15回プレイする', need: 15, cur: s => s.specials },
+            { deck: 'onmyoji', text: '特殊勝利を累計3回達成する', need: 3, cur: s => s.specialWins },
+            { deck: 'alchemist', text: 'クエストを累計10個達成する', need: 10, cur: s => s.quests },
+            { deck: 'mahjong', text: '5種類の違うデッキで勝利する', need: 5, cur: s => Object.keys(s.deckWins).length },
+            { deck: 'mimic', text: '8種類の違うデッキで対戦する', need: 8, cur: s => Object.keys(s.deckPlayed).length }
+        ];
+        /* ステージ（テーブル）の解放。グリーンフェルトは最初から使える */
+        const STAGE_NAMES = { felt: 'グリーンフェルト', casino: 'カジノレッド', night: 'ミッドナイト', wood: 'ウッドテーブル' };
+        const STAGE_MISSIONS = [
+            { stage: 'casino', icon: '🎰', color: '#b91c1c', text: '対戦を合計5回遊ぶ', need: 5, cur: s => s.games },
+            { stage: 'wood', icon: '🪵', color: '#92400e', text: '合計3回勝利する', need: 3, cur: s => s.wins },
+            { stage: 'night', icon: '🌙', color: '#1e3a8a', text: '特殊勝利を達成する', need: 1, cur: s => s.specialWins }
+        ];
+        const UNLOCK = {
+            KEY: 'tactical_poker_progress',
+            _st: null,
+            fresh() { return { games: 0, wins: 0, specialWins: 0, quests: 0, zeroCost: 0, specials: 0, maxGrave: 0, deckPlayed: {}, deckWins: {}, unlocked: [], stages: [], all: false }; },
+            load() {
+                if (this._st) return this._st;
+                let d = {};
+                try { d = JSON.parse(localStorage.getItem(this.KEY) || '{}') || {}; } catch (e) { d = {}; }
+                this._st = Object.assign(this.fresh(), d);
+                return this._st;
+            },
+            save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.load())); } catch (e) {} },
+            isUnlocked(k) {
+                if (!UNLOCK_ENABLED) return true;
+                const st = this.load();
+                return st.all || STARTER_DECKS.includes(k) || st.unlocked.includes(k) || !DECK_MISSIONS.some(m => m.deck === k);
+            },
+            pool() { return Object.keys(DECKS).filter(k => this.isUnlocked(k)); },
+            isStageUnlocked(k) {
+                if (!UNLOCK_ENABLED || k === 'felt') return true;
+                const st = this.load();
+                return st.all || (st.stages || []).includes(k) || !STAGE_MISSIONS.some(m => m.stage === k);
+            },
+            /* ステージの選択欄に、解放済みのステージだけを出す */
+            applyStageOptions() {
+                let g = null; try { g = game; } catch (e) { g = null; }
+                const cur = (g && g.getStage) ? g.getStage() : 'felt';
+                const keys = Object.keys(STAGE_NAMES).filter(k => this.isStageUnlocked(k));
+                document.querySelectorAll('select.stage-select').forEach(sel => {
+                    // 中身が同じなら作り直さない（開いている選択欄が閉じないように）
+                    if ([...sel.options].map(o => o.value).join(',') !== keys.join(',')) {
+                        sel.innerHTML = keys.map(k => `<option value="${k}">${STAGE_NAMES[k]}</option>`).join('');
+                        sel.value = cur;
+                    }
+                });
+            },
+            countUnlocked() { return this.pool().length; },
+            /* 対戦が終わったときに記録して、新しく解放されたデッキを返す */
+            record(game, res) {
+                if (!UNLOCK_ENABLED) return [];
+                const me = game.players[game.localPlayerIdx];
+                if (!me || me.isCpu) return [];
+                const st = this.load();
+                const mine = res.find(r => r.p === me);
+                if (!mine) return [];
+                const top = res[0] ? res[0].totalPoints : 0;
+                const win = Boolean(mine.isSpecialWin) || mine.totalPoints >= top;
+                st.games += 1;
+                st.deckPlayed[me.deckType] = (st.deckPlayed[me.deckType] || 0) + 1;
+                if (win) { st.wins += 1; st.deckWins[me.deckType] = (st.deckWins[me.deckType] || 0) + 1; }
+                if (mine.isSpecialWin) st.specialWins += 1;
+                if (game.questMode !== 'off') st.quests += me.quests.filter(q => q.completed).length;
+                st.zeroCost += me.questStats.zeroCostHits || 0;
+                st.specials += me.questStats.specialUsed || 0;
+                st.maxGrave = Math.max(st.maxGrave, me.questStats.maxDiscardPile || 0);
+                const out = [];
+                DECK_MISSIONS.forEach(m => {
+                    if (!st.unlocked.includes(m.deck) && m.cur(st) >= m.need) { st.unlocked.push(m.deck); out.push(m.deck); }
+                });
+                st.stages = st.stages || [];
+                this.newStages = [];
+                STAGE_MISSIONS.forEach(m => {
+                    if (!st.stages.includes(m.stage) && m.cur(st) >= m.need) { st.stages.push(m.stage); this.newStages.push(m.stage); }
+                });
+                this.save();
+                if (this.newStages.length) this.applyStageOptions();
+                return out;
+            },
+            unlockAll() { const st = this.load(); st.all = true; st.unlocked = DECK_MISSIONS.map(m => m.deck); st.stages = STAGE_MISSIONS.map(m => m.stage); this.save(); this.applyStageOptions(); },
+            reset() { this._st = this.fresh(); this.save(); try { game.applyStage(); } catch (e) {} this.applyStageOptions(); },
+            /* ===== ミッション画面 ===== */
+            ensureModal() {
+                if (document.getElementById('mission-modal')) return;
+                document.body.insertAdjacentHTML('beforeend', `
+                    <div id="mission-modal" class="modal-overlay" style="z-index:2600;">
+                        <div class="modal-box mission-box">
+                            <h3 style="color:#ffd700; margin:0 0 4px;">🔓 ミッション</h3>
+                            <div id="mission-sub" style="font-size:0.85rem; color:#e2e8f0; margin-bottom:8px;"></div>
+                            <div id="mission-list" class="mission-list"></div>
+                            <button class="game-btn blue" style="width:100%; margin-top:10px;" onclick="sound.playSe('cancel'); document.getElementById('mission-modal').classList.remove('active');">閉じる</button>
+                        </div>
+                    </div>
+                    <div id="dev-unlock-modal" class="modal-overlay" style="z-index:2700;">
+                        <div class="modal-box" style="max-width:360px;">
+                            <h3 style="color:#fca5a5; margin:0 0 8px;">🛠️ 開発者メニュー</h3>
+                            <p style="font-size:0.85rem; color:#e2e8f0;">デッキ・ステージの解放状態を切り替えます。</p>
+                            <div id="dev-msg" style="font-size:0.85rem; color:#86efac; font-weight:900; min-height:1.2em; margin-bottom:6px;"></div>
+                            <div style="display:flex; flex-direction:column; gap:8px;">
+                                <button class="game-btn" onclick="UNLOCK.unlockAll(); UNLOCK.devDone('全デッキ・ステージを解放しました');">🔓 全デッキ・ステージを解放する</button>
+                                <button class="game-btn red" onclick="UNLOCK.reset(); UNLOCK.devDone('解放状態と記録を最初に戻しました');">↩️ 最初の状態に戻す（記録も消える）</button>
+                                <button class="game-btn blue" onclick="document.getElementById('dev-unlock-modal').classList.remove('active');">閉じる</button>
+                            </div>
+                        </div>
+                    </div>`);
+            },
+            devDone(msg) {
+                this.refreshHome();
+                if (typeof DeckPicker !== 'undefined') DeckPicker.refreshButtons();
+                document.getElementById('dev-msg').textContent = '✅ ' + msg;
+            },
+            openMissions() {
+                this.ensureModal();
+                const st = this.load();
+                const total = Object.keys(DECKS).length;
+                document.getElementById('mission-sub').innerHTML = `解放済みデッキ：<b style="color:#fde047;">${this.countUnlocked()} / ${total}</b>　（対戦：${st.games}回 ／ 勝利：${st.wins}回）<br><span style="font-size:0.75rem; color:#a5d6a7;">ミッションを達成すると、新しいデッキやステージが使えるようになります。</span>`;
+                document.getElementById('mission-list').innerHTML = DECK_MISSIONS.map(m => {
+                    const done = this.isUnlocked(m.deck);
+                    const cur = Math.min(m.need, m.cur(st));
+                    const lk = PokerGame.prototype.deckLook.call(null, m.deck);
+                    const pct = done ? 100 : Math.round(cur / m.need * 100);
+                    return `<div class="mission-row ${done ? 'done' : ''}">
+                        <div class="mission-deck" style="--dc:${lk.color};">${done ? lk.icon : '🔒'}</div>
+                        <div class="mission-body">
+                            <div class="mission-title">${done ? `✅ ${DECKS[m.deck].name}デッキ 解放済み` : `${m.text}`}</div>
+                            <div class="mission-reward">${done ? m.text : `🎁 達成すると「${DECKS[m.deck].name}」デッキが解放`}</div>
+                            <div class="mission-bar"><span style="width:${pct}%"></span></div>
+                        </div>
+                        <div class="mission-num">${done ? 'OK' : `${cur} / ${m.need}`}</div>
+                    </div>`;
+                }).join('') + `<div class="mission-sec">🎴 ステージ</div>` + STAGE_MISSIONS.map(m => {
+                    const done = this.isStageUnlocked(m.stage);
+                    const cur = Math.min(m.need, m.cur(st));
+                    const pct = done ? 100 : Math.round(cur / m.need * 100);
+                    return `<div class="mission-row ${done ? 'done' : ''}">
+                        <div class="mission-deck" style="--dc:${m.color};">${done ? m.icon : '🔒'}</div>
+                        <div class="mission-body">
+                            <div class="mission-title">${done ? `✅ ${STAGE_NAMES[m.stage]} 解放済み` : m.text}</div>
+                            <div class="mission-reward">${done ? m.text : `🎁 達成するとステージ「${STAGE_NAMES[m.stage]}」が解放`}</div>
+                            <div class="mission-bar"><span style="width:${pct}%"></span></div>
+                        </div>
+                        <div class="mission-num">${done ? 'OK' : `${cur} / ${m.need}`}</div>
+                    </div>`;
+                }).join('');
+                document.getElementById('mission-modal').classList.add('active');
+            },
+            refreshHome() {
+                const n = document.getElementById('hh-mission-count');
+                if (n) n.textContent = `${this.countUnlocked()} / ${Object.keys(DECKS).length}`;
+            },
+            /* 開発者用：ホーム画面一番下の文字を7回続けて押す */
+            devTap() {
+                const now = Date.now();
+                this._taps = (this._taps || []).filter(t => now - t < 3000);
+                this._taps.push(now);
+                if (this._taps.length >= 7) {
+                    this._taps = [];
+                    this.ensureModal();
+                    document.getElementById('dev-msg').textContent = '';
+                    document.getElementById('dev-unlock-modal').classList.add('active');
+                }
+            }
+        };
         /* ===== デッキ選択画面（キャラ選択風） =====
            <select> はそのまま残して隠し、ボタンからこの画面を開いて値を入れる。
            1つ選ぶ（single）と、デッキ交換モードの希望を人数分選ぶ（multi）の2通り */
         const DECK_PROFILE = {
             standard: { level: 1, flavor: 'ドロー・手札交換・妨害がひと通りそろった基本のデッキ。<br>迷ったらまずはこれ。', fName: 'ポーカーの役', fIcon: '🃏', fText: '<b>フラッシュ</b>や<b>スリーカード</b>など、手札の役がそのまま勝利条件になる。' },
             magic: { level: 2, flavor: '魔力（コスト）を自在に操る魔法使い。<br>自分のコストを増やし、相手のコストを削る。', fName: '魔力操作', fIcon: '🔮', fText: 'コストを増やしたり減らしたりするカードが多い。残りコストを<b>ぴったり0</b>にするのが勝利条件。' },
-            elf: { level: 2, flavor: '森を広げ、世界樹を育てるエルフの一族。<br>森が増えるほど力を増す。', fName: '森', fIcon: '🌲', fText: '<b>🌲森</b>のカードを出して特殊札として並べる。森の数が勝利条件になる。' },
+            elf: { level: 1, flavor: '森を広げ、世界樹を育てるエルフの一族。<br>森が増えるほど力を増す。', fName: '森', fIcon: '🌲', fText: '<b>🌲森</b>のカードを出して特殊札として並べる。森の数が勝利条件になる。' },
             undead: { level: 2, flavor: '捨て札を墓地として肥やし、そこから蘇る不死の軍勢。<br>捨てることが力になる。', fName: '墓地', fIcon: '💀', fText: '手札を捨てるカードで<b>捨て札（墓地）</b>を増やしていく。墓地の枚数が勝利条件になる。' },
             onmyoji: { level: 3, flavor: '式神を操り、四方を守る神獣を呼び出す陰陽師。<br>準備は重いが、そろえば一気に勝つ。', fName: '四神', fIcon: '⛩️', fText: '<b>青龍・朱雀・白虎・玄武</b>のカードを出して、4体すべてそろえると勝利。' },
             diamond: { level: 1, flavor: '山札から狙った柄を掘り当てる採掘団。<br>目当ては輝く♦だけ。', fName: '採掘', fIcon: '💎', fText: '山札から<b>♦</b>を探して引くカードが多い。♦を5枚そろえるのが勝利条件。' },
@@ -13525,7 +14421,7 @@
             merchant: { level: 2, flavor: '金貨を貯めて使い、取引で相手を動かす商人。<br>使った金貨の数がものを言う。', fName: '金貨', fIcon: '🪙', fText: 'カードで<b>🪙金貨</b>を得て、別のカードで使う。<b>使った枚数</b>が勝利条件になる。' },
             summoner: { level: 3, flavor: '詠唱を重ね、コスト16の召喚獣を呼び出す召喚士。<br>フェニックス・巨神・黒竜が待っている。', fName: '召喚', fIcon: '🐲', fText: '<b>詠唱</b>のカードで召喚獣のコストを下げてから呼び出す。' },
             daifugo: { level: 2, flavor: '8切り・革命・11バック。<br>おなじみの大富豪ルールで場をかき回す。', fName: '革命', fIcon: '👑', fText: '<b>革命</b>のカードを出すと、勝利条件の柄が入れ替わる。' },
-            blackjack: { level: 1, flavor: 'ディーラーとの勝負に勝ち続けるカジノの常連。<br>21を超えたら、そこで終わり。', fName: 'スタンド勝負', fIcon: '🎩', fText: '<b>スタンド勝負</b>のカードで、手札の合計とディーラー（山札の上2枚）を比べる。勝つと🎖️勝ち。' },
+            blackjack: { level: 2, flavor: 'ディーラーとの勝負に勝ち続けるカジノの常連。<br>21を超えたら、そこで終わり。', fName: 'スタンド勝負', fIcon: '🎩', fText: '<b>スタンド勝負</b>のカードで、手札の合計とディーラー（山札の上2枚）を比べる。勝つと🎖️勝ち。' },
             babanuki: { level: 1, flavor: 'ペアをそろえて捨てながら、<br>厄介なババを誰かに押し付ける。', fName: 'ババ', fIcon: '🤡', fText: '<b>ペア捨て</b>のカードでペアを捨てて🗑️を集める。<b>🤡ババ</b>を相手に付けるカードもある。' },
             mahjong: { level: 3, flavor: '誰かが出した札を鳴いて手を作る雀士。<br>リーチで勝負をかける。', fName: '直前の札', fIcon: '🀄', fText: '<b>ポン・チー・ロン</b>のカードで、他の人が最後に出した札に化けて手札に戻す。' },
             mimic: { level: 3, flavor: '相手の得意技をそっくりまねする芸人。<br>相手が強いほど、自分も強くなる。', fName: 'ものまね', fIcon: '🎭', fText: '<b>ものまね</b>のカードで、他の人が最後に出したカードの効果を自分で使う。' },
@@ -13537,7 +14433,7 @@
         };
         const DeckPicker = {
             st: null,
-            keys() { return Object.keys(DECKS); },
+            keys() { return Object.keys(DECKS).filter(k => UNLOCK.isUnlocked(k)); },
             look(key) { return key === 'random' ? { color: '#3f3f46', icon: '❔' } : PokerGame.prototype.deckLook.call(null, key); },
             name(key) { return key === 'random' ? 'ランダム' : (DECKS[key] ? DECKS[key].name : 'デッキ'); },
             valid(key) { return key === 'random' || Boolean(DECKS[key]); },
@@ -13693,7 +14589,31 @@
                 const ks = this.keys().filter(k => !(this.st.mode === 'multi' && this.st.chosen.includes(k)));
                 this.preview(ks[Math.floor(Math.random() * ks.length)], true);
             },
+            /* デッキのアイコンを、段ごとに半円（扇）の形に並べる */
+            arc() {
+                const btns = [...document.querySelectorAll('#dp-thumbs .dp-thumb')];
+                btns.forEach(b => { b.style.translate = ''; b.style.rotate = ''; });
+                const rows = [];
+                btns.forEach(b => {
+                    const t = b.offsetTop;
+                    let row = rows.find(r => Math.abs(r.top - t) < 8);
+                    if (!row) { row = { top: t, items: [] }; rows.push(row); }
+                    row.items.push(b);
+                });
+                const narrow = window.matchMedia('(max-width: 760px), (max-aspect-ratio: 1/1)').matches;
+                const dip = narrow ? 10 : 16, tilt = narrow ? 9 : 12;
+                rows.forEach(r => {
+                    const n = r.items.length;
+                    if (n < 3) return;
+                    r.items.forEach((b, i) => {
+                        const t = (i - (n - 1) / 2) / ((n - 1) / 2);
+                        b.style.translate = `0 ${Math.round(t * t * dip)}px`;
+                        b.style.rotate = `${(t * tilt).toFixed(1)}deg`;
+                    });
+                });
+            },
             layout() {
+                this.arc();
                 const cond = document.querySelector('#deck-picker .dp-cond');
                 const info = document.getElementById('dp-info');
                 const narrow = window.matchMedia('(max-width: 760px), (max-aspect-ratio: 1/1)').matches;
@@ -13749,11 +14669,32 @@
                 this.st = null;
                 this.refreshButtons();
             },
+            /* 解放していないデッキが選ばれたままになっていたら、解放済みのデッキに直す */
+            sanitizeLocked() {
+                if (!UNLOCK_ENABLED) return;
+                const pool = UNLOCK.pool();
+                document.querySelectorAll('.deck-pick-btn').forEach(btn => {
+                    const sels = this.targets(btn);
+                    const used = [];
+                    sels.forEach(sel => {
+                        const v = sel.value;
+                        if (v === 'random' || UNLOCK.isUnlocked(v)) { used.push(v); return; }
+                        const nv = btn.dataset.mode === 'multi' ? (pool.find(k => !used.includes(k)) || pool[0]) : 'standard';
+                        sel.value = nv; used.push(nv);
+                        sel.dispatchEvent(new Event('change', { bubbles: true }));
+                    });
+                });
+            },
             buttonHtml(sel, who, mode = 'single', count = '') {
                 return `<button type="button" class="deck-pick-btn ${mode === 'multi' ? 'multi' : ''}" data-sel='${sel}' data-who="${String(who).replace(/"/g, '&quot;').replace(/</g, '&lt;')}" data-mode="${mode}" data-count="${count}" onclick="DeckPicker.openFromBtn(this)"></button>`;
             },
             refreshButtons() {
                 if (typeof NX !== 'undefined') NX.extendDeckSelects();
+                this.sanitizeLocked();
+                UNLOCK.refreshHome();
+                UNLOCK.applyStageOptions();
+                const mc = document.querySelector('.hh-mission');
+                if (mc && !UNLOCK_ENABLED) mc.style.display = 'none';
                 document.querySelectorAll('.deck-pick-btn').forEach(btn => {
                     const sels = this.targets(btn);
                     let html;
@@ -13784,6 +14725,7 @@
         window.addEventListener('resize', () => { if (DeckPicker.st) DeckPicker.layout(); });
         setInterval(() => DeckPicker.refreshButtons(), 700);
         const game = new PokerGame();
+        setInterval(() => { try { if (game.timerOn) game.renderActTimer(); } catch (e) {} }, 250);
 
     </script>
 </body>
