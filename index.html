@@ -1074,10 +1074,6 @@
         .timer-ring.urgent .tr-num { color: #fecaca; }
         .self-stamp-avatar { cursor: pointer; position: relative; }
         .self-stamp-avatar::after { content: '💬'; position: absolute; right: -8px; bottom: -6px; font-size: 0.7rem; background: #fff; border-radius: 50%; width: 17px; height: 17px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.6); }
-        #net-diag { position: fixed; right: 6px; bottom: 6px; z-index: 6000; width: min(360px, 92vw); background: rgba(0,0,0,0.88); color: #d1fae5; border: 1px solid #34d399; border-radius: 8px; font-size: 11px; }
-        #net-diag .nd-head { font-weight: 900; padding: 4px 8px; border-bottom: 1px solid rgba(52,211,153,0.4); display: flex; gap: 6px; align-items: center; }
-        #net-diag .nd-head button { font-size: 11px; padding: 1px 6px; border-radius: 5px; border: 1px solid #34d399; background: #064e3b; color: #fff; cursor: pointer; }
-        #net-diag pre { margin: 0; padding: 6px 8px; white-space: pre-wrap; max-height: 40vh; overflow-y: auto; font-family: ui-monospace, Consolas, monospace; }
         .stamp-fab { position: absolute; left: 8px; top: 42%; z-index: 30; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #fde68a; background: rgba(0,0,0,0.55); font-size: 1.25rem; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.5); }
         #stamp-palette { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%) translateY(12px); z-index: 4000; width: min(430px, 94vw); background: rgba(12, 20, 12, 0.96); border: 2px solid #fde68a; border-radius: 14px; padding: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.15s; }
         #stamp-palette.active { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
@@ -4073,61 +4069,6 @@
     </div>
 
 
-    <script>
-        /* ===== 通信の診断 =====
-           WebRTC の接続（RTCPeerConnection）と、受付への接続（WebSocket）を、作った数・開いたままの数で数える。
-           オンライン状態（online / offline）の変化も記録する。開発者メニューか、URL の末尾に ?diag=1 を付けると表示 */
-        const NetDiag = {
-            rtcMade: 0, rtcOpen: new Set(), wsMade: 0, wsOpen: new Set(), log: [],
-            add(msg) {
-                const t = new Date();
-                this.log.unshift(`${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}:${String(t.getSeconds()).padStart(2, '0')} ${msg}`);
-                if (this.log.length > 40) this.log.pop();
-            }
-        };
-        NetDiag.enabled = (() => { try { return localStorage.getItem('tactical_poker_diag') === '1' || /[?&]diag=1/.test(location.search); } catch (e) { return false; } })();
-        (function () {
-            if (!NetDiag.enabled) return;
-            try {
-                const RPC = window.RTCPeerConnection;
-                if (RPC) {
-                    const Wrapped = function (...args) {
-                        const pc = new RPC(...args);
-                        NetDiag.rtcMade++;
-                        NetDiag.rtcOpen.add(pc);
-                        const done = () => { NetDiag.rtcOpen.delete(pc); };
-                        const origClose = pc.close.bind(pc);
-                        pc.close = () => { done(); return origClose(); };
-                        pc.addEventListener('connectionstatechange', () => {
-                            NetDiag.add(`RTC#${NetDiag.rtcMade} ${pc.connectionState}`);
-                            if (pc.connectionState === 'closed') done();
-                        });
-                        return pc;
-                    };
-                    Wrapped.prototype = RPC.prototype;
-                    Object.keys(RPC).forEach(k => { try { Wrapped[k] = RPC[k]; } catch (e) {} });
-                    if (RPC.generateCertificate) Wrapped.generateCertificate = RPC.generateCertificate.bind(RPC);
-                    window.RTCPeerConnection = Wrapped;
-                }
-                const WS = window.WebSocket;
-                if (WS) {
-                    const WrappedWS = function (...args) {
-                        const ws = new WS(...args);
-                        NetDiag.wsMade++;
-                        NetDiag.wsOpen.add(ws);
-                        ws.addEventListener('close', (e) => { NetDiag.wsOpen.delete(ws); NetDiag.add(`受付への接続が閉じた（${e.code}）`); });
-                        ws.addEventListener('error', () => NetDiag.add('受付への接続でエラー'));
-                        return ws;
-                    };
-                    WrappedWS.prototype = WS.prototype;
-                    ['CONNECTING', 'OPEN', 'CLOSING', 'CLOSED'].forEach(k => { WrappedWS[k] = WS[k]; });
-                    window.WebSocket = WrappedWS;
-                }
-                window.addEventListener('online', () => NetDiag.add('🟢 オンラインに戻った'));
-                window.addEventListener('offline', () => NetDiag.add('🔴 オフラインになった'));
-            } catch (e) {}
-        })();
-    </script>
     <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <script>
         /* =========================================================
@@ -8804,6 +8745,8 @@
                 clearInterval(this.svPromptTimer);
                 clearTimeout(this.autoStageTimer);
                 clearTimeout(this.svRevealTimer);
+                clearTimeout(this.actTimerWait);
+                clearInterval(this.noticeTimer);
                 if (this.actTimer) clearTimeout(this.actTimer.handle);
                 if (this.giveTimer) clearTimeout(this.giveTimer.handle);
                 this.actTimer = null;
@@ -9356,9 +9299,39 @@
                 return !!a && a.isLocal && a.index === this.localPlayerIdx && !(a.isCpu && a.autoMode);
             }
 
+            /* 確認画面（勝利条件の確認・手番のお知らせ）の制限時間：30秒たったら「続行する」を押したのと同じにする。
+               予備時間（20秒）は対戦中の手番だけで使い、ここでは使わない */
+            startNoticeTimer() {
+                clearInterval(this.noticeTimer);
+                const btn = document.querySelector('#scr-mask .notice-continue-btn');
+                if (btn) btn.textContent = '続行する';
+                if (!this.timerOn) return;
+                if (this.online && this.waitingReady) {
+                    // オンラインの開始時：全員そろうまでの確認時間（ホストが時間切れの人を確認済みにする）
+                    if (!this.actTimer || this.actTimer.kind !== 'ready') this.startActTimer('ready', -1, READY_SEC);
+                } else if (this.online) {
+                    return;
+                }
+                const until = Date.now() + READY_SEC * 1000;
+                const tick = () => {
+                    const mask = document.getElementById('scr-mask');
+                    if (!mask || !mask.classList.contains('active')) { clearInterval(this.noticeTimer); if (btn) btn.textContent = '続行する'; return; }
+                    const left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+                    if (btn) btn.textContent = `続行する（あと ${left}秒）`;
+                    if (left <= 0) {
+                        clearInterval(this.noticeTimer);
+                        if (btn) btn.textContent = '続行する';
+                        this.noticeShownAt = 0;
+                        this.onNoticeContinue();
+                    }
+                };
+                tick();
+                this.noticeTimer = setInterval(tick, 250);
+            }
             onNoticeContinue() {
                 // 直前の演出をタップした勢いで押されないよう、表示直後のタップは無視する
                 if (Date.now() - (this.noticeShownAt || 0) < 500) return;
+                clearInterval(this.noticeTimer);
                 if (this.online) {
                     document.getElementById('scr-mask').classList.remove('active');
                     if (this.waitingReady) {
@@ -9474,7 +9447,7 @@
                 this.readySeats = new Set();
                 // CPUが操作する席は、確認済みとして扱う
                 this.players.forEach(pl => { if (pl.isCpu) this.readySeats.add(pl.index); });
-                if (this.timerOn) this.startActTimer('ready', -1, READY_SEC);
+                // 確認の30秒は、開始の演出が終わって確認画面が出てから数える（showTurnNotice で開始）
                 this.addLog('⏳ 全員が勝利条件を確認するのを待っています…');
                 this.render();
                 const questsOn = this.questMode !== 'off';
@@ -9815,6 +9788,14 @@
             }
             startActTimer(kind, pi, sec, keepActed = false) {
                 if (!this.timerOn) return;
+                clearTimeout(this.actTimerWait);
+                if (kind === 'turn' && this.isOpeningBlocking()) {
+                    // 開始の演出・確認画面が閉じてから、改めて満タンの時間で数える
+                    this.actTimerWait = setTimeout(() => {
+                        if (this.players[this.pIdx] && this.players[this.pIdx].index === pi && !this.finalPhase && !this.gameOverShown) this.startActTimer(kind, pi, sec, keepActed);
+                    }, 300);
+                    return;
+                }
                 const prev = this.actTimer;
                 if (prev) clearTimeout(prev.handle);
                 const token = ++this.timerTokenSeq;
@@ -9827,6 +9808,7 @@
                 this.renderActTimer();
             }
             clearActTimer() {
+                clearTimeout(this.actTimerWait);
                 if (this.actTimer) clearTimeout(this.actTimer.handle);
                 this.actTimer = null;
                 this.renderActTimer();
@@ -10192,6 +10174,7 @@
                 }
                 document.getElementById('scr-mask').classList.add('active');
                 this.noticeShownAt = Date.now();
+                this.startNoticeTimer();
             }
 
             getEffectiveCardCost(player, card, skill) {
@@ -15249,7 +15232,6 @@
                             <div style="display:flex; flex-direction:column; gap:8px;">
                                 <button class="game-btn" onclick="UNLOCK.unlockAll(); UNLOCK.devDone('全デッキ・ステージを解放しました');">🔓 全デッキ・ステージを解放する</button>
                                 <button class="game-btn red" onclick="UNLOCK.reset(); UNLOCK.devDone('解放状態と記録を最初に戻しました');">↩️ 最初の状態に戻す（記録も消える）</button>
-                                <button class="game-btn blue" onclick="NetDiag.toggleEnabled()">📡 通信の診断を ${NetDiag.enabled ? 'やめる' : '始める（ページを読み込み直します）'}</button>
                                 <button class="game-btn blue" onclick="document.getElementById('dev-unlock-modal').classList.remove('active');">閉じる</button>
                             </div>
                         </div>
@@ -15325,46 +15307,6 @@
                 }
             }
         };
-        /* 通信の診断パネル */
-        NetDiag.show = function (on) {
-            let el = document.getElementById('net-diag');
-            if (!on) { if (el) el.remove(); clearInterval(this.timer); return; }
-            if (!el) {
-                el = document.createElement('div');
-                el.id = 'net-diag';
-                el.innerHTML = '<div class="nd-head">📡 通信の診断 <button type="button" onclick="NetDiag.copy()">コピー</button> <button type="button" onclick="NetDiag.show(false)">✕</button></div><pre id="net-diag-body"></pre>';
-                document.body.appendChild(el);
-            }
-            const upd = () => {
-                const b = document.getElementById('net-diag-body');
-                if (!b) return;
-                const p = Net.peer;
-                b.textContent = [
-                    `ネット：${navigator.onLine ? '🟢 オンライン' : '🔴 オフライン'}`,
-                    `WebRTC接続：作った数 ${this.rtcMade} ／ 開いたまま ${this.rtcOpen.size}`,
-                    `受付(WebSocket)：作った数 ${this.wsMade} ／ 開いたまま ${this.wsOpen.size}`,
-                    `今の受付：${p ? `${p.id || '(作成中)'} ${p.disconnected ? '切断中' : '接続中'}${p.destroyed ? '・破棄済み' : ''}` : 'なし'}　ホスト：${Net.isHost ? 'はい' : 'いいえ'}`,
-                    `ゲスト接続：${(Net.guests || []).length}　ホスト接続：${Net.hostConn ? (Net.hostConn.open ? '開' : '閉') : 'なし'}`,
-                    '----',
-                    ...this.log.slice(0, 14)
-                ].join('\n');
-            };
-            clearInterval(this.timer);
-            this.timer = setInterval(upd, 1000);
-            upd();
-        };
-        NetDiag.copy = function () {
-            const t = (document.getElementById('net-diag-body') || {}).textContent || '';
-            const full = t + '\n' + this.log.slice(14).join('\n');
-            try { navigator.clipboard.writeText(full); NetDiag.add('診断内容をコピーしました'); } catch (e) {}
-        };
-        if (NetDiag.enabled) setTimeout(() => NetDiag.show(true), 500);
-        NetDiag.toggleEnabled = function () {
-            const on = !NetDiag.enabled;
-            try { localStorage.setItem('tactical_poker_diag', on ? '1' : '0'); } catch (e) {}
-            location.reload();
-        };
-
         /* ===== スタンプを送る・表示する ===== */
         const Stamp = {
             muted: localStorage.getItem('tactical_poker_stamp_mute') === '1',
