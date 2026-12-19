@@ -13031,25 +13031,39 @@
 
             /* 受付（Peer）を全部閉じる（作りっぱなしにしない） */
             destroyPeers() {
-                try { this.guests.forEach(g => { try { g.conn.close(); } catch (e) {} }); } catch (e) {}
-                try { if (this.hostConn) this.hostConn.close(); } catch (e) {}
-                try { if (this.peer) this.peer.destroy(); } catch (e) {}
-                try { (this.oldPeers || []).forEach(p => { try { p.destroy(); } catch (e) {} }); } catch (e) {}
+                if (!this.peer && !(this.oldPeers || []).length && !this.hostConn && !this.guests.length) return;
+                const peer = this.peer, oldPeers = this.oldPeers || [], conns = this.guests.map(g => g.conn).concat(this.hostConn ? [this.hostConn] : []);
                 this.oldPeers = [];
                 this.peer = null;
                 this.hostConn = null;
                 this.guests = [];
+                conns.forEach((c, i) => setTimeout(() => { try { if (c) c.close(); } catch (e) {} }, i * 120));
+                setTimeout(() => { [peer, ...oldPeers].forEach(p => { try { if (p && !p.destroyed) p.destroy(); } catch (e) {} }); }, conns.length * 120 + 300);
             },
+            /* 部屋を抜ける・閉じる：一度に強制的に切らず、順番に穏やかに閉じる
+               1) 相手に知らせる（ホスト→「部屋を閉じます」、ゲスト→「抜けます」）
+               2) 相手の側から閉じてもらう時間を少しとる
+               3) 直接の通信を1本ずつ閉じ、受付から抜けてから、最後に破棄する */
             close() {
                 this.token++;
-                try { this.guests.forEach(g => { try { g.conn.close(); } catch (e) {} }); } catch (e) {}
-                try { if (this.hostConn) this.hostConn.close(); } catch (e) {}
-                try { if (this.peer) this.peer.destroy(); } catch (e) {}
-                try { (this.oldPeers || []).forEach(p => { try { p.destroy(); } catch (e) {} }); } catch (e) {}
+                const peer = this.peer, oldPeers = this.oldPeers || [], guests = this.guests.slice(), hostConn = this.hostConn, wasHost = this.isHost;
                 this.oldPeers = [];
                 this.peer = null;
                 this.hostConn = null;
                 this.guests = [];
+                try {
+                    if (wasHost) guests.forEach(g => { try { if (g.conn && g.conn.open) g.conn.send({ t: 'closing' }); } catch (e) {} });
+                    else if (hostConn && hostConn.open) hostConn.send({ t: 'bye' });
+                } catch (e) {}
+                const conns = wasHost ? guests.map(g => g.conn) : [hostConn];
+                if (wasHost && peer && peer.id) { this.closingUntil = Date.now() + 2500; this.closingId = peer.id; }
+                setTimeout(() => {
+                    conns.forEach((c, i) => setTimeout(() => { try { if (c) c.close(); } catch (e) {} }, i * 120));
+                    setTimeout(() => {
+                        [peer, ...oldPeers].forEach(p => { try { if (p && !p.destroyed && !p.disconnected) p.disconnect(); } catch (e) {} });
+                        setTimeout(() => { [peer, ...oldPeers].forEach(p => { try { if (p && !p.destroyed) p.destroy(); } catch (e) {} }); }, 400);
+                    }, conns.length * 120 + 200);
+                }, 600);
                 this.isHost = false;
                 this.code = '';
                 this.myPid = '';
@@ -13508,6 +13522,13 @@
             /* ---------------- ホスト側 ---------------- */
             /* opt: { mode: 'private'|'open'|'random', id: 部屋のID（オープン・ランダム）, n: 人数, room: オープンの部屋, onOk, onFail(type) } */
             createRoom(code, name, deck, opt = {}) {
+                // 直前に閉じたばかりの同じ部屋番号は、受付が手放すまで少し待ってから立て直す
+                const wantId = opt.id || (ROOM_PREFIX + code);
+                if (Net.closingId === wantId && Date.now() < (Net.closingUntil || 0)) {
+                    this.setStatus('🏠 部屋を作成しています…');
+                    setTimeout(() => this.createRoom(code, name, deck, opt), Net.closingUntil - Date.now() + 200);
+                    return;
+                }
                 if (!opt.onFail) this.setStatus('🏠 部屋を作成しています…');
                 Net.destroyPeers();
                 const token = ++Net.token;
@@ -13825,6 +13846,22 @@
                 if (d.t === 'pong') return;
                 if (d.t === 'ping') { safeSend(Net.hostConn, { t: 'pong' }); return; }
                 if (d.t === 'stamp') { if (typeof d.pid === 'string') Stamp.receive(d.pid, d.id); return; }
+                if (d.t === 'closing') {
+                    // ホストが部屋を閉じる：こちらから穏やかに閉じる
+                    const inGame = game.online && !game.onlineFinished && !game.gameOverShown;
+                    if (inGame) { setTimeout(() => game.abortOnline('ホストが部屋を閉じたため、対戦を終了しました。'), 0); return; }
+                    if (game.online && (game.onlineFinished || game.gameOverShown)) {
+                        // 結果画面を見ている途中：画面はそのまま、接続だけ閉じる（戻ると入口へ）
+                        Net.close();
+                        this.showNotice('ホストが部屋を閉じました。');
+                        return;
+                    }
+                    if (this.inLobby || this.started) {
+                        this.showEntry();
+                        this.err('ホストが部屋を閉じました。');
+                    }
+                    return;
+                }
                 switch (d.t) {
                     case 'lobby':
                         this.view = (Array.isArray(d.seats) ? d.seats : []).slice(0, MAX_ONLINE_PLAYERS).map((x, i) => ({
