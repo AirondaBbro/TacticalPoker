@@ -1060,6 +1060,30 @@
             border-width: 3.5px;
         }
         .gal-card-wrap { position: relative; }
+        .stamp-fab { position: absolute; left: 8px; top: 42%; z-index: 30; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #fde68a; background: rgba(0,0,0,0.55); font-size: 1.25rem; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.5); }
+        #stamp-palette { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%) translateY(12px); z-index: 4000; width: min(430px, 94vw); background: rgba(12, 20, 12, 0.96); border: 2px solid #fde68a; border-radius: 14px; padding: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.15s; }
+        #stamp-palette.active { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
+        #stamp-palette.cool .sp-item { opacity: 0.5; }
+        .sp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .sp-item { font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; }
+        .sp-item .stamp-emoji { font-size: 1.5rem; line-height: 1; }
+        .sp-item .stamp-text { font-size: 0.62rem; font-weight: 900; white-space: nowrap; }
+        .sp-item .stamp-img { width: 56px; height: 56px; object-fit: contain; }
+        .sp-mute { display: block; font-size: 0.74rem; color: #cbd5e1; margin-top: 8px; }
+        .sp-note { font-size: 0.68rem; color: #a5d6a7; margin-top: 4px; }
+        .stamp-bubble { position: fixed; z-index: 4500; pointer-events: none; display: flex; align-items: center; gap: 4px; background: #fff; color: #1c1917; border-radius: 16px; padding: 5px 10px; font-weight: 900; font-size: 0.85rem; box-shadow: 0 4px 14px rgba(0,0,0,0.5); animation: stampPop 0.35s cubic-bezier(0.22, 1.5, 0.36, 1); transition: opacity 0.4s; }
+        .stamp-bubble .stamp-emoji { font-size: 1.4rem; line-height: 1; }
+        .stamp-bubble.img { background: transparent; box-shadow: none; padding: 0; }
+        .stamp-bubble .stamp-img { width: 84px; height: 84px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)); }
+        .stamp-bubble.out { opacity: 0; }
+        @keyframes stampPop { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .lobby-stamp-row { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; }
+        .lobby-stamp-btn { flex: 0 0 auto; font-family: inherit; font-weight: 900; font-size: 0.8rem; padding: 6px 10px; border-radius: 999px; border: 1.5px solid #fde68a; background: rgba(0,0,0,0.4); color: #fde68a; cursor: pointer; }
+        .lobby-stamp-feed { flex: 1; display: flex; flex-direction: column; gap: 3px; min-height: 0; text-align: left; }
+        .sf-row { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: #e2e8f0; animation: stampPop 0.3s ease; }
+        .sf-who { font-weight: 900; color: #fde68a; }
+        .sf-stamp { display: inline-flex; align-items: center; gap: 3px; background: #fff; color: #1c1917; border-radius: 10px; padding: 1px 7px; font-weight: 900; }
+        .sf-stamp .stamp-img { width: 28px; height: 28px; object-fit: contain; }
         .act-timer { position: relative; align-self: center; margin: 0 auto 4px; z-index: 5; pointer-events: none; white-space: nowrap; width: max-content;
             background: rgba(0,0,0,0.7); color: #fde68a; font-weight: 900; font-size: 0.78rem; padding: 3px 12px; border-radius: 999px; border: 1px solid rgba(253,230,138,0.45); box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
         .act-timer.mine { font-size: 1rem; background: rgba(30, 64, 175, 0.9); color: #fff; border-color: #93c5fd; }
@@ -1070,6 +1094,34 @@
         .auto-badge.dq { background: #fca5a5; }
         .result-dq-tag { display: inline-block; font-size: 0.66rem; font-weight: 900; color: #fff; background: #b91c1c; padding: 1px 7px; border-radius: 999px; vertical-align: middle; margin-left: 4px; }
         .result-dq-tag.afk { background: #4338ca; }
+        .match-note { font-size: 0.76rem; color: #a5d6a7; line-height: 1.45; margin: 4px 0; text-align: left; }
+        .open-filter { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: center; margin-bottom: 8px; }
+        .open-n-tabs { display: flex; gap: 4px; }
+        .open-n-tabs button { font-family: inherit; font-weight: 900; font-size: 0.8rem; padding: 6px 10px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,0.35); background: rgba(0,0,0,0.35); color: #e2e8f0; cursor: pointer; }
+        .open-n-tabs button.on { background: #f59e0b; color: #1c1917; border-color: #fde68a; }
+        .open-list { display: flex; flex-direction: column; gap: 6px; max-height: 46dvh; overflow-y: auto; text-align: left; }
+        .open-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.18); }
+        .open-row.waiting { border-color: #fbbf24; background: rgba(120, 53, 15, 0.35); }
+        .open-row .or-theme { flex: 0 0 auto; font-size: 1.4rem; }
+        .open-row .or-body { flex: 1; min-width: 0; }
+        .open-row .or-title { font-weight: 900; font-size: 0.86rem; color: #fff; }
+        .open-row .or-sub { font-size: 0.72rem; color: #cbd5e1; }
+        .open-row .or-sub b { color: #fde047; }
+        .open-row button { flex: 0 0 auto; font-family: inherit; font-weight: 900; font-size: 0.8rem; padding: 7px 10px; border-radius: 8px; border: none; cursor: pointer; background: #22c55e; color: #052e16; }
+        .open-row.waiting button { background: #f59e0b; color: #1c1917; }
+        .open-empty { text-align: center; font-size: 0.84rem; color: #cbd5e1; padding: 14px 6px; }
+        #open-theme-select { font-family: inherit; font-weight: 900; font-size: 0.82rem; padding: 6px 8px; border-radius: 8px; border: 1.5px solid #fde68a; background: #fffbeb; color: #1c1917; }
+        #lobby-room-code.open { font-size: clamp(1.4rem, 6vw, 1.9rem); letter-spacing: 0.02em; }
+        .lobby-open-label { font-weight: 900; font-size: 1.05rem; color: #fde68a; margin: 2px 0 6px; }
+        .rw-spinner { margin: 6px auto 4px; width: 76px; height: 76px; border-radius: 50%; border: 5px solid rgba(255,255,255,0.15); border-top-color: #fbbf24; animation: rwSpin 1s linear infinite; display: flex; align-items: center; justify-content: center; }
+        .rw-spinner span { font-size: 2rem; animation: rwSpin 1s linear infinite reverse; }
+        @keyframes rwSpin { to { transform: rotate(360deg); } }
+        .rw-title { font-weight: 900; font-size: 1.1rem; color: #fde68a; margin-top: 6px; }
+        .rw-count { font-weight: 900; font-size: 2rem; color: #fff; margin: 4px 0; }
+        .rw-info { font-size: 0.82rem; color: #cbd5e1; line-height: 1.5; }
+        .rw-hint { font-size: 0.78rem; color: #fca5a5; margin-top: 6px; }
+        #random-wait.found .rw-spinner { border-top-color: #22c55e; animation: none; }
+        #random-wait.found .rw-title { color: #86efac; }
         .lobby-close-note { font-size: 0.8rem; font-weight: 900; color: #fca5a5; background: rgba(127,29,29,0.35); border: 1px solid rgba(252,165,165,0.5); border-radius: 8px; padding: 5px 8px; margin: 4px 0 8px; }
         select.player-role-sel.role-fixed { opacity: 0.75; cursor: default; }
         .gal-card-wrap .tcg-suit-rank { visibility: hidden; }
@@ -2537,6 +2589,62 @@
         .sub-actions { position: relative; }
 
         /* ===== 対戦ステージ（テーブル） ===== */
+        /* ===== ステージの背景（2枚の層をふわっと切り替える） ===== */
+        #scr-game { isolation: isolate; }
+        #stage-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+        .stage-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; overflow: hidden; }
+        .stage-layer.show { opacity: 1; }
+        .stage-layer::before, .stage-layer::after { content: ''; position: absolute; pointer-events: none; }
+        .st-felt { background: radial-gradient(circle at 50% 45%, var(--felt-light) 0%, var(--felt-dark) 85%); }
+        .st-casino { background: radial-gradient(circle at 50% 45%, #b3122e 0%, #4a0612 85%); }
+        .st-night { background: radial-gradient(circle at 50% 40%, #1e3a8a 0%, #0b1026 80%), #0b1026; }
+        /* 木目：細い年輪の筋を重ねる */
+        .st-wood { background:
+            repeating-linear-gradient(92deg, rgba(60,30,8,0.0) 0 9px, rgba(60,30,8,0.22) 9px 11px, rgba(60,30,8,0.0) 11px 23px, rgba(255,220,170,0.06) 23px 24px),
+            repeating-linear-gradient(88deg, rgba(0,0,0,0.0) 0 37px, rgba(0,0,0,0.14) 37px 39px),
+            radial-gradient(ellipse at 30% 40%, rgba(255,210,150,0.18), transparent 45%),
+            radial-gradient(circle at 50% 45%, #a8692f 0%, #5a3313 92%); }
+        .st-wood::after { inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.45) 100%); }
+        /* チェック：市松模様のテーブル */
+        .st-check { background: conic-gradient(#2f7a1f 25%, #23621a 0 50%, #2f7a1f 0 75%, #23621a 0) 0 0 / 64px 64px; }
+        .st-check::after { inset: 0; background: radial-gradient(ellipse at center, rgba(255,255,255,0.10) 0%, transparent 45%, rgba(0,0,0,0.5) 100%); }
+        /* 星空：星がまたたき、ときどき流れ星 */
+        .st-starry { background:
+            radial-gradient(2px 2px at 5% 40%, #fff, transparent), radial-gradient(1.5px 1.5px at 22% 8%, #fff, transparent), radial-gradient(2px 2px at 33% 45%, #e0e7ff, transparent),
+            radial-gradient(1.5px 1.5px at 51% 58%, #fff, transparent), radial-gradient(2px 2px at 67% 38%, #fff, transparent), radial-gradient(1.5px 1.5px at 74% 92%, #fff, transparent),
+            radial-gradient(2px 2px at 83% 8%, #fff, transparent), radial-gradient(1.5px 1.5px at 95% 75%, #fff, transparent), radial-gradient(2px 2px at 42% 72%, #c7d2fe, transparent),
+            radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 62%, #e0e7ff, transparent), radial-gradient(1.5px 1.5px at 46% 30%, #fff, transparent),
+            radial-gradient(1px 1px at 63% 78%, #c7d2fe, transparent), radial-gradient(2px 2px at 78% 22%, #fff, transparent), radial-gradient(1px 1px at 88% 56%, #e0e7ff, transparent),
+            radial-gradient(1px 1px at 8% 82%, #fff, transparent), radial-gradient(1.5px 1.5px at 36% 88%, #fff, transparent), radial-gradient(1px 1px at 55% 10%, #fff, transparent),
+            radial-gradient(ellipse at 70% 20%, rgba(99,102,241,0.25), transparent 50%),
+            radial-gradient(circle at 50% 40%, #1e1b4b 0%, #0b0a24 70%, #020617 100%); }
+        .st-starry::before { inset: 0; background:
+            radial-gradient(2px 2px at 20% 35%, #fff, transparent), radial-gradient(2px 2px at 70% 70%, #fff, transparent), radial-gradient(2px 2px at 40% 12%, #fff, transparent),
+            radial-gradient(2px 2px at 90% 40%, #fff, transparent), radial-gradient(2px 2px at 15% 65%, #fff, transparent);
+            animation: stTwinkle 3s ease-in-out infinite alternate; }
+        .st-starry .shoot { position: absolute; top: 12%; left: -20%; width: 140px; height: 2px; background: linear-gradient(90deg, transparent, #fff); transform: rotate(18deg); opacity: 0; animation: stShoot 9s ease-in 2s infinite; }
+        .st-starry .shoot.s2 { top: 32%; animation-delay: 6.5s; animation-duration: 11s; }
+        @keyframes stTwinkle { from { opacity: 0.25; } to { opacity: 1; } }
+        @keyframes stShoot { 0% { left: -20%; opacity: 0; } 3% { opacity: 1; } 12% { left: 110%; opacity: 0; } 100% { left: 110%; opacity: 0; } }
+        /* 海：青のグラデーションに、ゆっくり揺れる波 */
+        .st-ocean { background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.25), transparent 55%), linear-gradient(180deg, #0ea5e9 0%, #0369a1 55%, #0c4a6e 100%); }
+        .st-ocean::before, .st-ocean::after { left: -50%; width: 200%; height: 55%; bottom: 0;
+            background: radial-gradient(64px 10px at 50% 0%, transparent 70%, rgba(255,255,255,0.16) 72%, transparent 100%) 0 0 / 128px 34px repeat;
+            -webkit-mask: linear-gradient(180deg, transparent, #000 60%); mask: linear-gradient(180deg, transparent, #000 60%); animation: stWave 14s linear infinite; }
+        .st-ocean::after { height: 35%; opacity: 0.8; background-position: 64px 12px; animation-duration: 22s; animation-direction: reverse; }
+        @keyframes stWave { from { transform: translateX(0); } to { transform: translateX(25%); } }
+        /* 和風：青海波の模様に、桜の花びらが舞う */
+        .st-wafu { background:
+            radial-gradient(circle at 50% 100%, transparent 0 14px, rgba(253,224,232,0.10) 14px 16px, transparent 16px 22px, rgba(253,224,232,0.10) 22px 24px, transparent 24px 30px, rgba(253,224,232,0.12) 30px 32px, transparent 32px) 0 0 / 64px 32px,
+            radial-gradient(circle at 0 50%, transparent 0 14px, rgba(253,224,232,0.08) 14px 16px, transparent 16px) 32px 16px / 64px 32px,
+            radial-gradient(circle at 50% 45%, #8a1840 0%, #4a0b24 70%, #2a0614 100%); }
+        .st-wafu::after { inset: 0; background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.45) 100%); }
+        .st-wafu .petal { position: absolute; top: -6%; width: 12px; height: 10px; border-radius: 12px 0 12px 0; background: #fbcfe8; box-shadow: 0 0 4px rgba(251,207,232,0.8); opacity: 0.85; animation: stPetal 8s linear infinite; }
+        @keyframes stPetal { 0% { transform: translate(0, 0) rotate(0deg); opacity: 0; } 10% { opacity: 0.9; } 100% { transform: translate(-80px, 112vh) rotate(540deg); opacity: 0.2; } }
+        /* 動きを減らす設定・端末の設定 */
+        #scr-game.stage-calm .stage-layer *, #scr-game.stage-calm .stage-layer::before, #scr-game.stage-calm .stage-layer::after { animation: none !important; }
+        #scr-game.stage-calm .petal, #scr-game.stage-calm .shoot { display: none; }
+        @media (prefers-reduced-motion: reduce) { .stage-layer *, .stage-layer::before, .stage-layer::after { animation: none !important; } .stage-layer .petal, .stage-layer .shoot { display: none; } }
         #scr-game.stage-felt { background: radial-gradient(circle at 50% 45%, var(--felt-light) 0%, var(--felt-dark) 85%); }
         #scr-game.stage-casino { background: radial-gradient(circle at 50% 45%, #b3122e 0%, #4a0612 85%); }
         #scr-game.stage-night { background: radial-gradient(circle at 50% 40%, #1e3a8a 0%, #0b1026 80%), #0b1026; }
@@ -3202,7 +3310,7 @@
 
             <!-- ステップ1：名前・デッキ・部屋番号 -->
             <div id="room-entry">
-                <p style="font-size:0.84rem; color:#a5d6a7; line-height:1.5; margin:0 0 10px;">
+                <p id="online-entry-desc" style="font-size:0.84rem; color:#a5d6a7; line-height:1.5; margin:0 0 10px;">
                     ホストが4桁の番号で部屋を作り、ゲストが同じ番号を入力して入室します。<br>
                     2〜4人で遊べます。デッキは入室後のロビーで選べます。
                 </p>
@@ -3214,8 +3322,8 @@
                     <label for="online-match-type">対戦の種類</label>
                     <select id="online-match-type" onchange="sound.playSe('select'); Lobby.onMatchTypeChange(this.value)">
                         <option value="private">🔒 プライベートマッチ</option>
-                        <option value="open" disabled>🌐 オープンマッチ（準備中）</option>
-                        <option value="random" disabled>🎲 ランダムマッチ（準備中）</option>
+                        <option value="open">🌐 オープンマッチ</option>
+                        <option value="random">🎲 ランダムマッチ</option>
                     </select>
                 </div>
                 <div style="display:none;">
@@ -3230,7 +3338,26 @@
                         <option value="detective">探偵</option><option value="merchant">商人</option><option value="summoner">召喚士</option><option value="daifugo">大富豪</option><option value="indian">インディアン</option>
                     </select>
                 </div>
-                <div class="room-code-box">
+                <div id="random-box" class="match-box" style="display:none;">
+                    <div class="setting-row">
+                        <label for="random-n-select">人数</label>
+                        <select id="random-n-select" onchange="sound.playSe('select')">
+                            <option value="3">3人対戦</option>
+                            <option value="4">4人対戦</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <label>使うデッキ</label>
+                        <button type="button" class="deck-pick-btn" data-sel="#online-deck-select" data-who="あなた" data-mode="single" onclick="DeckPicker.openFromBtn(this)"></button>
+                    </div>
+                    <div class="match-note">5ターン・クエストあり・制限時間あり（手番30秒）。人数がそろうとすぐに始まります。</div>
+                    <button id="random-search-btn" class="game-btn green" style="width:100%; padding:13px; margin:6px 0 10px;" onclick="sound.playSe('click'); Lobby.startRandom()">🎲 対戦相手をさがす</button>
+                </div>
+                <div id="open-box" class="match-box" style="display:none;">
+                    <div class="match-note">開発者が用意した部屋から、人数とテーマを見て選んで入ります。だれもいない部屋に入ると、あなたがホストになります（制限時間あり）。</div>
+                    <button id="open-search-btn" class="game-btn green" style="width:100%; padding:13px; margin:6px 0 10px;" onclick="sound.playSe('click'); Lobby.openList()">🌐 部屋をさがす</button>
+                </div>
+                <div id="private-box" class="room-code-box">
                     <input id="room-code-input" class="room-code-input" type="text" inputmode="numeric" maxlength="4" placeholder="0000" oninput="game.sanitizeRoomCodeInput(this)">
                     <div class="room-btn-pair">
                         <button id="room-create-btn" class="game-btn green" onclick="sound.playSe('click'); game.submitRoomAction('create')">🏠 部屋を立てる</button>
@@ -3239,11 +3366,49 @@
                 </div>
             </div>
 
+            <!-- オープンマッチの部屋一覧 -->
+            <div id="open-list-panel" style="display:none;">
+                <div class="open-filter">
+                    <div class="open-n-tabs" id="open-n-tabs">
+                        <button type="button" data-n="0" class="on" onclick="Lobby.setOpenFilter(this.dataset.n, null)">すべて</button>
+                        <button type="button" data-n="2" onclick="Lobby.setOpenFilter(this.dataset.n, null)">2人</button>
+                        <button type="button" data-n="3" onclick="Lobby.setOpenFilter(this.dataset.n, null)">3人</button>
+                        <button type="button" data-n="4" onclick="Lobby.setOpenFilter(this.dataset.n, null)">4人</button>
+                    </div>
+                    <select id="open-theme-select" onchange="Lobby.setOpenFilter(null, this.value)">
+                        <option value="">テーマ：すべて</option>
+                        <option value="all">🌱 だれでも歓迎</option>
+                        <option value="try">🧪 デッキお試し</option>
+                        <option value="gachi">🔥 ガチ対戦</option>
+                    </select>
+                </div>
+                <div id="open-list" class="open-list"></div>
+                <div class="room-btn-pair" style="margin-top:8px;">
+                    <button class="game-btn blue" onclick="sound.playSe('click'); Lobby.refreshList()">🔄 更新</button>
+                    <button class="game-btn" onclick="sound.playSe('cancel'); Lobby.closeList()">‹ もどる</button>
+                </div>
+            </div>
+
+            <!-- ランダムマッチの待機画面 -->
+            <div id="random-wait" style="display:none;">
+                <div class="rw-spinner"><span>🎲</span></div>
+                <div id="rw-title" class="rw-title">対戦相手をさがしています…</div>
+                <div id="rw-count" class="rw-count">1 / 3人</div>
+                <div id="rw-info" class="rw-info"></div>
+                <div id="rw-hint" class="rw-hint" style="display:none;">なかなか集まらないときは、時間をおいてもう一度さがしてみてください。</div>
+                <button class="game-btn red" style="width:100%; margin-top:10px;" onclick="sound.playSe('cancel'); Lobby.cancelRandom()">やめる</button>
+            </div>
+
             <!-- ステップ2：ロビー（待機室） -->
             <div id="room-lobby" style="display:none;">
-                <div class="lobby-code-label">部屋番号</div>
+                <div id="lobby-code-label" class="lobby-code-label">部屋番号</div>
                 <div id="lobby-room-code" class="lobby-code-big">0000</div>
+                <div id="lobby-open-label" class="lobby-open-label" style="display:none;"></div>
                 <div id="lobby-seat-list" class="lobby-seat-list"></div>
+                <div class="lobby-stamp-row">
+                    <button type="button" class="stamp-open-btn lobby-stamp-btn" onclick="Stamp.toggle()">💬 スタンプ</button>
+                    <div id="lobby-stamp-feed" class="lobby-stamp-feed"></div>
+                </div>
                 <div id="lobby-mode-info" class="rotation-help" style="margin:4px 0 8px;"></div>
                 <div id="lobby-pref-box" class="setting-row" style="display:none; flex-direction:column; align-items:stretch;">
                     <label>自分の希望デッキ（第1〜第4希望）</label>
@@ -3302,6 +3467,14 @@
                         <option value="night">ミッドナイト</option>
                         <option value="wood">ウッドテーブル</option>
                     </select>
+                </div>
+                <div class="setting-row">
+                    <label>🖼️ 背景の表示</label>
+                    <select class="stage-follow-select" onchange="sound.playSe('select'); game.setStageFollow(this.value)">
+                            <option value="turn">手番の人のステージ</option>
+                            <option value="mine">いつも自分のステージ</option>
+                            <option value="calm">自分のステージ（動きなし）</option>
+                        </select>
                 </div>
                 <div id="lobby-close-note" class="lobby-close-note" style="display:none;"></div>
                 <div id="lobby-host-controls">
@@ -3520,6 +3693,14 @@
                         </select>
                     </div>
                 </div>
+                <div class="setting-row">
+                    <label><span class="row-icon">🖼️</span>背景の表示</label>
+                    <select class="stage-follow-select" onchange="sound.playSe('select'); game.setStageFollow(this.value)">
+                            <option value="turn">手番の人のステージ</option>
+                            <option value="mine">いつも自分のステージ</option>
+                            <option value="calm">自分のステージ（動きなし）</option>
+                        </select>
+                </div>
                 </div>
             </details>
             <div id="rotation-help" class="rotation-help" style="display:none;">
@@ -3658,6 +3839,7 @@
 
     <!-- メインテーブル画面 -->
     <div id="scr-game" class="screen">
+        <button type="button" id="stamp-btn" class="stamp-fab stamp-open-btn" onclick="Stamp.toggle()" aria-label="スタンプ">💬</button>
         <div class="top-ticker">
             <div id="ticker-msg" class="ticker-msg">ゲームを開始しました！</div>
             <button id="quest-status-btn" class="bgm-mini-btn quest-pill" onclick="sound.playSe('click'); game.openActiveQuestModal()" title="特殊勝利条件とクエストを確認">🏆 勝利条件</button>
@@ -8960,6 +9142,9 @@
                 this.localPlayerIdx = firstHuman ? firstHuman.index : 0;
                 this.timerOn = (document.getElementById('timer-mode-select') || {}).value === 'on';
                 this.initTimerFields();
+                // ステージ：人は自分のステージ、CPUはランダム（見た目だけなので共有の乱数は使わない）
+                this.players.forEach(pl => { pl.stageKey = pl.isCpu ? STAGE_KEYS[Math.floor(Math.random() * STAGE_KEYS.length)] : this.getStage(); });
+                this.shownStage = null;
                 this.consecutivePasses = 0;
                 this.isPendingMove = false;
                 this.specialVictoryWinner = null;
@@ -9178,6 +9363,8 @@
                 this.timerOn = !!cfg.timer;
                 this.__afkRemoved = false;
                 this.initTimerFields();
+                this.players.forEach((pl, i) => { const st = cfg.players[i] && cfg.players[i].stage; pl.stageKey = STAGE_KEYS.includes(st) ? st : 'felt'; });
+                this.shownStage = null;
                 this.turn = 1;
                 this.pIdx = this.startOffset;
                 this.consecutivePasses = 0;
@@ -9282,16 +9469,66 @@
             /* ===== 対戦ステージ（テーブル）設定 ===== */
             getStage() {
                 const st = localStorage.getItem('tactical_poker_stage') || 'felt';
-                return ['felt', 'casino', 'night', 'wood'].includes(st) && UNLOCK.isStageUnlocked(st) ? st : 'felt';
+                return STAGE_KEYS.includes(st) && UNLOCK.isStageUnlocked(st) ? st : 'felt';
             }
             setStage(stage) {
                 if (!UNLOCK.isStageUnlocked(stage)) stage = 'felt';
                 localStorage.setItem('tactical_poker_stage', stage);
                 this.applyStage();
+                try { if (Net.peer && !Net.isHost && Net.hostConn && Lobby.inLobby) safeSend(Net.hostConn, { t: 'profile', stage }); } catch (e) {}
             }
             getMoeImage() { return ''; }
+            /* ステージの表示：'turn' 手番の人のステージ ／ 'mine' いつも自分のステージ ／ 'calm' 自分のステージ・動きなし */
+            getStageFollow() {
+                const v = localStorage.getItem('tactical_poker_stage_follow') || 'turn';
+                return ['turn', 'mine', 'calm'].includes(v) ? v : 'turn';
+            }
+            setStageFollow(v) {
+                localStorage.setItem('tactical_poker_stage_follow', ['turn', 'mine', 'calm'].includes(v) ? v : 'turn');
+                document.querySelectorAll('.stage-follow-select').forEach(sel => { sel.value = this.getStageFollow(); });
+                this.updateStageForTurn(true);
+            }
+            /* 背景のステージを、ふわっと切り替える（2枚の層を交互に使う） */
+            showStageVisual(key) {
+                const scr = document.getElementById('scr-game');
+                if (!scr) return;
+                key = STAGE_KEYS.includes(key) ? key : 'felt';
+                let bg = document.getElementById('stage-bg');
+                if (!bg) {
+                    bg = document.createElement('div');
+                    bg.id = 'stage-bg';
+                    bg.innerHTML = '<div class="stage-layer"></div><div class="stage-layer"></div>';
+                    scr.insertBefore(bg, scr.firstChild);
+                }
+                scr.classList.toggle('stage-calm', this.getStageFollow() === 'calm');
+                if (this.shownStage === key) return;
+                this.shownStage = key;
+                const layers = bg.querySelectorAll('.stage-layer');
+                const cur = [...layers].find(l => l.classList.contains('show'));
+                const next = cur === layers[0] ? layers[1] : layers[0];
+                next.className = `stage-layer st-${key}`;
+                next.innerHTML = key === 'wafu' ? Array.from({ length: 9 }, (_, i) => `<i class="petal" style="left:${(i * 11 + 4) % 100}%; animation-delay:${(i * 1.3) % 7}s; animation-duration:${7 + (i % 4)}s;"></i>`).join('')
+                    : key === 'starry' ? '<i class="shoot"></i><i class="shoot s2"></i>' : '';
+                void next.offsetWidth;
+                next.classList.add('show');
+                if (cur) cur.classList.remove('show');
+            }
+            /* 手番の人のステージにする（設定で「いつも自分」なら自分のステージ） */
+            updateStageForTurn(force) {
+                if (force) this.shownStage = null;
+                const mine = this.getStage();
+                const scr = document.getElementById('scr-game');
+                if (!scr || !scr.classList.contains('active') && !force) { this.showStageVisual(mine); return; }
+                const p = this.players && this.players[this.pIdx];
+                const follow = this.getStageFollow() === 'turn';
+                const key = follow && p && !this.finalPhase && STAGE_KEYS.includes(p.stageKey) ? p.stageKey : mine;
+                this.showStageVisual(key);
+            }
             applyStage() {
                 const stage = this.getStage();
+                this.shownStage = null;
+                this.showStageVisual(stage);
+                document.querySelectorAll('.stage-follow-select').forEach(sel => { sel.value = this.getStageFollow(); });
                 const scr = document.getElementById('scr-game');
                 const moe = this.getMoeImage();
                 if (scr) {
@@ -9308,7 +9545,11 @@
                         felt: 'radial-gradient(circle, #359417 0%, #104207 85%)',
                         casino: 'radial-gradient(circle, #b3122e 0%, #4a0612 85%)',
                         night: 'radial-gradient(circle, #1e3a8a 0%, #0b1026 80%)',
-                        wood: 'radial-gradient(circle, #a0632f 0%, #4a2a10 90%)'
+                        wood: 'radial-gradient(circle, #a0632f 0%, #4a2a10 90%)',
+                        check: 'conic-gradient(#2f7a1f 25%, #1f5a14 0 50%, #2f7a1f 0 75%, #1f5a14 0) 0 0 / 12px 12px',
+                        starry: 'radial-gradient(circle at 30% 30%, #fff 0 1px, transparent 2px), radial-gradient(circle, #1e1b4b 0%, #020617 90%)',
+                        ocean: 'linear-gradient(180deg, #0ea5e9 0%, #075985 100%)',
+                        wafu: 'radial-gradient(circle, #9d174d 0%, #3b0a1f 90%)'
                     };
                     sw.style.backgroundImage = previews[stage];
                 }
@@ -9644,6 +9885,15 @@
                 this.showGameOverScreen(false);
                 const d = document.getElementById('gameover-desc');
                 if (d) d.innerHTML = `${p.name} の回線が切れたため、対戦を終了しました。<br>${p.name} は失格となります。`;
+            }
+            /* シングルプレイ：アンチを受けたCPUが、ときどきスタンプで反応する（見た目だけ） */
+            cpuStampReact(p, sk, targetIdx) {
+                if (this.online || Stamp.muted || !sk || sk.category !== 'anti') return;
+                const t = this.players[targetIdx];
+                if (!t || t === p) return;
+                const pick = (a) => a[Math.floor(Math.random() * a.length)];
+                if (t.isCpu && Math.random() < 0.35) setTimeout(() => Stamp.bubble(t.index, pick(['oops', 'ouch', 'think'])), 1200);
+                else if (p.isCpu && !t.isCpu && Math.random() < 0.25) setTimeout(() => Stamp.bubble(p.index, 'nice'), 1200);
             }
             /* 残り時間の表示 */
             renderActTimer() {
@@ -10074,6 +10324,7 @@
                 if (!this.online) document.getElementById('scr-mask').classList.remove('active');
                 this.syncLocalPerspective();
                 const p = this.players[this.pIdx];
+                this.updateStageForTurn();
                 this.render();
                 this.checkSpecialVictoryQueue(() => {
                     if (this.specialVictoryWinner) return;
@@ -11871,6 +12122,7 @@
                     };
                 } else {
                     visualResult = handler(this, p, card, targetIdx, sk);
+                    this.cpuStampReact(p, sk, targetIdx);
                 }
                 // 場に出たカード（10捨ての判定・場の表示用）。8切りは場を流す
                 this.lastPlayedCard = sk.type === 'cut8' ? null
@@ -12328,6 +12580,7 @@
             /* 最終ターン終了：全員5枚まで引く → 特殊勝利の確認 → クエストの確認 → 終了画面 */
             beginFinalCheck(reasonMsg) {
                 this.finalPhase = true;
+                this.updateStageForTurn();
                 this.clearActTimer();
                 this.seatFxQueue = (this.seatFxQueue || []).filter(f => f.kind !== 'skipped' && f.kind !== 'nocost');
                 this.isPendingMove = true;
@@ -12464,9 +12717,11 @@
                     this.__progressDone = true;
                     const newly = UNLOCK.record(this, [...res].sort((a, b) => b.totalPoints - a.totalPoints));
                     const newStages = UNLOCK.newStages || [];
-                    if (newly.length || newStages.length) {
+                    const newStamps = UNLOCK.newStamps || [];
+                    if (newly.length || newStages.length || newStamps.length) {
                         setTimeout(() => {
                             const l = document.getElementById('f-results');
+                            if (l && newStamps.length) l.insertAdjacentHTML('afterbegin', `<div class="unlock-banner">🔓 新しいスタンプが使えるようになりました！<br>${newStamps.map(x => `<span class="unlock-deck">${x.emoji} ${x.text}</span>`).join('')}</div>`);
                             if (l && newStages.length) l.insertAdjacentHTML('afterbegin', `<div class="unlock-banner">🔓 新しいステージが解放されました！<br>${newStages.map(k => `<span class="unlock-deck">🎴 ${STAGE_NAMES[k]}</span>`).join('')}<div style="font-size:0.75rem; color:#fde68a; margin-top:4px;">設定のステージで選べるようになりました</div></div>`);
                             if (l && newly.length) l.insertAdjacentHTML('afterbegin', `<div class="unlock-banner">🔓 新しいデッキが解放されました！<br>${newly.map(k => `<span class="unlock-deck">${PokerGame.prototype.deckLook.call(null, k).icon} ${DECKS[k].name}</span>`).join('')}<div style="font-size:0.75rem; color:#fde68a; margin-top:4px;">デッキ選択画面で使えるようになりました</div></div>`);
                             try { sound.playSe('victory'); } catch (e) {}
@@ -12608,6 +12863,22 @@
         const GIVE_SEC = 20;         // 相手に選ばされる場面
         const AFK_LIMIT = 4;         // 時間切れがこの回数になったら自動操作
         const STAGE_AUTO_MS = 1600;  // 自動操作の人のカード演出を閉じるまで
+        /* オープンマッチ：開発者が用意する部屋（人数 × テーマ × 部屋数） */
+        const OPEN_IDLE_MS = 10 * 60 * 1000;   // オープンマッチは、10分始まらなければ部屋を閉じる
+        const OPEN_THEMES = { all: { icon: '🌱', name: 'だれでも歓迎' }, try: { icon: '🧪', name: 'デッキお試し' }, gachi: { icon: '🔥', name: 'ガチ対戦' } };
+        const OPEN_ROOM_COUNTS = { 2: { all: 3, try: 2, gachi: 4 }, 3: { all: 6, try: 3, gachi: 6 }, 4: { all: 6, try: 3, gachi: 6 } };
+        const OPEN_ROOMS = [];
+        Object.keys(OPEN_ROOM_COUNTS).forEach(n => Object.keys(OPEN_THEMES).forEach(th => {
+            for (let i = 1; i <= OPEN_ROOM_COUNTS[n][th]; i++) OPEN_ROOMS.push({ id: `${ROOM_PREFIX}open-${n}-${th}-${i}`, n: +n, theme: th, no: i });
+        }));
+        const SAME_MEMBER_LIMIT = 3;   // オープンマッチで同じメンバーとこの回数遊んだら、プライベートマッチへ移る
+        /* ランダムマッチ：人数ごとに用意する部屋の数 */
+        const RANDOM_SLOTS = 10;
+        const randomSlotIds = (n) => Array.from({ length: RANDOM_SLOTS }, (_, i) => `${ROOM_PREFIX}rnd-${n}-${i + 1}`);
+        const PROBE_PARALLEL = 40;      // 部屋をのぞくとき、同時にのぞく数（だれもいないと分かるまで約5秒かかるので、まとめてのぞく）
+        const PROBE_TIMEOUT_MS = 9000;  // 1部屋をのぞくのにかける最長時間（答えがなければ「たぶん空き」として扱う）
+        const HB_INTERVAL_MS = 3000;  // 生存確認を送る間隔
+        const HB_TIMEOUT_MS = 25000;  // これだけ返事がなければ、回線が切れたものとして扱う
         const ONLINE_GRACE_MS = 2500; // ホストは、ゲストの操作が届くのを見込んでこれだけ長く待つ   // ロビーで対戦が始まらないまま、この時間たつと部屋を閉じる
         const ICE_CONFIG = {
             iceServers: [
@@ -12651,6 +12922,8 @@
                 try { this.guests.forEach(g => { try { g.conn.close(); } catch (e) {} }); } catch (e) {}
                 try { if (this.hostConn) this.hostConn.close(); } catch (e) {}
                 try { if (this.peer) this.peer.destroy(); } catch (e) {}
+                try { (this.oldPeers || []).forEach(p => { try { p.destroy(); } catch (e) {} }); } catch (e) {}
+                this.oldPeers = [];
                 this.peer = null;
                 this.hostConn = null;
                 this.guests = [];
@@ -12670,7 +12943,13 @@
                 this.guests.forEach(g => { if (g.conn !== exceptConn) safeSend(g.conn, msg); });
             }
         };
-        window.addEventListener('beforeunload', () => { try { Net.close(); } catch (e) {} });
+        /* ページを閉じるとき：ゲストはホストに「抜けます」と知らせてから切る */
+        const sayByeAndClose = () => {
+            try { if (!Net.isHost && Net.hostConn && Net.hostConn.open) Net.hostConn.send({ t: 'bye' }); } catch (e) {}
+            try { Net.close(); } catch (e) {}
+        };
+        window.addEventListener('beforeunload', sayByeAndClose);
+        window.addEventListener('pagehide', sayByeAndClose);
 
         const Lobby = {
             seats: [],        // ホストのみ：[{ pid, name, deck, conn }]
@@ -12686,6 +12965,14 @@
             timerMode: 'off',     // 制限時間（ホストが決める）
             lobbySince: 0,        // ホスト：ロビーで待ち始めた時刻
             closeDeadline: 0,     // 全員：部屋が閉じる時刻（自分の端末の時計）
+            mode: 'private',      // 'private' | 'open' | 'random'
+            room: null,           // オープンマッチの部屋 { n, theme, no }
+            sameCount: 0,         // オープンマッチ：同じメンバーで続けて遊んだ回数
+            lastMembers: '',
+            entryType: 'private', // 入口で選んでいる対戦の種類
+            randomToken: 0,
+            rwSince: 0,
+            openFilter: { n: 0, theme: '' },
 
             resetState() {
                 this.seats = [];
@@ -12697,12 +12984,284 @@
                 this.timerMode = 'off';
                 this.lobbySince = 0;
                 this.closeDeadline = 0;
+                this.mode = 'private';
+                this.room = null;
+                this.sameCount = 0;
+                this.lastMembers = '';
+                this.lastHostSeen = 0;
+                this.joinOpt = null;
+                clearTimeout(this.autoStartTimer);
+                this.autoStartTimer = null;
+            },
+            idleMs() { return this.mode === 'open' ? OPEN_IDLE_MS : LOBBY_IDLE_MS; },
+
+            /* ===== 部屋をのぞく（オープンマッチの一覧・ランダムマッチのさがす） =====
+               1つの受付から、いくつかの部屋に同時につないで様子を聞く。
+               結果：{ [id]: { state: 'room', info } | { state: 'free' }（だれもいない） | { state: 'timeout' } } */
+            probeRooms(ids) {
+                return new Promise(resolve => {
+                    const results = {};
+                    if (!ids.length) { resolve(results); return; }
+                    let peer;
+                    try { peer = new Peer({ config: ICE_CONFIG, debug: 0 }); } catch (e) { results.__error = '通信ライブラリを使えませんでした。'; resolve(results); return; }
+                    const pending = {};
+                    let next = 0, active = 0, done = 0, finished = false;
+                    const finish = () => {
+                        if (finished) return;
+                        finished = true;
+                        clearTimeout(safety);
+                        Object.values(pending).forEach(p => { clearTimeout(p.timer); try { p.conn && p.conn.close(); } catch (e) {} });
+                        setTimeout(() => { try { peer.destroy(); } catch (e) {} }, 200);
+                        resolve(results);
+                    };
+                    const settle = (id, r) => {
+                        if (finished || results[id] || !pending[id]) return;
+                        results[id] = r;
+                        clearTimeout(pending[id].timer);
+                        if (r.state !== 'room') { try { pending[id].conn && pending[id].conn.close(); } catch (e) {} }
+                        delete pending[id];
+                        active--; done++;
+                        if (done >= ids.length) finish(); else pump();
+                    };
+                    const pump = () => {
+                        while (!finished && active < PROBE_PARALLEL && next < ids.length) {
+                            const id = ids[next++];
+                            active++;
+                            let conn = null;
+                            pending[id] = { conn: null, timer: setTimeout(() => settle(id, { state: 'timeout' }), PROBE_TIMEOUT_MS) };
+                            try { conn = peer.connect(id, { reliable: true, serialization: 'json' }); } catch (e) { settle(id, { state: 'timeout' }); continue; }
+                            pending[id].conn = conn;
+                            conn.on('open', () => { try { conn.send({ t: 'peek' }); } catch (e) {} });
+                            conn.on('data', d => { if (d && d.t === 'info') settle(id, { state: 'room', info: d }); });
+                        }
+                    };
+                    const safety = setTimeout(finish, PROBE_TIMEOUT_MS * (Math.ceil(ids.length / PROBE_PARALLEL) + 2));
+                    peer.on('open', () => pump());
+                    peer.on('error', err => {
+                        if (err && err.type === 'peer-unavailable') {
+                            const m = String(err.message || '').trim();
+                            const id = Object.keys(pending).find(x => m.endsWith(x));
+                            if (id) settle(id, { state: 'free' });
+                            return;
+                        }
+                        if (!done && !active) { results.__error = this.peerErrorText(err); finish(); }
+                    });
+                });
+            },
+            infoOk(r, mode, cap) {
+                const i = r && r.state === 'room' && r.info;
+                return !!i && i.mode === mode && !i.started && Number(i.count) < Number(i.capacity) && (!cap || Number(i.capacity) === cap);
+            },
+            /* 部屋に入ってみる（入れたら true） */
+            tryJoin(id, mode, name, deck) {
+                return new Promise(res => this.joinRoom(id, name, deck, { id, mode, onOk: () => res(true), onFail: () => res(false) }));
+            },
+            /* だれもいない部屋でホストになってみる（'ok' / 'taken' すでにだれかがいた / 'error'） */
+            tryHost(id, mode, n, room, name, deck) {
+                return new Promise(res => this.createRoom(id, name, deck, { id, mode, n, room, onOk: () => res('ok'), onFail: (type) => res(type === 'unavailable-id' ? 'taken' : 'error') }));
+            },
+            entryNameDeck() {
+                const name = cleanName(this.$('online-name-input').value);
+                const deck = validDeckOrRandom(this.$('online-deck-select').value);
+                localStorage.setItem('tactical_poker_player_name', name);
+                localStorage.setItem('tactical_poker_online_deck', deck);
+                return { name, deck };
             },
 
+            /* ===== ランダムマッチ ===== */
+            async startRandom() {
+                if (this.busy) return;
+                if (typeof Peer === 'undefined') { this.err('通信ライブラリ（PeerJS）を読み込めませんでした。インターネット接続を確認して、ページを再読み込みしてください。'); return; }
+                const { name, deck } = this.entryNameDeck();
+                const n = this.$('random-n-select').value === '4' ? 4 : 3;
+                this.busy = true;
+                const tok = ++this.randomToken;
+                this.entryType = 'random';
+                this.rwSince = Date.now();
+                this.rwN = n;
+                this.rwDeck = deck;
+                this.$('room-entry').style.display = 'none';
+                this.$('random-wait').style.display = '';
+                this.renderRandomWait('さがしています…');
+                const ids = randomSlotIds(n);
+                const res = await this.probeRooms(ids);
+                if (tok !== this.randomToken) return;
+                if (res.__error) { this.randomFail(res.__error); return; }
+                // 1) 人が待っている部屋（多く集まっている順）に入る
+                const waiting = ids.filter(id => this.infoOk(res[id], 'random', n)).sort((a, b) => res[b].info.count - res[a].info.count);
+                for (const id of waiting) {
+                    if (tok !== this.randomToken) return;
+                    if (await this.tryJoin(id, 'random', name, deck)) return;
+                }
+                // 2) だれもいない部屋で待つ（同時に来た人がいたら、その人の部屋に入る）
+                const free = ids.filter(id => res[id] && (res[id].state === 'free' || res[id].state === 'timeout'));
+                for (const id of free) {
+                    if (tok !== this.randomToken) return;
+                    const r = await this.tryHost(id, 'random', n, null, name, deck);
+                    if (r === 'ok') return;
+                    if (r === 'taken' && tok === this.randomToken && await this.tryJoin(id, 'random', name, deck)) return;
+                }
+                if (tok !== this.randomToken) return;
+                this.randomFail('空いている部屋が見つかりませんでした。少し時間をおいて、もう一度さがしてください。');
+            },
+            randomFail(msg) {
+                this.busy = false;
+                Net.close();
+                this.entryType = 'random';
+                this.showEntry();
+                this.err(msg);
+            },
+            cancelRandom() {
+                this.randomToken++;
+                this.busy = false;
+                Net.close();
+                this.entryType = 'random';
+                this.showEntry();
+                this.setStatus('さがすのをやめました。');
+            },
+            renderRandomWait(title) {
+                const box = this.$('random-wait');
+                if (!box) return;
+                const cap = this.capacity && this.mode === 'random' ? this.capacity : (this.rwN || 3);
+                const n = this.mode === 'random' && this.inLobby ? this.view.length : 1;
+                const full = this.mode === 'random' && this.inLobby && n >= cap;
+                box.classList.toggle('found', full);
+                this.$('rw-title').innerText = full ? '対戦相手が見つかりました！' : (title || '対戦相手をさがしています…');
+                this.$('rw-count').innerText = `${n} / ${cap}人`;
+                const sec = Math.max(0, Math.floor((Date.now() - (this.rwSince || Date.now())) / 1000));
+                const deck = this.rwDeck || validDeckOrRandom(localStorage.getItem('tactical_poker_online_deck'));
+                this.$('rw-info').innerHTML = `待ち時間 ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}<br>デッキ：${deck === 'random' ? '❔ランダム' : (DECK_LABELS[deck] || deck)}　／　${cap}人対戦・5ターン`;
+                this.$('rw-hint').style.display = !full && sec >= 120 ? '' : 'none';
+            },
+
+            /* ===== オープンマッチ ===== */
+            openList() {
+                if (typeof Peer === 'undefined') { this.err('通信ライブラリ（PeerJS）を読み込めませんでした。インターネット接続を確認して、ページを再読み込みしてください。'); return; }
+                this.entryNameDeck();
+                this.entryType = 'open';
+                this.$('room-entry').style.display = 'none';
+                this.$('open-list-panel').style.display = '';
+                this.refreshList();
+            },
+            closeList() {
+                this.listToken = (this.listToken || 0) + 1;
+                this.$('open-list-panel').style.display = 'none';
+                this.$('room-entry').style.display = '';
+                this.onMatchTypeChange('open');
+            },
+            setOpenFilter(n, theme) {
+                if (n !== null && n !== undefined) this.openFilter.n = Number(n) || 0;
+                if (theme !== null && theme !== undefined) this.openFilter.theme = theme;
+                document.querySelectorAll('#open-n-tabs button').forEach(b => b.classList.toggle('on', Number(b.dataset.n) === this.openFilter.n));
+                try { sound.playSe('select'); } catch (e) {}
+                this.refreshList();
+            },
+            async refreshList() {
+                const tok = this.listToken = (this.listToken || 0) + 1;
+                const f = this.openFilter;
+                const rooms = OPEN_ROOMS.filter(r => (!f.n || r.n === f.n) && (!f.theme || r.theme === f.theme));
+                const list = this.$('open-list');
+                list.innerHTML = `<div class="open-empty">🔍 ${rooms.length}部屋の様子を見ています…</div>`;
+                this.setStatus('部屋の様子を確かめています…');
+                const res = await this.probeRooms(rooms.map(r => r.id));
+                if (tok !== this.listToken) return;
+                if (res.__error) { list.innerHTML = `<div class="open-empty">⚠️ ${res.__error}</div>`; this.setStatus(''); return; }
+                const waiting = rooms.filter(r => this.infoOk(res[r.id], 'open', r.n))
+                    .sort((a, b) => (a.n - res[a.id].info.count) - (b.n - res[b.id].info.count) || a.n - b.n);
+                // だれもいない部屋は、人数×テーマごとに1つだけ出す
+                const seen = new Set();
+                const free = rooms.filter(r => res[r.id] && (res[r.id].state === 'free' || res[r.id].state === 'timeout') && !seen.has(r.n + r.theme) && seen.add(r.n + r.theme));
+                const row = (r, info) => {
+                    const th = OPEN_THEMES[r.theme];
+                    if (info) {
+                        const left = r.n - info.count;
+                        return `<div class="open-row waiting"><span class="or-theme">${th.icon}</span><div class="or-body"><div class="or-title">${th.name} #${r.no}　<b style="color:#fde047;">${info.count} / ${r.n}人</b></div><div class="or-sub">${left === 1 ? '<b>あと1人で始められます</b> ・ ' : ''}ホスト：${cleanName(info.host, 'ホスト')} ・ ${[3, 4, 5, 7, 10].includes(Number(info.turns)) ? info.turns : 5}ターン ・ クエスト${info.quest === 'off' ? 'なし' : 'あり'}</div></div><button type="button" onclick="Lobby.enterOpen('${r.id}', false)">入る</button></div>`;
+                    }
+                    return `<div class="open-row"><span class="or-theme">${th.icon}</span><div class="or-body"><div class="or-title">${th.name}　${r.n}人部屋</div><div class="or-sub">だれもいません（入ると、あなたがホストになります）</div></div><button type="button" onclick="Lobby.enterOpen('${r.id}', true)">ここで待つ</button></div>`;
+                };
+                list.innerHTML = waiting.map(r => row(r, res[r.id].info)).join('') + free.map(r => row(r, null)).join('')
+                    || '<div class="open-empty">条件に合う部屋がありません（すべて対戦中か満員です）。少し待って「更新」を押してください。</div>';
+                this.setStatus(waiting.length ? `人が待っている部屋が ${waiting.length} つあります。` : '人が待っている部屋はまだありません。空いている部屋で待つこともできます。');
+            },
+            async enterOpen(id, asHost) {
+                if (this.busy) return;
+                const r = OPEN_ROOMS.find(x => x.id === id);
+                if (!r) return;
+                const { name, deck } = this.entryNameDeck();
+                this.busy = true;
+                this.listToken = (this.listToken || 0) + 1;
+                this.setStatus(asHost ? '🏠 部屋を用意しています…' : '🚪 部屋に入っています…');
+                let ok = false;
+                if (asHost) {
+                    const h = await this.tryHost(id, 'open', r.n, { n: r.n, theme: r.theme, no: r.no }, name, deck);
+                    ok = h === 'ok' || (h === 'taken' && await this.tryJoin(id, 'open', name, deck));
+                } else {
+                    ok = await this.tryJoin(id, 'open', name, deck);
+                }
+                this.busy = false;
+                if (ok) return;
+                // 入れなかった：一覧に戻って更新
+                this.entryType = 'open';
+                this.$('room-entry').style.display = 'none';
+                this.$('room-lobby').style.display = 'none';
+                this.$('open-list-panel').style.display = '';
+                this.refreshList();
+                this.showNotice('その部屋には入れませんでした（満員になったか、対戦が始まりました）。一覧を更新しました。');
+            },
+            /* オープンマッチ → プライベートマッチへ移る（ホスト）。今のメンバーはつながったまま */
+            migrateToPrivate(attempt = 0) {
+                if (!Net.isHost || attempt > 5 || this.migrating) return;
+                this.migrating = true;
+                const code = String(1000 + Math.floor(Math.random() * 9000));
+                const token = Net.token;
+                const peer2 = new Peer(ROOM_PREFIX + code, { config: ICE_CONFIG, debug: 0 });
+                peer2.on('open', () => {
+                    this.migrating = false;
+                    if (token !== Net.token) { try { peer2.destroy(); } catch (e) {} return; }
+                    const old = Net.peer;
+                    Net.oldPeers = (Net.oldPeers || []).concat(old ? [old] : []);
+                    Net.peer = peer2;
+                    // 古い受付（オープンの部屋の番号）から抜ける。今のメンバーとの直接の通信は残る
+                    try { if (old) old.disconnect(); } catch (e) {}
+                    Net.code = code;
+                    this.mode = 'private';
+                    this.room = null;
+                    this.sameCount = 0;
+                    this.lastMembers = '';
+                    this.capacity = Math.max(this.seats.length, this.capacity);
+                    this.lobbySince = Date.now();
+                    Net.broadcast({ t: 'migrated', code });
+                    if (this.inLobby && !this.started) this.showLobby(code);
+                    this.broadcastLobby();
+                    this.showNotice(`同じメンバーで${SAME_MEMBER_LIMIT}戦遊んだので、プライベートマッチ（部屋番号 ${code}）に移りました。この番号を伝えれば、友達も呼べます。`);
+                });
+                peer2.on('connection', conn => { if (token === Net.token && Net.peer === peer2) this.onGuestConnection(conn, token); });
+                peer2.on('disconnected', () => { if (token !== Net.token || peer2 !== Net.peer) return; try { peer2.reconnect(); } catch (e) {} });
+                peer2.on('error', err => {
+                    if (Net.peer === peer2) { console.warn('peer error', err); return; }
+                    this.migrating = false;
+                    try { peer2.destroy(); } catch (e) {}
+                    if (err && err.type === 'unavailable-id' && token === Net.token) this.migrateToPrivate(attempt + 1);
+                });
+            },
+            roomLabel(r) { return r && OPEN_THEMES[r.theme] ? `${OPEN_THEMES[r.theme].icon} ${OPEN_THEMES[r.theme].name} #${r.no}` : ''; },
+
             onMatchTypeChange(v) {
-                // いまはプライベートマッチのみ（オープン・ランダムは準備中）
+                v = ['private', 'open', 'random'].includes(v) ? v : 'private';
+                this.entryType = v;
                 const mt = this.$('online-match-type');
-                if (mt && v !== 'private') mt.value = 'private';
+                if (mt) mt.value = v;
+                this.$('private-box').style.display = v === 'private' ? '' : 'none';
+                this.$('random-box').style.display = v === 'random' ? '' : 'none';
+                this.$('open-box').style.display = v === 'open' ? '' : 'none';
+                if (typeof DeckPicker !== 'undefined') DeckPicker.refreshButtons();
+                const desc = this.$('online-entry-desc');
+                if (desc) desc.innerHTML = v === 'private' ? '🔒 友達と遊ぶ：ホストが4桁の番号で部屋を作り、ゲストが同じ番号を入力して入室します。<br>2〜4人で遊べます。デッキは入室後のロビーで選べます。'
+                    : v === 'random' ? '🎲 知らない人とすぐ遊ぶ：人数を選んでさがすと、同じ人数でさがしている人と自動で組み合わさります。対戦が終わると解散します。'
+                    : '🌐 知らない人と部屋を選んで遊ぶ：人数とテーマ（だれでも歓迎・デッキお試し・ガチ対戦）で部屋を選べます。';
+                this.setStatus(v === 'private' ? '名前を入れて、4桁の番号（例: 1234）を入力してください。'
+                    : v === 'random' ? '人数とデッキを選んで「対戦相手をさがす」を押してください。'
+                    : '「部屋をさがす」を押すと、入れる部屋の一覧が出ます。');
             },
 
             /* 定員の変更（ホスト）。今いる人数より少なくはできない */
@@ -12723,17 +13282,19 @@
                 const note = this.$('lobby-close-note');
                 const waiting = this.inLobby && !this.started && Net.peer && document.getElementById('scr-room-code').classList.contains('active');
                 if (Net.isHost && this.inLobby && !this.started && this.lobbySince) {
-                    this.closeDeadline = this.lobbySince + LOBBY_IDLE_MS;
+                    this.closeDeadline = this.lobbySince + this.idleMs();
                     if (Date.now() >= this.closeDeadline) {
-                        Net.broadcast({ t: 'closed' });
+                        const mins = Math.round(this.idleMs() / 60000);
+                        Net.broadcast({ t: 'closed', mins });
                         setTimeout(() => {
                             this.showEntry();
-                            this.err('30分間対戦が始まらなかったため、部屋を閉じました。');
+                            this.err(`${mins}分間対戦が始まらなかったため、部屋を閉じました。`);
                         }, 300);
                         this.lobbySince = 0;
                         return;
                     }
                 }
+                if (this.mode === 'random' && this.inLobby && !this.started) this.renderRandomWait();
                 if (!note) return;
                 const left = this.closeDeadline - Date.now();
                 if (waiting && this.closeDeadline && left <= 5 * 60 * 1000) {
@@ -12760,8 +13321,9 @@
                 this.$('room-lobby').style.display = 'none';
                 this.$('room-create-btn').disabled = false;
                 this.$('room-join-btn').disabled = false;
-                const mt = this.$('online-match-type'); if (mt) mt.value = 'private';
-                this.setStatus('名前を入れて、4桁の番号（例: 1234）を入力してください。');
+                this.$('open-list-panel').style.display = 'none';
+                this.$('random-wait').style.display = 'none';
+                this.onMatchTypeChange(this.entryType || 'private');
             },
 
             showNotice(msg) {
@@ -12788,8 +13350,8 @@
                 this.busy = true;
                 this.$('room-create-btn').disabled = true;
                 this.$('room-join-btn').disabled = true;
-                if (mode === 'create') this.createRoom(code, name, deck);
-                else this.joinRoom(code, name, deck);
+                if (mode === 'create') this.createRoom(code, name, deck, { mode: 'private' });
+                else this.joinRoom(code, name, deck, { mode: 'private' });
             },
 
             failEntry(msg) {
@@ -12799,6 +13361,9 @@
                 this.$('room-join-btn').disabled = false;
                 this.$('room-entry').style.display = '';
                 this.$('room-lobby').style.display = 'none';
+                this.$('random-wait').style.display = 'none';
+                this.$('open-list-panel').style.display = 'none';
+                this.onMatchTypeChange(this.entryType);
                 this.err(msg);
             },
 
@@ -12817,34 +13382,48 @@
             },
 
             /* ---------------- ホスト側 ---------------- */
-            createRoom(code, name, deck) {
-                this.setStatus('🏠 部屋を作成しています…');
+            /* opt: { mode: 'private'|'open'|'random', id: 部屋のID（オープン・ランダム）, n: 人数, room: オープンの部屋, onOk, onFail(type) } */
+            createRoom(code, name, deck, opt = {}) {
+                if (!opt.onFail) this.setStatus('🏠 部屋を作成しています…');
                 const token = ++Net.token;
-                const peer = new Peer(ROOM_PREFIX + code, { config: ICE_CONFIG, debug: 0 });
+                const peer = new Peer(opt.id || (ROOM_PREFIX + code), { config: ICE_CONFIG, debug: 0 });
                 Net.peer = peer;
                 Net.isHost = true;
                 Net.code = code;
                 Net.myPid = 'host';
                 peer.on('open', () => {
                     if (token !== Net.token) return;
-                    this.seats = [{ pid: 'host', name, deck, prefs: this.loadMyPrefs(), avatar: game.getSavedAvatar(), pool: UNLOCK.pool(), conn: null }];
+                    this.mode = opt.mode || 'private';
+                    this.room = opt.room || null;
+                    this.sameCount = 0;
+                    this.lastMembers = '';
+                    if (this.mode !== 'private') {
+                        // オープン・ランダムは、人数が決まっていて、制限時間あり・1回勝負
+                        this.capacity = opt.n || 4;
+                        this.timerMode = 'on';
+                        this.matchMode = 'single';
+                        if (this.mode === 'random') { this.maxTurns = 5; this.questMode = 'on'; }
+                    }
+                    this.seats = [{ pid: 'host', name, deck, prefs: this.loadMyPrefs(), avatar: game.getSavedAvatar(), pool: UNLOCK.pool(), conn: null, stage: game.getStage() }];
                     this.started = false;
                     this.busy = false;
                     this.showLobby(code);
                     this.broadcastLobby();
+                    if (opt.onOk) opt.onOk();
                 });
                 peer.on('connection', conn => { if (token === Net.token) this.onGuestConnection(conn, token); });
                 peer.on('disconnected', () => {
-                    // 仲介サーバーとの接続が切れただけなら、再接続して部屋番号を保つ
-                    if (token !== Net.token) return;
+                    // 仲介サーバーとの接続が切れただけなら、再接続して部屋番号を保つ（移動前の古い受付は除く）
+                    if (token !== Net.token || peer !== Net.peer) return;
                     try { peer.reconnect(); } catch (e) {}
                 });
                 peer.on('error', err => {
-                    if (token !== Net.token) return;
+                    if (token !== Net.token || peer !== Net.peer) return;
                     if (this.inLobby || (game.online && !game.onlineFinished)) {
                         console.warn('peer error', err);
                         return;
                     }
+                    if (opt.onFail) { const f = opt.onFail; opt.onFail = null; Net.close(); f(err && err.type); return; }
                     this.failEntry(this.peerErrorText(err));
                 });
             },
@@ -12857,6 +13436,34 @@
 
             onGuestMessage(conn, d) {
                 if (!d || typeof d !== 'object') return;
+                // 生存確認：ゲストから何か届いたら、その時刻を覚えておく
+                const hbSeat = this.seats.find(x => x.conn === conn);
+                if (hbSeat) hbSeat.lastSeen = Date.now();
+                if (d.t === 'pong') return;
+                if (d.t === 'ping') { safeSend(conn, { t: 'pong' }); return; }
+                if (d.t === 'stamp') {
+                    // スタンプ：連打を防いで、ほかの全員へ中継する
+                    if (!hbSeat || !STAMPS.some(x => x.id === d.id)) return;
+                    const now = Date.now();
+                    if (now - (hbSeat.lastStamp || 0) < 1500) return;
+                    hbSeat.lastStamp = now;
+                    Net.broadcast({ t: 'stamp', id: d.id, pid: hbSeat.pid }, conn);
+                    Stamp.receive(hbSeat.pid, d.id);
+                    return;
+                }
+                if (d.t === 'peek') {
+                    // 部屋をのぞきに来た人へ、部屋の様子だけ答える（席には入れない）
+                    if (!hbSeat) {
+                        safeSend(conn, { t: 'info', mode: this.mode, count: this.seats.length, capacity: this.capacity, started: this.started, host: (this.seats[0] || {}).name || '', turns: this.maxTurns, quest: this.questMode });
+                        setTimeout(() => { try { conn.close(); } catch (e) {} }, 400);
+                    }
+                    return;
+                }
+                if (d.t === 'bye') {
+                    try { conn.close(); } catch (e) {}
+                    this.onGuestLeft(conn);
+                    return;
+                }
                 if (d.t === 'hello') {
                     if (this.started) { safeSend(conn, { t: 'reject', reason: 'この部屋ではすでに対戦が始まっています。' }); setTimeout(() => { try { conn.close(); } catch (e) {} }, 300); return; }
                     if (this.seats.length >= Math.min(MAX_ONLINE_PLAYERS, this.capacity)) { safeSend(conn, { t: 'reject', reason: `この部屋は満員です（定員${this.capacity}人）。` }); setTimeout(() => { try { conn.close(); } catch (e) {} }, 300); return; }
@@ -12865,7 +13472,7 @@
                     const base = nm;
                     let n = 2;
                     while (this.seats.some(s => s.name === nm)) nm = `${base}${n++}`;
-                    this.seats.push({ pid: conn.peer, name: nm, deck: validDeckOrRandom(d.deck), prefs: this.cleanPrefs(d.prefs), avatar: validAvatar(d.avatar), pool: Array.isArray(d.pool) ? d.pool.filter(k => DECKS[k]).slice(0, 40) : null, conn });
+                    this.seats.push({ pid: conn.peer, name: nm, deck: validDeckOrRandom(d.deck), prefs: this.cleanPrefs(d.prefs), avatar: validAvatar(d.avatar), pool: Array.isArray(d.pool) ? d.pool.filter(k => DECKS[k]).slice(0, 40) : null, conn, lastSeen: Date.now(), stage: STAGE_KEYS.includes(d.stage) ? d.stage : 'felt' });
                     Net.guests.push({ conn });
                     sound.playSe('select');
                     this.broadcastLobby();
@@ -12874,6 +13481,7 @@
                     if (seat && !this.started) {
                         if (d.deck) seat.deck = validDeckOrRandom(d.deck);
                         if (Array.isArray(d.pool)) seat.pool = d.pool.filter(k => DECKS[k]).slice(0, 40);
+                        if (STAGE_KEYS.includes(d.stage)) seat.stage = d.stage;
                         if (d.prefs) seat.prefs = this.cleanPrefs(d.prefs);
                         this.broadcastLobby();
                     }
@@ -12904,11 +13512,23 @@
             },
 
             broadcastLobby() {
+                // オープンマッチ：メンバーが入れ替わったら、同じメンバーの回数は数え直し
+                if (this.mode === 'open' && !this.started && this.lastMembers && this.seats.map(x => x.pid).sort().join(',') !== this.lastMembers) {
+                    this.sameCount = 0;
+                    this.lastMembers = '';
+                }
                 this.view = this.seats.map(s => ({ pid: s.pid, name: s.name, deck: s.deck, prefs: s.prefs || [], avatar: s.avatar || '' }));
                 this.seats.forEach(s => {
-                    if (s.conn) safeSend(s.conn, { t: 'lobby', seats: this.view, you: s.pid, maxTurns: this.maxTurns, questMode: this.questMode, matchMode: this.matchMode, capacity: this.capacity, timer: this.timerMode, closeIn: this.lobbySince ? Math.max(0, this.lobbySince + LOBBY_IDLE_MS - Date.now()) : 0 });
+                    if (s.conn) safeSend(s.conn, { t: 'lobby', seats: this.view, you: s.pid, maxTurns: this.maxTurns, questMode: this.questMode, matchMode: this.matchMode, capacity: this.capacity, timer: this.timerMode, closeIn: this.lobbySince ? Math.max(0, this.lobbySince + this.idleMs() - Date.now()) : 0, mode: this.mode, room: this.room, same: this.sameCount });
                 });
                 this.renderLobby();
+                // ランダムマッチ：人数がそろったら、すぐに始める
+                if (Net.isHost && this.mode === 'random' && !this.started && this.seats.length >= this.capacity && !this.autoStartTimer) {
+                    this.autoStartTimer = setTimeout(() => {
+                        this.autoStartTimer = null;
+                        if (!this.started && this.mode === 'random' && this.seats.length >= this.capacity) this.startGame();
+                    }, 1500);
+                }
             },
 
             changeTurns(v) {
@@ -12966,8 +13586,17 @@
             startGame() {
                 if (!Net.isHost || this.started || this.seats.length < 2) return;
                 this.started = true;
+                clearTimeout(this.autoStartTimer);
+                this.autoStartTimer = null;
+                if (this.mode === 'open') {
+                    const key = this.seats.map(x => x.pid).sort().join(',');
+                    this.sameCount = key === this.lastMembers ? this.sameCount + 1 : 1;
+                    this.lastMembers = key;
+                }
                 // 手番順をランダムに決める
-                const order = this.seats.map(s => ({ pid: s.pid, name: s.name, deck: s.deck, prefs: s.prefs || [], avatar: s.avatar || '', pool: s.pool || null }));
+                const host = this.seats.find(x => x.pid === 'host');
+                if (host) host.stage = game.getStage();
+                const order = this.seats.map(s => ({ pid: s.pid, name: s.name, deck: s.deck, prefs: s.prefs || [], avatar: s.avatar || '', pool: s.pool || null, stage: STAGE_KEYS.includes(s.stage) ? s.stage : 'felt' }));
                 for (let i = order.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
                     [order[i], order[j]] = [order[j], order[i]];
@@ -13020,28 +13649,35 @@
             },
 
             /* ---------------- ゲスト側 ---------------- */
-            joinRoom(code, name, deck) {
-                this.setStatus('🚪 部屋に接続しています…');
+            joinRoom(code, name, deck, opt = {}) {
+                if (!opt.onFail) this.setStatus('🚪 部屋に接続しています…');
                 const token = ++Net.token;
                 const peer = new Peer({ config: ICE_CONFIG, debug: 0 });
                 Net.peer = peer;
                 Net.isHost = false;
                 Net.code = code;
+                this.joinOpt = opt;
                 let opened = false;
+                const failJoin = (msg, type) => {
+                    if (token !== Net.token) return;
+                    if (opt.onFail) { const f = opt.onFail; opt.onFail = null; this.joinOpt = null; Net.close(); f(type || 'fail', msg); return; }
+                    this.failEntry(msg);
+                };
                 const timer = setTimeout(() => {
-                    if (token === Net.token && !opened) this.failEntry('部屋に接続できませんでした。番号とホストの状態を確認してください。');
-                }, 20000);
+                    if (token === Net.token && !opened) failJoin('部屋に接続できませんでした。番号とホストの状態を確認してください。', 'timeout');
+                }, opt.onFail ? 12000 : 20000);
 
                 peer.on('open', id => {
                     if (token !== Net.token) return;
                     Net.myPid = id;
-                    const conn = peer.connect(ROOM_PREFIX + code, { reliable: true, serialization: 'json' });
+                    const conn = peer.connect(opt.id || (ROOM_PREFIX + code), { reliable: true, serialization: 'json' });
                     Net.hostConn = conn;
                     conn.on('open', () => {
                         if (token !== Net.token) return;
                         opened = true;
+                        this.lastHostSeen = Date.now();
                         clearTimeout(timer);
-                        conn.send({ t: 'hello', name, deck, prefs: this.loadMyPrefs(), avatar: game.getSavedAvatar(), pool: UNLOCK.pool() });
+                        conn.send({ t: 'hello', name, deck, prefs: this.loadMyPrefs(), avatar: game.getSavedAvatar(), pool: UNLOCK.pool(), stage: game.getStage() });
                         this.setStatus('✅ 接続しました。ホストの応答を待っています…');
                     });
                     conn.on('data', d => { if (token === Net.token) this.onHostMessage(d); });
@@ -13052,12 +13688,16 @@
                     if (token !== Net.token) return;
                     clearTimeout(timer);
                     if (opened) { console.warn('peer error', err); return; }
-                    this.failEntry(this.peerErrorText(err));
+                    failJoin(this.peerErrorText(err), err && err.type);
                 });
             },
 
             onHostMessage(d) {
                 if (!d || typeof d !== 'object') return;
+                this.lastHostSeen = Date.now();
+                if (d.t === 'pong') return;
+                if (d.t === 'ping') { safeSend(Net.hostConn, { t: 'pong' }); return; }
+                if (d.t === 'stamp') { if (typeof d.pid === 'string') Stamp.receive(d.pid, d.id); return; }
                 switch (d.t) {
                     case 'lobby':
                         this.view = (Array.isArray(d.seats) ? d.seats : []).slice(0, MAX_ONLINE_PLAYERS).map((x, i) => ({
@@ -13071,6 +13711,10 @@
                         this.capacity = [2, 3, 4].includes(Number(d.capacity)) ? Number(d.capacity) : 4;
                         this.timerMode = d.timer === 'on' ? 'on' : 'off';
                         this.closeDeadline = Number(d.closeIn) > 0 ? Date.now() + Math.min(Number(d.closeIn), LOBBY_IDLE_MS) : 0;
+                        this.mode = ['private', 'open', 'random'].includes(d.mode) ? d.mode : 'private';
+                        this.room = (d.room && OPEN_THEMES[d.room.theme]) ? { n: [2, 3, 4].includes(Number(d.room.n)) ? Number(d.room.n) : 4, theme: d.room.theme, no: Math.max(1, Math.min(99, Number(d.room.no) || 1)) } : null;
+                        this.sameCount = Math.max(0, Math.min(99, Number(d.same) || 0));
+                        if (this.joinOpt && this.joinOpt.onOk) { const ok = this.joinOpt.onOk; this.joinOpt.onOk = null; this.joinOpt.onFail = null; ok(); }
                         this.questMode = d.questMode === 'off' ? 'off' : 'on';
                         this.matchMode = d.matchMode === 'rotation' ? 'rotation' : 'single';
                         this.busy = false;
@@ -13079,7 +13723,19 @@
                         break;
                     case 'reject': {
                         const reason = (typeof d.reason === 'string' ? d.reason.replace(/[<>&"'`\\]/g, '').slice(0, 80) : '') || '入室できませんでした。';
+                        if (this.joinOpt && this.joinOpt.onFail) { const f = this.joinOpt.onFail; this.joinOpt = null; Net.close(); f('reject', reason); break; }
                         this.failEntry(reason);
+                        break;
+                    }
+                    case 'migrated': {
+                        const c = String(d.code || '').replace(/[^0-9]/g, '').slice(0, 4);
+                        if (c.length === 4) {
+                            Net.code = c;
+                            this.mode = 'private';
+                            this.room = null;
+                            if (this.inLobby && !this.started) this.showLobby(c);
+                            this.showNotice(`同じメンバーで${SAME_MEMBER_LIMIT}戦遊んだので、プライベートマッチ（部屋番号 ${c}）に移りました。この番号を伝えれば、友達も呼べます。`);
+                        }
                         break;
                     }
                     case 'start':
@@ -13090,8 +13746,9 @@
                         break;
                     case 'closed':
                         if (!this.started) {
+                            const mins = [10, 30].includes(Number(d.mins)) ? Number(d.mins) : 30;
                             this.showEntry();
-                            this.err('ホストの部屋が、30分間対戦が始まらなかったため閉じられました。');
+                            this.err(`ホストの部屋が、${mins}分間対戦が始まらなかったため閉じられました。`);
                         }
                         break;
                     case 'removed':
@@ -13129,6 +13786,13 @@
                 this.busy = false;
                 game.hideAllScreens();
                 document.getElementById('scr-room-code').classList.add('active');
+                if (this.mode === 'random') {
+                    // ランダムマッチは対戦ごとに解散
+                    this.entryType = 'random';
+                    this.showEntry();
+                    this.setStatus('対戦が終わりました。続けて遊ぶときは、もう一度「対戦相手をさがす」を押してください。');
+                    return;
+                }
                 if (!Net.peer || !Net.code || (!Net.isHost && !(Net.hostConn && Net.hostConn.open))) {
                     this.showEntry();
                     this.err('部屋との接続が切れています。もう一度部屋を立てるか、入室してください。');
@@ -13137,25 +13801,43 @@
                 this.showLobby(Net.code);
                 if (Net.isHost) this.broadcastLobby();
                 else this.renderLobby();
+                // オープンマッチ：同じメンバーで何戦も遊んだら、プライベートマッチへ移る（オープンの部屋を空ける）
+                if (Net.isHost && this.mode === 'open' && this.sameCount >= SAME_MEMBER_LIMIT) this.migrateToPrivate();
             },
 
             /* ---------------- ロビー表示 ---------------- */
             showLobby(code) {
                 this.inLobby = true;
                 this.$('room-entry').style.display = 'none';
-                this.$('room-lobby').style.display = '';
-                this.$('lobby-room-code').innerText = code;
+                this.$('open-list-panel').style.display = 'none';
+                const random = this.mode === 'random';
+                this.$('random-wait').style.display = random ? '' : 'none';
+                this.$('room-lobby').style.display = random ? 'none' : '';
+                const open = this.mode === 'open';
+                this.$('lobby-code-label').innerText = open ? '🌐 オープンマッチ' : '部屋番号';
+                this.$('lobby-room-code').innerText = open ? this.roomLabel(this.room) : code;
+                this.$('lobby-room-code').classList.toggle('open', open);
+                this.$('lobby-open-label').style.display = open ? '' : 'none';
+                if (open) this.$('lobby-open-label').innerText = `${this.capacity}人部屋 ・ 制限時間あり ・ ${Math.round(OPEN_IDLE_MS / 60000)}分以内に開始`;
+                // オープン・ランダムでは、定員・制限時間・対戦形式は決まっている
+                ['lobby-cap-select', 'lobby-timer-select', 'lobby-match-select'].forEach(id => {
+                    const row = this.$(id) && this.$(id).closest('.setting-row');
+                    if (row) row.style.display = this.mode === 'private' ? '' : 'none';
+                });
                 this.$('lobby-host-controls').style.display = Net.isHost ? '' : 'none';
                 this.$('lobby-guest-note').style.display = Net.isHost ? 'none' : '';
                 this.$('lobby-deck-select').value = validDeckOrRandom(localStorage.getItem('tactical_poker_online_deck'));
                 this.$('lobby-turns-select').value = String(this.maxTurns);
                 if (Net.isHost) this.lobbySince = Date.now();
-                this.setStatus(Net.isHost
+                this.setStatus(random ? '🎲 対戦相手をさがしています。人数がそろうと自動で始まります。'
+                    : open ? (Net.isHost ? '🌐 オープンマッチの部屋のホストになりました。2人以上集まったら開始できます。' : '✅ 入室しました。ホストが対戦を開始するまでお待ちください。')
+                    : Net.isHost
                     ? '🏠 部屋を立てました。この番号を友達に伝えてください。2人以上集まったら開始できます。'
                     : '✅ 入室しました。ホストが対戦を開始するまでお待ちください。');
             },
 
             renderLobby() {
+                if (this.mode === 'random') { this.renderRandomWait(); return; }
                 const list = this.$('lobby-seat-list');
                 if (!list) return;
                 let html = '';
@@ -13178,7 +13860,7 @@
                 // モード表示と、デッキ選択欄の切り替え
                 const rot = this.matchMode === 'rotation';
                 const info = this.$('lobby-mode-info');
-                if (info) info.innerHTML = `👥 定員：<b>${this.view.length} / ${this.capacity}人</b>　⏱️ 制限時間：<b>${this.timerMode === 'on' ? 'あり' : 'なし'}</b><br>🎯 クエスト：<b>${this.questMode === 'off' ? 'なし' : 'あり'}</b>　🔁 対戦形式：<b>${rot ? `デッキ交換（${Math.max(2, this.view.length)}戦）` : '1回勝負'}</b>` +
+                if (info) info.innerHTML = (this.mode === 'open' && this.sameCount > 0 ? `🔁 このメンバーで <b>${this.sameCount}</b> 戦（${SAME_MEMBER_LIMIT}戦でプライベートマッチへ移ります）<br>` : '') + `👥 定員：<b>${this.view.length} / ${this.capacity}人</b>　⏱️ 制限時間：<b>${this.timerMode === 'on' ? 'あり' : 'なし'}</b><br>🎯 クエスト：<b>${this.questMode === 'off' ? 'なし' : 'あり'}</b>　🔁 対戦形式：<b>${rot ? `デッキ交換（${Math.max(2, this.view.length)}戦）` : '1回勝負'}</b>` +
                     (rot ? '<br>希望順位をもとに全員のデッキが被らないよう配り、1戦ごとに時計回りで交換します。' : '');
                 this.$('lobby-pref-box').style.display = rot ? '' : 'none';
                 this.$('lobby-deck-box').style.display = rot ? 'none' : '';
@@ -13202,6 +13884,26 @@
             }
         };
         setInterval(() => { try { Lobby.tick(); } catch (e) {} }, 1000);
+        /* 生存確認（ハートビート）：ホストは数秒ごとにゲストへ確認を送り、返事が一定時間ないゲストは抜けたものとして扱う。
+           ゲストは対戦中に受付（PeerJSのサーバー）から抜けるので、タブを閉じたことはこの方法で気づく */
+        setInterval(() => {
+            try {
+                const now = Date.now();
+                if (Net.isHost && Net.peer) {
+                    Lobby.seats.filter(x => x.conn).forEach(x => {
+                        safeSend(x.conn, { t: 'ping' });
+                        if (x.lastSeen && now - x.lastSeen > HB_TIMEOUT_MS) {
+                            const c = x.conn;
+                            try { c.close(); } catch (e) {}
+                            Lobby.onGuestLeft(c);
+                        }
+                    });
+                } else if (!Net.isHost && Net.hostConn && Lobby.lastHostSeen && now - Lobby.lastHostSeen > HB_TIMEOUT_MS) {
+                    Lobby.lastHostSeen = 0;
+                    Lobby.onHostLost();
+                }
+            } catch (e) {}
+        }, HB_INTERVAL_MS);
 
         /* =====================================================================
            追加デッキ（ブラックジャック・ババ抜き・麻雀・ものまね師・天気予報士・錬金術師・ギャンブラー・海賊）
@@ -14249,12 +14951,42 @@
             { deck: 'mimic', text: '8種類の違うデッキで対戦する', need: 8, cur: s => Object.keys(s.deckPlayed).length }
         ];
         /* ステージ（テーブル）の解放。グリーンフェルトは最初から使える */
-        const STAGE_NAMES = { felt: 'グリーンフェルト', casino: 'カジノレッド', night: 'ミッドナイト', wood: 'ウッドテーブル' };
+        const STAGE_NAMES = { felt: 'グリーンフェルト', casino: 'カジノレッド', night: 'ミッドナイト', wood: 'ウッドテーブル', check: 'チェック', starry: '星空', ocean: '海', wafu: '和風' };
+        const STAGE_KEYS = Object.keys(STAGE_NAMES);
         const STAGE_MISSIONS = [
             { stage: 'casino', icon: '🎰', color: '#b91c1c', text: '対戦を合計5回遊ぶ', need: 5, cur: s => s.games },
             { stage: 'wood', icon: '🪵', color: '#92400e', text: '合計3回勝利する', need: 3, cur: s => s.wins },
-            { stage: 'night', icon: '🌙', color: '#1e3a8a', text: '特殊勝利を達成する', need: 1, cur: s => s.specialWins }
+            { stage: 'night', icon: '🌙', color: '#1e3a8a', text: '特殊勝利を達成する', need: 1, cur: s => s.specialWins },
+            { stage: 'check', icon: '🏁', color: '#15803d', text: 'クエストを累計5個達成する', need: 5, cur: s => s.quests },
+            { stage: 'starry', icon: '🌠', color: '#312e81', text: 'オンライン対戦を合計3回遊ぶ', need: 3, cur: s => s.online || 0 },
+            { stage: 'ocean', icon: '🌊', color: '#0369a1', text: '海賊デッキで勝利する', need: 1, cur: s => s.deckWins.pirate || 0 },
+            { stage: 'wafu', icon: '🌸', color: '#9d174d', text: '陰陽師デッキで勝利する', need: 1, cur: s => s.deckWins.onmyoji || 0 }
         ];
+        /* ===== スタンプ（定型メッセージ） =====
+           いまは絵文字＋文字の仮のスタンプ。STAMP_IMAGES に「ID: 画像」を登録すると、その画像に置き換わる。
+           例）oops: 'stamps/oops.png'  または  oops: 'data:image/png;base64,....'（正方形・背景透明・256×256 くらい） */
+        const STAMPS = [
+            { id: 'hello', emoji: '👋', text: 'よろしく！' },
+            { id: 'thanks', emoji: '🙏', text: 'ありがとう！' },
+            { id: 'nice', emoji: '👏', text: 'ナイス！' },
+            { id: 'oops', emoji: '😱', text: 'しまった！' },
+            { id: 'ouch', emoji: '😭', text: 'やられた〜' },
+            { id: 'think', emoji: '🤔', text: 'うーん…' },
+            { id: 'again', emoji: '🔥', text: 'もう一戦！' },
+            { id: 'gg', emoji: '🤝', text: 'おつかれさま！' },
+            // デッキのスタンプ：そのデッキで1回勝つと使えるようになる
+            { id: 'd_elf', emoji: '🌲', text: '森の恵みを', deck: 'elf' },
+            { id: 'd_pirate', emoji: '🏴‍☠️', text: 'お宝いただき！', deck: 'pirate' },
+            { id: 'd_gambler', emoji: '🎲', text: '全部賭けた！', deck: 'gambler' },
+            { id: 'd_undead', emoji: '💀', text: 'よみがえれ…', deck: 'undead' },
+            { id: 'd_detective', emoji: '🔍', text: '真相は見えた', deck: 'detective' },
+            { id: 'd_merchant', emoji: '🪙', text: 'まいどあり！', deck: 'merchant' },
+            { id: 'd_mahjong', emoji: '🀄', text: 'ロン！', deck: 'mahjong' },
+            { id: 'd_blackjack', emoji: '🃏', text: '21だ！', deck: 'blackjack' }
+        ];
+        const STAMP_IMAGES = {
+            // hello: 'stamps/hello.png',
+        };
         const UNLOCK = {
             KEY: 'tactical_poker_progress',
             _st: null,
@@ -14300,6 +15032,7 @@
                 const st = this.load();
                 const mine = res.find(r => r.p === me);
                 if (!mine) return [];
+                const stampsBefore = STAMPS.filter(x => this.isStampUnlocked(x)).map(x => x.id);
                 const top = res[0] ? res[0].totalPoints : 0;
                 const win = Boolean(mine.isSpecialWin) || mine.totalPoints >= top;
                 st.games += 1;
@@ -14307,6 +15040,7 @@
                 if (win) { st.wins += 1; st.deckWins[me.deckType] = (st.deckWins[me.deckType] || 0) + 1; }
                 if (mine.isSpecialWin) st.specialWins += 1;
                 if (game.questMode !== 'off') st.quests += me.quests.filter(q => q.completed).length;
+                if (game.online) st.online = (st.online || 0) + 1;
                 st.zeroCost += me.questStats.zeroCostHits || 0;
                 st.specials += me.questStats.specialUsed || 0;
                 st.maxGrave = Math.max(st.maxGrave, me.questStats.maxDiscardPile || 0);
@@ -14319,9 +15053,16 @@
                 STAGE_MISSIONS.forEach(m => {
                     if (!st.stages.includes(m.stage) && m.cur(st) >= m.need) { st.stages.push(m.stage); this.newStages.push(m.stage); }
                 });
+                this.newStamps = STAMPS.filter(x => this.isStampUnlocked(x) && !stampsBefore.includes(x.id));
                 this.save();
                 if (this.newStages.length) this.applyStageOptions();
                 return out;
+            },
+            isStampUnlocked(sp) {
+                if (!sp) return false;
+                if (!UNLOCK_ENABLED || !sp.deck) return true;
+                const st = this.load();
+                return st.all || (st.deckWins[sp.deck] || 0) >= 1;
             },
             unlockAll() { const st = this.load(); st.all = true; st.unlocked = DECK_MISSIONS.map(m => m.deck); st.stages = STAGE_MISSIONS.map(m => m.stage); this.save(); this.applyStageOptions(); },
             reset() { this._st = this.fresh(); this.save(); try { game.applyStage(); } catch (e) {} this.applyStageOptions(); },
@@ -14387,6 +15128,19 @@
                         </div>
                         <div class="mission-num">${done ? 'OK' : `${cur} / ${m.need}`}</div>
                     </div>`;
+                }).join('') + `<div class="mission-sec">💬 スタンプ</div>` + STAMPS.filter(x => x.deck).map(x => {
+                    const done = this.isStampUnlocked(x);
+                    const lk = PokerGame.prototype.deckLook.call(null, x.deck);
+                    const txt = `${DECKS[x.deck].name}デッキで勝利する`;
+                    return `<div class="mission-row ${done ? 'done' : ''}">
+                        <div class="mission-deck" style="--dc:${lk.color};">${done ? x.emoji : '🔒'}</div>
+                        <div class="mission-body">
+                            <div class="mission-title">${done ? `✅ スタンプ「${x.text}」解放済み` : txt}</div>
+                            <div class="mission-reward">${done ? txt : `🎁 達成するとスタンプ「${x.emoji} ${x.text}」が使える`}</div>
+                            <div class="mission-bar"><span style="width:${done ? 100 : 0}%"></span></div>
+                        </div>
+                        <div class="mission-num">${done ? 'OK' : '0 / 1'}</div>
+                    </div>`;
                 }).join('');
                 document.getElementById('mission-modal').classList.add('active');
             },
@@ -14407,6 +15161,113 @@
                 }
             }
         };
+        /* ===== スタンプを送る・表示する ===== */
+        const Stamp = {
+            muted: localStorage.getItem('tactical_poker_stamp_mute') === '1',
+            lastSent: 0,
+            COOLDOWN_MS: 2500,
+            find(id) { return STAMPS.find(x => x.id === id); },
+            html(id) {
+                const sp = this.find(id);
+                if (!sp) return '';
+                const img = STAMP_IMAGES[id];
+                return img ? `<img class="stamp-img" src="${img}" alt="${sp.text}">` : `<span class="stamp-emoji">${sp.emoji}</span><span class="stamp-text">${sp.text}</span>`;
+            },
+            gameActive() {
+                const g = document.getElementById('scr-game');
+                return typeof game !== 'undefined' && g && g.classList.contains('active') && game.players && game.players.length;
+            },
+            toggle() {
+                let pal = document.getElementById('stamp-palette');
+                if (pal && pal.classList.contains('active')) { pal.classList.remove('active'); return; }
+                if (!pal) {
+                    pal = document.createElement('div');
+                    pal.id = 'stamp-palette';
+                    document.body.appendChild(pal);
+                    document.addEventListener('pointerdown', (e) => {
+                        const pp = document.getElementById('stamp-palette');
+                        if (pp && pp.classList.contains('active') && !pp.contains(e.target) && !(e.target.closest && e.target.closest('.stamp-open-btn'))) pp.classList.remove('active');
+                    });
+                }
+                const list = STAMPS.filter(x => UNLOCK.isStampUnlocked(x));
+                const wait = Math.max(0, this.COOLDOWN_MS - (Date.now() - this.lastSent));
+                pal.innerHTML = `<div class="sp-grid">${list.map(x => `<button type="button" class="sp-item" onclick="Stamp.send('${x.id}')">${this.html(x.id)}</button>`).join('')}</div>
+                    <label class="sp-mute"><input type="checkbox" ${this.muted ? 'checked' : ''} onchange="Stamp.setMute(this.checked)"> 相手のスタンプを表示しない</label>
+                    ${STAMPS.some(x => !UNLOCK.isStampUnlocked(x)) ? '<div class="sp-note">🔒 デッキのスタンプは、そのデッキで勝つと使えます（ミッション画面）</div>' : ''}`;
+                pal.classList.toggle('cool', wait > 0);
+                pal.classList.add('active');
+                try { sound.playSe('click'); } catch (e) {}
+            },
+            setMute(v) {
+                this.muted = !!v;
+                localStorage.setItem('tactical_poker_stamp_mute', this.muted ? '1' : '0');
+            },
+            /* 自分のスタンプを送る（連打は数秒あける） */
+            send(id) {
+                const sp = this.find(id);
+                if (!sp || !UNLOCK.isStampUnlocked(sp)) return;
+                const now = Date.now();
+                if (now - this.lastSent < this.COOLDOWN_MS) return;
+                this.lastSent = now;
+                const pal = document.getElementById('stamp-palette');
+                if (pal) pal.classList.remove('active');
+                try { sound.playSe('select'); } catch (e) {}
+                const myPid = Net.peer ? (Net.isHost ? 'host' : Net.myPid) : 'me';
+                this.show(myPid, id, true);
+                if (Net.peer) {
+                    if (Net.isHost) Net.broadcast({ t: 'stamp', id, pid: 'host' });
+                    else safeSend(Net.hostConn, { t: 'stamp', id });
+                } else if (this.gameActive() && !game.online) {
+                    // シングルプレイ：CPUがときどき返事をする
+                    const reply = { hello: 'hello', thanks: 'nice', gg: 'gg', again: 'again', nice: 'thanks' }[id];
+                    const cpus = game.players.filter(p => p.isCpu && p.index !== game.localPlayerIdx);
+                    if (reply && cpus.length && Math.random() < 0.6) {
+                        const c = cpus[Math.floor(Math.random() * cpus.length)];
+                        setTimeout(() => this.bubble(c.index, reply), 1100);
+                    }
+                }
+            },
+            /* 届いたスタンプ（pid：送った人） */
+            receive(pid, id) {
+                if (!this.find(id) || this.muted) return;
+                this.show(String(pid || '').slice(0, 64), id, false);
+            },
+            show(pid, id, mine) {
+                if (this.gameActive()) {
+                    let idx = -1;
+                    if (game.online) idx = (game.seatPids || []).indexOf(pid);
+                    else if (mine) idx = game.localPlayerIdx;
+                    if (idx >= 0) { this.bubble(idx, id); return; }
+                }
+                // ロビー：スタンプの欄に流す
+                const feed = document.getElementById('lobby-stamp-feed');
+                if (!feed) return;
+                const who = mine ? 'あなた' : (((Lobby.view || []).find(v => v.pid === pid) || {}).name || 'だれか');
+                feed.insertAdjacentHTML('afterbegin', `<div class="sf-row"><span class="sf-who">${cleanName(who, 'だれか')}</span><span class="sf-stamp">${this.html(id)}</span></div>`);
+                while (feed.children.length > 4) feed.lastElementChild.remove();
+            },
+            /* 席の近くに吹き出しで出す */
+            bubble(idx, id) {
+                if (!this.gameActive()) return;
+                const anchor = idx === game.localPlayerIdx
+                    ? (document.getElementById('self-name') || {}).parentElement
+                    : (document.querySelector(`.opp-seat-wrap[data-seat="${idx}"] .opp-frame`) || document.querySelector(`.opp-seat-wrap[data-seat="${idx}"]`));
+                if (!anchor || !anchor.getBoundingClientRect) return;
+                const r = anchor.getBoundingClientRect();
+                const el = document.createElement('div');
+                el.className = 'stamp-bubble' + (STAMP_IMAGES[id] ? ' img' : '');
+                el.innerHTML = this.html(id);
+                document.body.appendChild(el);
+                const w = el.offsetWidth, h = el.offsetHeight;
+                const left = Math.max(4, Math.min(window.innerWidth - w - 4, r.left + r.width / 2 - w / 2));
+                const top = idx === game.localPlayerIdx ? Math.max(4, r.top - h - 8) : Math.min(window.innerHeight - h - 4, r.bottom + 6);
+                el.style.left = `${left}px`;
+                el.style.top = `${top}px`;
+                setTimeout(() => el.classList.add('out'), 2400);
+                setTimeout(() => el.remove(), 2800);
+            }
+        };
+
         /* ===== デッキ選択画面（キャラ選択風） =====
            <select> はそのまま残して隠し、ボタンからこの画面を開いて値を入れる。
            1つ選ぶ（single）と、デッキ交換モードの希望を人数分選ぶ（multi）の2通り */
