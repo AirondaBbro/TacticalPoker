@@ -1060,6 +1060,20 @@
             border-width: 3.5px;
         }
         .gal-card-wrap { position: relative; }
+        .timer-ring { position: absolute; left: 50%; top: -30px; transform: translate(-50%, -100%); z-index: 61; width: 50px; height: 50px; pointer-events: none;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: rgba(0,0,0,0.72); box-shadow: 0 3px 10px rgba(0,0,0,0.55); }
+        .timer-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+        .timer-ring .tr-bg { fill: none; stroke: rgba(255,255,255,0.15); stroke-width: 4; }
+        .timer-ring .tr-fg { fill: none; stroke: #4ade80; stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 0.25s linear, stroke 0.3s; }
+        .timer-ring.half .tr-fg { stroke: #facc15; }
+        .timer-ring.urgent .tr-fg { stroke: #ef4444; }
+        .timer-ring.reserve .tr-fg { stroke: #a78bfa; }
+        .timer-ring.urgent { animation: actTimerPulse 0.5s ease-in-out infinite alternate; }
+        .timer-ring .tr-num { position: relative; font-weight: 900; font-size: 1.15rem; color: #fff; line-height: 1; }
+        .timer-ring .tr-sub { position: relative; font-size: 0.5rem; font-weight: 900; color: #fde68a; line-height: 1.1; white-space: nowrap; }
+        .timer-ring.urgent .tr-num { color: #fecaca; }
+        .self-stamp-avatar { cursor: pointer; position: relative; }
+        .self-stamp-avatar::after { content: '💬'; position: absolute; right: -8px; bottom: -6px; font-size: 0.7rem; background: #fff; border-radius: 50%; width: 17px; height: 17px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.6); }
         .stamp-fab { position: absolute; left: 8px; top: 42%; z-index: 30; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #fde68a; background: rgba(0,0,0,0.55); font-size: 1.25rem; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.5); }
         #stamp-palette { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%) translateY(12px); z-index: 4000; width: min(430px, 94vw); background: rgba(12, 20, 12, 0.96); border: 2px solid #fde68a; border-radius: 14px; padding: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.15s; }
         #stamp-palette.active { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
@@ -3839,7 +3853,6 @@
 
     <!-- メインテーブル画面 -->
     <div id="scr-game" class="screen">
-        <button type="button" id="stamp-btn" class="stamp-fab stamp-open-btn" onclick="Stamp.toggle()" aria-label="スタンプ">💬</button>
         <div class="top-ticker">
             <div id="ticker-msg" class="ticker-msg">ゲームを開始しました！</div>
             <button id="quest-status-btn" class="bgm-mini-btn quest-pill" onclick="sound.playSe('click'); game.openActiveQuestModal()" title="特殊勝利条件とクエストを確認">🏆 勝利条件</button>
@@ -3879,7 +3892,7 @@
                         <div class="opp-frame">
                             <div id="self-name" class="opp-name">プレイヤー 1</div>
                             <div id="self-deck-tag" class="opp-deck-tag">[スタンダード]</div>
-                            <div id="self-avatar" class="opp-avatar" title="自分のアイコン">🪶</div>
+                            <div id="self-avatar" class="opp-avatar stamp-open-btn self-stamp-avatar" title="タップでスタンプ" role="button" onclick="Stamp.toggle()">🪶</div>
                             <div id="self-active-specials" class="active-special-icons"></div>
                         </div>
                         <div class="self-you-tag">YOU</div>
@@ -3899,6 +3912,11 @@
             </div>
 
             <div class="sub-actions">
+                <div id="my-timer-ring" class="timer-ring" style="display:none;">
+                    <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="tr-bg" cx="22" cy="22" r="19"></circle><circle id="tr-fg" class="tr-fg" cx="22" cy="22" r="19"></circle></svg>
+                    <span id="tr-num" class="tr-num">30</span>
+                    <span id="tr-sub" class="tr-sub"></span>
+                </div>
                 <div id="turn-owner-badge" class="turn-owner-badge other">⏳ 相手の手番</div>
                 <button id="btn-pass" class="game-btn blue" onclick="sound.playSe('cancel'); game.skipTurn()" title="今回の手番を相手に渡します（ターンは放棄しません）">スキップ</button>
                 <button id="btn-fold" class="game-btn red" onclick="sound.playSe('cancel'); game.foldPlayer()">手番終了</button>
@@ -9902,8 +9920,32 @@
                 let el = document.getElementById('act-timer');
                 if (!el) { el = document.createElement('div'); el.id = 'act-timer'; el.className = 'act-timer'; scr.appendChild(el); }
                 const t = (this.giveTimer && this.pendingGive) ? this.giveTimer : this.actTimer;
-                if (!this.timerOn || !t || !scr.classList.contains('active') || this.gameOverShown) { el.style.display = 'none'; return; }
-                const left = Math.max(0, Math.ceil((t.deadline - Date.now()) / 1000));
+                if (!this.timerOn || !t || !scr.classList.contains('active') || this.gameOverShown) {
+                    el.style.display = 'none';
+                    const rg = document.getElementById('my-timer-ring');
+                    if (rg) rg.style.display = 'none';
+                    return;
+                }
+                const msLeft = Math.max(0, t.deadline - Date.now());
+                const left = Math.ceil(msLeft / 1000);
+                // 自分の手番・自分が選ぶ場面：手番バッジの上に、減っていく円と秒数
+                const ring = document.getElementById('my-timer-ring');
+                const meP = this.players[t.pi];
+                const ringMine = ring && t.kind !== 'ready' && meP && t.pi === this.localPlayerIdx && !meP.isCpu;
+                if (ring) {
+                    ring.style.display = ringMine ? '' : 'none';
+                    if (ringMine) {
+                        const C = 2 * Math.PI * 19;
+                        const frac = Math.max(0, Math.min(1, msLeft / (t.total * 1000)));
+                        const fg = document.getElementById('tr-fg');
+                        fg.style.strokeDasharray = `${C}`;
+                        fg.style.strokeDashoffset = `${C * (1 - frac)}`;
+                        document.getElementById('tr-num').textContent = String(left);
+                        document.getElementById('tr-sub').textContent = t.reserve ? '予備' : (t.kind === 'give' ? '選ぶ' : (!meP.reserveUsed && !t.acted ? `+予備${RESERVE_SEC}` : ''));
+                        ring.className = `timer-ring ${left <= 5 ? 'urgent' : (frac <= 0.5 ? 'half' : '')} ${t.reserve ? 'reserve' : ''}`;
+                    }
+                }
+                if (ringMine) { el.style.display = 'none'; return; }
                 let mine = false, label = '';
                 if (t.kind === 'ready') {
                     mine = !(this.readySeats && this.readySeats.has(this.localPlayerIdx));
@@ -12875,7 +12917,7 @@
         /* ランダムマッチ：人数ごとに用意する部屋の数 */
         const RANDOM_SLOTS = 10;
         const randomSlotIds = (n) => Array.from({ length: RANDOM_SLOTS }, (_, i) => `${ROOM_PREFIX}rnd-${n}-${i + 1}`);
-        const PROBE_PARALLEL = 40;      // 部屋をのぞくとき、同時にのぞく数（だれもいないと分かるまで約5秒かかるので、まとめてのぞく）
+        const PROBE_PARALLEL = 20;      // 部屋をのぞくとき、同時にのぞく数（だれもいないと分かるまで約5秒かかるので、まとめてのぞく）
         const PROBE_TIMEOUT_MS = 9000;  // 1部屋をのぞくのにかける最長時間（答えがなければ「たぶん空き」として扱う）
         const HB_INTERVAL_MS = 3000;  // 生存確認を送る間隔
         const HB_TIMEOUT_MS = 25000;  // これだけ返事がなければ、回線が切れたものとして扱う
@@ -12884,13 +12926,25 @@
             iceServers: [
                 { urls: 'stun:stun.l.google.com:19302' },
                 { urls: 'stun:stun1.l.google.com:19302' },
-                { urls: 'stun:global.stun.twilio.com:3478' },
-                // 無料の公開TURN（厳しい回線でも繋がりやすくするための補助。混雑時は不安定なことがあります）
-                { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
-                { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
-                { urls: 'turns:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
+                { urls: 'stun:global.stun.twilio.com:3478' }
+                // 以前は無料の公開TURN（openrelay）も入れていたが、共通のログイン情報が使えなくなっており、
+                // 失敗する中継のつなぎ直しが大量に起きるおそれがあるため外した
             ]
         };
+        /* 部屋をのぞくだけの通信は、STUN 1つだけの軽い設定にする（同時にたくさんつなぐため） */
+        const PROBE_ICE_CONFIG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+        /* 受付（PeerJSのサーバー）につなぎ直すときは、間をあけて回数も限る（すぐ何度もつなぎ直すと通信が詰まるため） */
+        function safeReconnect(peer, stillValid) {
+            if (!peer || peer.destroyed) return;
+            peer.__rc = (peer.__rc || 0) + 1;
+            if (peer.__rc > 6) { console.warn('reconnect: give up'); return; }
+            const wait = Math.min(30000, 2000 * Math.pow(2, peer.__rc - 1));
+            clearTimeout(peer.__rcTimer);
+            peer.__rcTimer = setTimeout(() => {
+                if (!stillValid() || peer.destroyed || !peer.disconnected) return;
+                try { peer.reconnect(); } catch (e) {}
+            }, wait);
+        }
 
         function cleanName(raw, fallback = 'プレイヤー') {
             const t = String(raw == null ? '' : raw).replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14);
@@ -12917,6 +12971,17 @@
             myPid: '',
             token: 0,        // 古い接続のイベントを無視するための世代番号
 
+            /* 受付（Peer）を全部閉じる（作りっぱなしにしない） */
+            destroyPeers() {
+                try { this.guests.forEach(g => { try { g.conn.close(); } catch (e) {} }); } catch (e) {}
+                try { if (this.hostConn) this.hostConn.close(); } catch (e) {}
+                try { if (this.peer) this.peer.destroy(); } catch (e) {}
+                try { (this.oldPeers || []).forEach(p => { try { p.destroy(); } catch (e) {} }); } catch (e) {}
+                this.oldPeers = [];
+                this.peer = null;
+                this.hostConn = null;
+                this.guests = [];
+            },
             close() {
                 this.token++;
                 try { this.guests.forEach(g => { try { g.conn.close(); } catch (e) {} }); } catch (e) {}
@@ -13003,7 +13068,7 @@
                     const results = {};
                     if (!ids.length) { resolve(results); return; }
                     let peer;
-                    try { peer = new Peer({ config: ICE_CONFIG, debug: 0 }); } catch (e) { results.__error = '通信ライブラリを使えませんでした。'; resolve(results); return; }
+                    try { peer = new Peer({ config: PROBE_ICE_CONFIG, debug: 0 }); } catch (e) { results.__error = '通信ライブラリを使えませんでした。'; resolve(results); return; }
                     const pending = {};
                     let next = 0, active = 0, done = 0, finished = false;
                     const finish = () => {
@@ -13236,7 +13301,8 @@
                     this.showNotice(`同じメンバーで${SAME_MEMBER_LIMIT}戦遊んだので、プライベートマッチ（部屋番号 ${code}）に移りました。この番号を伝えれば、友達も呼べます。`);
                 });
                 peer2.on('connection', conn => { if (token === Net.token && Net.peer === peer2) this.onGuestConnection(conn, token); });
-                peer2.on('disconnected', () => { if (token !== Net.token || peer2 !== Net.peer) return; try { peer2.reconnect(); } catch (e) {} });
+                peer2.on('open', () => { peer2.__rc = 0; });
+                peer2.on('disconnected', () => { if (token !== Net.token || peer2 !== Net.peer) return; safeReconnect(peer2, () => token === Net.token && peer2 === Net.peer); });
                 peer2.on('error', err => {
                     if (Net.peer === peer2) { console.warn('peer error', err); return; }
                     this.migrating = false;
@@ -13385,6 +13451,7 @@
             /* opt: { mode: 'private'|'open'|'random', id: 部屋のID（オープン・ランダム）, n: 人数, room: オープンの部屋, onOk, onFail(type) } */
             createRoom(code, name, deck, opt = {}) {
                 if (!opt.onFail) this.setStatus('🏠 部屋を作成しています…');
+                Net.destroyPeers();
                 const token = ++Net.token;
                 const peer = new Peer(opt.id || (ROOM_PREFIX + code), { config: ICE_CONFIG, debug: 0 });
                 Net.peer = peer;
@@ -13392,6 +13459,7 @@
                 Net.code = code;
                 Net.myPid = 'host';
                 peer.on('open', () => {
+                    peer.__rc = 0;
                     if (token !== Net.token) return;
                     this.mode = opt.mode || 'private';
                     this.room = opt.room || null;
@@ -13413,9 +13481,9 @@
                 });
                 peer.on('connection', conn => { if (token === Net.token) this.onGuestConnection(conn, token); });
                 peer.on('disconnected', () => {
-                    // 仲介サーバーとの接続が切れただけなら、再接続して部屋番号を保つ（移動前の古い受付は除く）
+                    // 仲介サーバーとの接続が切れただけなら、少し待ってから再接続して部屋番号を保つ（移動前の古い受付は除く）
                     if (token !== Net.token || peer !== Net.peer) return;
-                    try { peer.reconnect(); } catch (e) {}
+                    safeReconnect(peer, () => token === Net.token && peer === Net.peer);
                 });
                 peer.on('error', err => {
                     if (token !== Net.token || peer !== Net.peer) return;
@@ -13651,6 +13719,7 @@
             /* ---------------- ゲスト側 ---------------- */
             joinRoom(code, name, deck, opt = {}) {
                 if (!opt.onFail) this.setStatus('🚪 部屋に接続しています…');
+                Net.destroyPeers();
                 const token = ++Net.token;
                 const peer = new Peer({ config: ICE_CONFIG, debug: 0 });
                 Net.peer = peer;
