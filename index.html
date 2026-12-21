@@ -2675,6 +2675,21 @@
 
         /* ===== 手札選択（カード画像で選ぶ） ===== */
         .choice-tcg { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .card-peek-modal { z-index: 400; background: rgba(2, 8, 2, 0.78); }
+        .card-peek-box { max-width: 460px; width: 100%; padding: 14px; text-align: left; }
+        .cpk-row { display: flex; gap: 12px; align-items: flex-start; }
+        .cpk-card .tcg-card { width: 110px; height: 160px; }
+        .cpk-card { flex: 0 0 auto; }
+        .cpk-info { flex: 1; min-width: 0; }
+        .cpk-head { font-size: 0.9rem; font-weight: 900; color: #fde047; margin-bottom: 6px; line-height: 1.35; }
+        .cpk-text { font-size: 0.86rem; color: #fffde7; line-height: 1.55; background: rgba(0,0,0,0.4); border-radius: 8px; padding: 8px; }
+        .cpk-kw { margin-top: 10px; font-size: 0.76rem; color: #c7f9cc; line-height: 1.5; background: rgba(20,83,45,0.45); border: 1px solid rgba(134,239,172,0.4); border-radius: 8px; padding: 7px 9px; }
+        .cpk-kw b { color: #86efac; }
+        .cpk-ask { margin-top: 10px; font-size: 0.9rem; font-weight: 900; color: #fff; text-align: center; }
+        .cpk-btns { display: flex; gap: 10px; margin-top: 12px; }
+        .cpk-btns .game-btn { flex: 1; }
+        #played-card-showcase .tcg-card { cursor: pointer; }
+        .cpk-hint { font-size: 0.62rem; font-weight: 900; color: #fde047; text-align: center; margin-top: 4px; opacity: 0.85; }
         .choice-tcg .tcg-card { width: 80px; height: 116px; }
         .choice-tcg .tcg-cost-orb { min-width: 18px; height: 18px; font-size: 0.66rem; }
         .choice-tcg .tcg-suit-rank { font-size: 0.7rem; }
@@ -3047,6 +3062,8 @@
         .mission-sec { font-weight: 900; color: #7dd3fc; font-size: 0.85rem; margin: 8px 0 0; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.25); }
         .mission-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.15); }
         .mission-row.done { border-color: #4ade80; background: rgba(22, 101, 52, 0.35); }
+        .mission-row.locked { opacity: 0.55; }
+        .mission-sec small { font-size: 0.7rem; color: #a5d6a7; font-weight: 700; }
         .mission-deck { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; background: linear-gradient(160deg, var(--dc), rgba(0,0,0,0.5)); box-shadow: 0 0 0 2px rgba(255,255,255,0.25); }
         .mission-row:not(.done) .mission-deck { filter: grayscale(0.7) brightness(0.8); }
         .mission-body { flex: 1; min-width: 0; }
@@ -3968,6 +3985,25 @@
                 <div class="stage-confirm-area">
                     <div id="stage-confirm-status" class="stage-confirm-status">効果を確認したら「完了」を押してください</div>
                     <button id="stage-complete-btn" class="game-btn green" onclick="sound.playSe('click'); game.completePlayStage()">完了 ✓</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- カードの効果を確認するウィンドウ -->
+        <div id="card-peek-modal" class="modal-overlay card-peek-modal" onclick="if (event.target === this) CARD_PEEK.close()">
+            <div class="modal-box card-peek-box">
+                <div class="cpk-row">
+                    <div id="cpk-card" class="cpk-card"></div>
+                    <div class="cpk-info">
+                        <div id="cpk-head" class="cpk-head"></div>
+                        <div id="cpk-text" class="cpk-text"></div>
+                    </div>
+                </div>
+                <div id="cpk-kw" class="cpk-kw"></div>
+                <div id="cpk-ask" class="cpk-ask"></div>
+                <div class="cpk-btns">
+                    <button id="cpk-no" class="game-btn blue" onclick="sound.playSe('click'); CARD_PEEK.close()">やめる</button>
+                    <button id="cpk-ok" class="game-btn green" onclick="sound.playSe('select'); CARD_PEEK.ok()">決定</button>
                 </div>
             </div>
         </div>
@@ -5225,6 +5261,61 @@
             return artMap[skillType] || artMap.draw;
         }
 
+        /* ===== カードテキストの用語（長い決まり文句を短い用語にまとめる） =====
+           効果は変えず、表示する文章だけを短くする。用語の意味はチュートリアル「カードの用語」とカード詳細に出す。 */
+        const CARD_KEYWORDS = {
+            '設置': 'このカードは使ったあと特殊札に置かれ、効果が続く。',
+            '持続': '自分がカードを書かれた回数プレイすると、特殊札から捨て札へ行く（例：持続2＝2回プレイしたら捨て札へ）。',
+            '永続': '特殊札に置かれたまま、なくならない。',
+            '重ね置き': '同じカードを何枚でも特殊札に置ける。',
+            '重複不可': '特殊札に同じカードがあるときに使うと、何も起こらずに捨て札へ行く。',
+            '1回きり': '効果を1回使ったら、特殊札から捨て札へ行く。',
+            '続行': 'このカードを使っても手番が終わらず、続けてカードを使える。',
+            '不発': '条件を満たしていないと効果が起きず、カードは捨て札へ行く。'
+        };
+        const kwTag = (k) => `《${k}》`;
+        function shortenCardText(desc) {
+            const cut = desc.indexOf('<br>');
+            if (cut < 0) return desc;
+            const head = desc.slice(0, cut + 4);
+            let body = desc.slice(cut + 4);
+            const kws = [];
+            const add = (k) => { if (!kws.includes(k)) kws.push(k); };
+            // 置き方
+            body = body.replace(/^特殊札へ行く（永続・複数枚置ける）。/, () => { add('設置'); add('永続'); add('重ね置き'); return ''; });
+            body = body.replace(/^特殊札へ行く（永続）。/, () => { add('設置'); add('永続'); return ''; });
+            body = body.replace(/^特殊札へ（自分がカードを(\d)回プレイするまで）。/, (_, n) => { add('設置'); add('持続' + n); return ''; });
+            body = body.replace(/自分がカードを(\d)回プレイすると、このカードは特殊札から捨て札へ行く。/, (_, n) => { add('持続' + n); return ''; });
+            body = body.replace(/特殊札に「[^」]+」がある状態でこのカードをプレイすると、(?:何も起こらず)?捨て札へ行く。/, () => { add('重複不可'); return ''; });
+            body = body.replace(/(?:使ったら|発動したら)捨て札へ行く。/, () => { add('1回きり'); return ''; });
+            body = body.replace(/^特殊札へ(?:行く)?。/, () => { add('設置'); return ''; });
+            body = body.replace(/(?:このカードが)?特殊札にある間、/g, () => { add('設置'); return '設置中、'; });
+            body = body.replace(/特殊札へ行き、/, () => { add('設置'); return ''; });
+            body = body.replace(/^特殊札に「シールド」として置く（相手は自分を選択できない。自分がカードを(\d)回プレイすると捨て札へ）。/, (_, n) => { add('設置'); add('持続' + n); return '「シールド」として置く（設置中、相手は自分を選択できない）。'; });
+            body = body.replace(/^（永続）。?/, () => { add('永続'); return ''; });
+            body = body.replace(/^ある間、/, '設置中、');
+            // 手番が続く
+            body = body.replace(/このカードをプレイしても手番は続く。/, () => { add('続行'); return ''; });
+            // 手札は常に5枚まで補充されるので、毎回は書かない
+            body = body.replace(/（(?:相手は)?5枚まで補充(?:する)?）/g, '');
+            if (/不発/.test(body)) add('不発');
+            body = body.replace(/^(<br>)+/, '').trim();
+            // 用語の順番をそろえる
+            const order = ['設置', '持続', '永続', '重ね置き', '重複不可', '1回きり', '続行', '不発'];
+            kws.sort((a, b) => order.findIndex(o => a.startsWith(o)) - order.findIndex(o => b.startsWith(o)));
+            const line = kws.filter(k => k !== '不発').map(kwTag).join('');
+            return head + (line ? line + (body ? '<br>' : '') : '') + body;
+        }
+        /* カードの文章に出てくる用語と、その説明 */
+        function cardKeywordsIn(desc) {
+            const out = [];
+            Object.keys(CARD_KEYWORDS).forEach(k => {
+                const m = k === '持続' ? (desc || '').match(/《持続(\d)》/) : null;
+                if (k === '持続' ? m : k === '不発' ? /不発/.test(desc || '') : (desc || '').includes(kwTag(k))) out.push({ k: m ? `持続${m[1]}` : k, text: m ? `自分がカードを${m[1]}回プレイすると、特殊札から捨て札へ行く。` : CARD_KEYWORDS[k] });
+            });
+            return out;
+        }
+
         function buildSkillMap(groupDefs) {
             const map = {};
             const CAT_HEAD = { support: ['🟢', 'サポート'], anti: ['🔴', 'アンチ'], special: ['🔵', 'スペシャル'] };
@@ -5237,6 +5328,7 @@
                 if (category && category !== tpl.category && CAT_HEAD[category]) {
                     descText = descText.replace(/^(🟢|🔴|🔵)【(.*?)（(サポート|アンチ|スペシャル)）】/, `${CAT_HEAD[category][0]}【$2（${CAT_HEAD[category][1]}）】`);
                 }
+                descText = shortenCardText(descText);
                 for (const r of ranks) {
                     map[r] = {
                         c: cost,
@@ -6044,6 +6136,22 @@
                 ])
             }
         };
+        /* 独自の割り当てをするデッキ（陰陽師・ダイヤなど）も、カードの文章を用語で短くする */
+        (function () {
+            const memo = new Map();
+            Object.values(DECKS).forEach(d => {
+                if (typeof d.getCardSkill !== 'function') return;
+                const orig = d.getCardSkill;
+                d.getCardSkill = function (card) {
+                    const sk = orig.call(this, card);
+                    if (sk && typeof sk.d === 'string') {
+                        if (!memo.has(sk.d)) memo.set(sk.d, shortenCardText(sk.d));
+                        sk.d = memo.get(sk.d);
+                    }
+                    return sk;
+                };
+            });
+        })();
 
         function skillForCard(card) {
             const d = card && DECKS[card.deck];
@@ -6123,6 +6231,102 @@
             return samples.map(sc => renderVisualMiniCardHtml({ s: sc.s, r: sc.r }, 'draw', sc.tag || '達成条件')).join('');
         }
 
+        /* ===== カードをタップして効果を確認する（使ったカード・選ぶカード） ===== */
+        const CARD_PEEK = {
+            reg: new Map(), n: 0, onOk: null,
+            add(card, skill) {
+                const id = ++this.n;
+                this.reg.set(id, { card: card ? { s: card.s, r: card.r, deck: card.deck } : null, skill });
+                if (this.reg.size > 3000) { const ks = [...this.reg.keys()].slice(0, 1000); ks.forEach(k => this.reg.delete(k)); }
+                return id;
+            },
+            /* opts.okLabel があれば「やめる／決定」、なければ「閉じる」だけ */
+            open(id, opts = {}) {
+                const e = this.reg.get(Number(id));
+                if (!e || !e.skill) return false;
+                const m = document.getElementById('card-peek-modal');
+                if (!m) return false;
+                const sk = e.skill;
+                const desc = String(sk.d || '');
+                const cut = desc.indexOf('<br>');
+                const headTxt = cut >= 0 ? desc.slice(0, cut) : '';
+                const body = cut >= 0 ? desc.slice(cut + 4) : desc;
+                const kws = cardKeywordsIn(body);
+                document.getElementById('cpk-card').innerHTML = e.card ? renderTcgCardHtmlRaw(e.card, sk) : '';
+                document.getElementById('cpk-head').innerHTML = headTxt || `【${sk.n}】`;
+                document.getElementById('cpk-text').innerHTML = body || '（効果なし）';
+                document.getElementById('cpk-kw').innerHTML = kws.map(k => `<div><b>《${k.k}》</b> ${k.text}</div>`).join('');
+                document.getElementById('cpk-kw').style.display = kws.length ? 'block' : 'none';
+                const ask = document.getElementById('cpk-ask');
+                const okBtn = document.getElementById('cpk-ok');
+                const noBtn = document.getElementById('cpk-no');
+                if (opts.okLabel) {
+                    ask.style.display = 'block';
+                    ask.innerHTML = `このカードを<b>「${opts.okLabel}」</b>でいいですか？`;
+                    okBtn.style.display = '';
+                    okBtn.textContent = `${opts.okLabel} ✓`;
+                    noBtn.textContent = 'やめる';
+                    this.onOk = opts.onOk || null;
+                } else {
+                    ask.style.display = 'none';
+                    okBtn.style.display = 'none';
+                    noBtn.textContent = '閉じる';
+                    this.onOk = null;
+                }
+                m.classList.add('active');
+                return true;
+            },
+            close() {
+                const m = document.getElementById('card-peek-modal');
+                if (m) m.classList.remove('active');
+                this.onOk = null;
+            },
+            ok() {
+                const fn = this.onOk;
+                this.close();
+                if (fn) fn();
+            },
+            isOpen() { const m = document.getElementById('card-peek-modal'); return !!(m && m.classList.contains('active')); }
+        };
+        /* 確認ウィンドウ用（番号を付けずに描く） */
+        function renderTcgCardHtmlRaw(card, skill) {
+            return renderTcgCardHtml(card, skill).replace(/ data-peek="\d+"/, '');
+        }
+        /* カード演出の画面：左の使ったカード＝タップで効果を見る。
+           右の選ぶカード＝タップで効果を見て、確認してから決める */
+        function setupCardPeek() {
+            const show = document.getElementById('played-card-showcase');
+            const box = document.getElementById('action-result-text');
+            if (!show || !box || box.dataset.peekReady) return;
+            box.dataset.peekReady = '1';
+            show.addEventListener('click', (e) => {
+                const pk = e.target.closest('[data-peek]') || show.querySelector('[data-peek]');
+                if (pk && CARD_PEEK.open(pk.dataset.peek)) { e.stopPropagation(); sound.playSe('click'); }
+            });
+            show.style.cursor = 'pointer';
+            // 手札・捨て札などから選ぶカード（どの画面でも）：タップで効果を出し、確認してから決める
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('#card-peek-modal')) return;
+                const choice = e.target.closest('.selectable-hand-choice');
+                const act = choice && /game\.pick/.test(choice.getAttribute('onclick') || '');
+                const pk = (act ? choice.querySelector('[data-peek]') : null) || e.target.closest('[data-peek]');
+                if (!pk) return;
+                if (act) {
+                    if (choice.dataset.peekOk === '1') { delete choice.dataset.peekOk; return; }
+                    e.stopPropagation(); e.preventDefault();
+                    const lab = choice.querySelector('.choice-tcg-label');
+                    const label = (lab ? lab.textContent : '').replace(/^[^\p{L}\p{N}]+/u, '').trim() || 'これを選ぶ';
+                    sound.playSe('click');
+                    CARD_PEEK.open(pk.dataset.peek, { okLabel: label, onOk: () => { choice.dataset.peekOk = '1'; choice.click(); } });
+                } else if (box.contains(pk)) {
+                    // 結果に出ているカード（捨てた札・引いた札など）は、見るだけ
+                    if (CARD_PEEK.open(pk.dataset.peek)) sound.playSe('click');
+                }
+            }, true);
+            // 画面が切り替わったら（時間切れ・自動選択など）確認ウィンドウを閉じる
+            new MutationObserver(() => { if (CARD_PEEK.isOpen()) CARD_PEEK.close(); }).observe(box, { childList: true });
+        }
+
         function renderTcgCardHtml(card, skill, extraClasses = '', options = {}) {
             const showRankSuit = options.showRankSuit !== false;
             const effectiveCost = typeof options.effectiveCost === 'number' ? options.effectiveCost : skill.c;
@@ -6144,8 +6348,9 @@
                 ? `<span class="tcg-cat-pill ${skill.category || 'support'}">${catLabel}</span>`
                 : '';
 
+            const peekId = CARD_PEEK.add(card, skill);
             return `
-                <div class="tcg-card ${catClass} ${extraClasses}">
+                <div class="tcg-card ${catClass} ${extraClasses}" data-peek="${peekId}">
                     <div class="tcg-header">
                         <span class="tcg-cost-orb ${isDiscounted ? 'discounted' : ''}">${effectiveCost}</span>
                         ${skill.coinCost ? `<span class="tcg-coin-orb" title="金貨${skill.coinCost}枚を使う">🪙${skill.coinCost}</span>` : ''}
@@ -8171,7 +8376,7 @@
                                 <div><b>②</b> 説明エリアに効果が出るので確認</div>
                                 <div><b>③</b> 「プレイ」で使う（やめるなら「キャンセル」）</div>
                             </div>
-                            <p style="font-size:0.8rem; color:#a5d6a7;">相手を選ぶカードは、プレイ後に相手を選ぶ画面が出ます。</p>` },
+                            <p style="font-size:0.8rem; color:#a5d6a7;">相手を選ぶカードは、プレイ後に相手を選ぶ画面が出ます。捨てるカードなどを選ぶときは、タップすると効果が出るので、確認してから決定します。</p>` },
                         { title: 'コストと種類', html: `
                             <div class="tut-visual">${c('♠', 'A')}${c('♥', '9')}${c('♦', '5')}</div>
                             <p>左上の数字が<b>コスト</b>。残りコストより高いカードは使えません。</p>
@@ -8180,6 +8385,25 @@
                                 <tr><td>🔴 アンチ</td><td>相手を妨害する</td></tr>
                                 <tr><td>🔵 スペシャル</td><td>「特殊札」に置かれ効果が続く</td></tr>
                             </table>` }
+                    ]},
+                    { icon: '📖', name: 'カードの用語', pages: [
+                        { title: '特殊札に置くカードの用語', html: `
+                            <p>カードの文章では、よく出てくる決まりを<b>《用語》</b>で短く書いています。</p>
+                            <table class="tut-table">
+                                <tr><td>《設置》</td><td>${CARD_KEYWORDS['設置']}「設置中」は、そのカードが特殊札にある間のこと</td></tr>
+                                <tr><td>《持続N》</td><td>自分がカードをN回プレイすると、特殊札から捨て札へ行く（例：《持続2》＝2回プレイしたら捨て札へ）</td></tr>
+                                <tr><td>《永続》</td><td>${CARD_KEYWORDS['永続']}</td></tr>
+                                <tr><td>《重ね置き》</td><td>${CARD_KEYWORDS['重ね置き']}</td></tr>
+                                <tr><td>《重複不可》</td><td>${CARD_KEYWORDS['重複不可']}</td></tr>
+                                <tr><td>《1回きり》</td><td>${CARD_KEYWORDS['1回きり']}</td></tr>
+                            </table>` },
+                        { title: 'そのほかの用語と決まり', html: `
+                            <table class="tut-table">
+                                <tr><td>《続行》</td><td>${CARD_KEYWORDS['続行']}</td></tr>
+                                <tr><td>不発</td><td>${CARD_KEYWORDS['不発']}</td></tr>
+                                <tr><td>補充</td><td>手札は<b>5枚まで自動で補充</b>されます。カードを使ったときや、効果で捨てた・捨てさせられたときも同じです（カードには毎回は書いていません）</td></tr>
+                            </table>
+                            <p style="font-size:0.8rem; color:#a5d6a7;">カードを使ったときの画面で、左のカードや選ぶカードをタップすると、効果と用語の説明が見られます。</p>` }
                     ]},
                     { icon: '⏭', name: 'スキップと手番終了', pages: [
                         { title: 'スキップと手番終了', html: `
@@ -9025,7 +9249,7 @@
                     standard: ['#2563eb', '🃏'], magic: ['#7c3aed', '🔮'], elf: ['#16a34a', '🌲'], undead: ['#475569', '💀'],
                     onmyoji: ['#b91c1c', '⛩️'], diamond: ['#0891b2', '💎'], detective: ['#92400e', '🔍'], merchant: ['#ca8a04', '🪙'], summoner: ['#6d28d9', '🐲'], daifugo: ['#b45309', '👑'], indian: ['#0f766e', '🂠'],
                     blackjack: ['#065f46', '🎩'], babanuki: ['#be185d', '🤡'], mahjong: ['#0e7490', '🀄'], mimic: ['#c026d3', '🎭'],
-                    weather: ['#0284c7', '🌦️'], alchemist: ['#4d7c0f', '⚗️'], gambler: ['#9a3412', '🎲'], pirate: ['#1e3a8a', '🏴‍☠️']
+                    weather: ['#0284c7', '🌦️'], alchemist: ['#4d7c0f', '⚗️'], gambler: ['#9a3412', '🎲'], pirate: ['#1e3a8a', '🏴‍☠️'], programmer: ['#0f766e', '💻']
                 };
                 if (preset[key]) return { color: preset[key][0], icon: preset[key][1] };
                 // 今後追加されるデッキは名前から色を自動で決める
@@ -9218,7 +9442,7 @@
                     standard: 'バランスのとれた基本デッキ', magic: 'コストを操る魔法使い', elf: '森を広げて世界樹へ', undead: '墓地を肥やして蘇る',
                     onmyoji: '四神を揃える秘術', diamond: '♦を掘り当てる採掘団', detective: '手札を暴いて証拠集め', merchant: '金貨を貯めて大取引', summoner: '詠唱を重ねてコスト16の召喚獣を呼ぶ', daifugo: '8切り・革命・11バック！', indian: '見えない伏せ札で勝負する'
                     , blackjack: '21を狙ってディーラーと勝負', babanuki: 'ペアを捨ててババを押し付ける', mahjong: '直前の札を鳴いて和了を目指す', mimic: '誰かの技をまねして使う',
-                    weather: '天気を読んで予報を当てる', alchemist: '2枚の札から新しい札を作る', gambler: 'サイコロで大当たりを狙う', pirate: '宝の地図を集める大航海'
+                    weather: '天気を読んで予報を当てる', alchemist: '2枚の札から新しい札を作る', gambler: 'サイコロで大当たりを狙う', pirate: '宝の地図を集める大航海', programmer: 'メソッドを定義して、実行で使い分ける'
                 };
                 return lines[key] || '';
             }
@@ -9873,8 +10097,7 @@
                 if (!t.acted && !p.reserveUsed && !p.isCpu) { this.drvDispatch({ t: 'rsv', pi: p.index }); return; }
                 // 相手が選んでいる間は待つ
                 if (this.pendingGive) { this.startActTimer(t.kind, t.pi, 5, true); return; }
-                const auto = this.autoChoiceAct();
-                if (auto) this.drvDispatch(auto);
+                for (let k = 0, auto = this.autoChoiceAct(); auto && k < 4; k++, auto = this.autoChoiceAct()) this.drvDispatch(auto);
                 if (t.acted) {
                     // カードは出した：演出を閉じるだけ（時間切れには数えない）
                     if (this.pendingStageCallback) this.drvDispatch({ t: 'stage' });
@@ -9917,8 +10140,7 @@
                 if (this.pendingGive && this.pendingGive.targetIdx === p.index) this.drvDispatch({ t: 'call', fn: 'resolveGive', args: [p.index, this.lowestIdx(p)] });
                 if (this.players[this.pIdx] !== p) return;
                 if (this.actTimer && this.actTimer.pi === p.index) this.clearActTimer();
-                const auto = this.autoChoiceAct();
-                if (auto) this.drvDispatch(auto);
+                for (let k = 0, auto = this.autoChoiceAct(); auto && k < 4; k++, auto = this.autoChoiceAct()) this.drvDispatch(auto);
                 if (this.pendingStageCallback) { this.scheduleAutoStage(); return; }
                 if (!this.isPendingMove) this.runCpuTurn();
             }
@@ -9929,8 +10151,7 @@
                 this.autoStageTimer = setTimeout(() => {
                     if (!cb || this.pendingStageCallback !== cb || this.specialVictoryWinner) return;
                     if (this.pendingGive) { this.scheduleAutoStage(); return; }
-                    const auto = this.autoChoiceAct();
-                    if (auto) this.drvDispatch(auto);
+                    for (let k = 0, auto = this.autoChoiceAct(); auto && k < 4; k++, auto = this.autoChoiceAct()) this.drvDispatch(auto);
                     if (this.pendingStageCallback === cb) this.drvDispatch({ t: 'stage' });
                 }, STAGE_AUTO_MS);
             }
@@ -11341,7 +11562,7 @@
                 const detailEl = document.getElementById('info-card-detail');
                 detailEl.innerHTML = sc.id === 'fuse'
                     ? `${sc.desc}<br><b style="color:#fde047;">いまの伏せ札：${this.fuseLabel(targetPlayer)}</b>`
-                    : sc.desc;
+                    : shortenCardText(String(sc.desc || ''));
             }
 
             /* 捨て札ウィンドウの上に出す「直前の札」 */
@@ -12293,7 +12514,9 @@
                 }
 
                 ring.className = `play-burst-ring ${sk.category || 'support'}`;
-                holder.innerHTML = renderTcgCardHtml(card, sk);
+                setupCardPeek();
+                CARD_PEEK.close();
+                holder.innerHTML = renderTcgCardHtml(card, sk) + '<div class="cpk-hint">👆 タップで効果</div>';
                 resultBox.innerHTML = `
                     <div class="visual-effect-headline">${headline}</div>
                     <div class="visual-cards-strip">${cardsHtml}</div>
@@ -12351,6 +12574,7 @@
             }
 
             doCompletePlayStage() {
+                CARD_PEEK.close();
                 const layer = document.getElementById('play-stage-layer');
                 layer.classList.remove('active');
                 const cb = this.pendingStageCallback;
@@ -14056,7 +14280,7 @@
            既存のデッキ・カードの効果には手を加えず、ここで足す
            ===================================================================== */
         const NX = {
-            DECK_KEYS: ['blackjack', 'babanuki', 'mahjong', 'mimic', 'weather', 'alchemist', 'gambler', 'pirate'],
+            DECK_KEYS: ['blackjack', 'babanuki', 'mahjong', 'mimic', 'weather', 'alchemist', 'gambler', 'pirate', 'programmer'],
             R(head, body = '', extra = {}) { return Object.assign({ headline: head, cardsHtml: body }, extra); },
             fail(msg) { return NX.R(`<span style="color:#9ca3af;">${msg}</span>`, ''); },
             mini(c, tag = '', kind = 'draw') { return renderVisualMiniCardHtml(c, kind, tag); },
@@ -14192,7 +14416,15 @@
                 gbDouble: sp('gbDouble', '倍賭け', '💰', { cost: 3, desc: '💰【倍賭け】次に🎲大当たりを得るとき、2倍になる（使うと捨て札へ）。' }),
                 treasureMap: sp('treasureMap', '宝の地図', '🗺️', { allowMultiple: true, indestructible: true, desc: '🗺️【宝の地図】海賊デッキで集めた地図の数。' }),
                 prCompass: sp('prCompass', '羅針盤', '🧭', { cost: 3, durationPlays: 3, desc: '🧭【羅針盤】特殊札にある間、宝探しでめくる枚数+2。自分がカードを3回プレイすると捨て札へ。' }),
-                prCaptain: sp('prCaptain', '船長の号令', '🏴‍☠️', { cost: 4, durationPlays: 3, desc: '🏴‍☠️【船長の号令】特殊札にある間、地図の切れ端・宝探しで🗺️がさらに+1。自分がカードを3回プレイすると捨て札へ。' })
+                prCaptain: sp('prCaptain', '船長の号令', '🏴‍☠️', { cost: 4, durationPlays: 3, desc: '🏴‍☠️【船長の号令】特殊札にある間、地図の切れ端・宝探しで🗺️がさらに+1。自分がカードを3回プレイすると捨て札へ。' }),
+                // プログラマー：実行した回数と、メソッド（実行カードで呼び出す）
+                progRun: sp('progRun', '実行', '💻', { allowMultiple: true, indestructible: true, desc: '💻【実行】プログラマーデッキでメソッドを実行した回数。' }),
+                mCharge: sp('mCharge', 'charge(x)', '🔋', { method: true, desc: '🔋【メソッド charge(x)】コスト0。実行すると、自分の残りコスト+x×2（このターンだけ最大コストを超えてもよい）。1ターンに2回まで（ループは2回分）。' }),
+                mThrottle: sp('mThrottle', 'throttle(x)', '📉', { method: true, desc: '📉【メソッド throttle(x)】コスト1。実行すると、相手全員の残りコスト−x（🛡️保護中の人には効かない）。' }),
+                mShuffle: sp('mShuffle', 'shuffle(x)', '🔀', { method: true, desc: '🔀【メソッド shuffle(x)】コスト2。実行すると、相手を1人選び、その手札をランダムにx枚捨てさせ、同じ枚数を引かせる（手札破壊から保護中の人には効かない）。' }),
+                mFetch: sp('mFetch', 'fetch(x)', '🔍', { method: true, desc: '🔍【メソッド fetch(x)】コスト1。実行すると、山札の上x+1枚を見て、1枚を手札に加える（手札が5枚なら山札の一番上に置く）。残りは山札の一番下へ。' }),
+                mRewrite: sp('mRewrite', 'rewrite(x)', '♻️', { method: true, desc: '♻️【メソッド rewrite(x)】コスト1。実行すると、捨て札の上x+1枚から1枚を選んで手札に戻し、代わりに手札を1枚捨てる（手札の枚数は変わらない）。' }),
+                mInc: sp('mInc', 'increment(x)', '➕', { method: true, desc: '➕【メソッド increment(x)】コスト2。実行すると、手札を1枚選び、その数字を+xする（Kの次はA）。' })
             });
         })();
 
@@ -14209,7 +14441,7 @@
             T('bjBlackjack', 'ブラックジャック', 'support', 'このカード（A）と手札の10点札（10・J・Q・K）でブラックジャック！ 🎖️勝ち+2。手札に10点札がなければ不発。');
             T('bjStand', 'スタンド勝負', 'support', '手札の2〜3枚で作れる「21以下で一番大きい合計」（自動。A＝1か11、J・Q・K＝10）と、ディーラー（自分の山札の上2枚）で勝負。ディーラーが22以上か、自分の方が大きければ🎖️+1（ちょうど21なら+2）。めくった山札は捨て札へ。');
             T('bjDouble', 'ダブルダウン', 'special', '特殊札へ。次にスタンド勝負かブラックジャックでもらえる🎖️が2倍になる。', SPC('bjDouble', 'bjDouble'));
-            T('bjCount', 'カードカウンティング', 'support', '山札の上3枚を見て、1枚を選んで手札に加える。残りは山札の一番下へ。');
+            T('bjCount', '先読み', 'support', '山札の上3枚を見て、1枚を選んで手札に加える。残りは山札の一番下へ。');
             T('bjFace', 'フェイスカード', 'support', '山札から10点札（10・J・Q・K）を1枚探して手札に加える。');
             T('bjHighRoller', 'ハイローラー', 'special', '特殊札へ（自分がカードを3回プレイするまで）。スタンド勝負で勝つと🎖️がさらに+1。', SPC('bjHighRoller', 'bjHighRoller'));
             // ババ抜き
@@ -14267,9 +14499,241 @@
             T('prSail', '出航', 'support', '山札の上3枚をめくる（めくった札は捨て札へ）。♦が1枚以上あれば🗺️宝の地図+1。');
             T('prMapPiece', '地図の切れ端', 'support', '🗺️宝の地図+1。');
             T('prDig', '宝探し', 'support', '山札の上3枚をめくる（めくった札は捨て札へ）。同じ柄が2枚以上あれば🗺️宝の地図+1。');
-            T('prSpyglass', '望遠鏡', 'support', '山札の上3枚を見て、1枚を選んで手札に加える。残りは山札の一番下へ。');
             T('prCompass', '羅針盤', 'special', '特殊札へ（自分がカードを3回プレイするまで）。宝探しでめくる枚数+2。', SPC('prCompass', 'prCompass'));
             T('prCaptain', '船長の号令', 'special', '特殊札へ（自分がカードを3回プレイするまで）。地図の切れ端・宝探しで🗺️がさらに+1。', SPC('prCaptain', 'prCaptain'));
+            // プログラマー
+            const MLIST = '（🔋charge〈コスト0〉、📉throttle・🔍fetch・♻️rewrite〈コスト1〉、🔀shuffle・➕increment〈コスト2〉）';
+            T('pgDefine', 'メソッド定義', 'support', `まだ持っていないメソッドを1つ選んで、特殊札に追加する${MLIST}。全部持っていれば不発。`);
+            T('pgImport', 'ライブラリ読み込み', 'support', 'まだ持っていないメソッドを、ランダムに2つ特殊札に追加する。全部持っていれば不発。');
+            T('pgRun1', '実行（x＝1）', 'support', '特殊札のメソッドを1つ選び、x＝1で実行する。コストはこのカード＋メソッドのコスト。💻実行+1。メソッドがなければ不発。');
+            T('pgRun2', '実行（x＝2）', 'support', '特殊札のメソッドを1つ選び、x＝2で実行する。コストはこのカード＋メソッドのコスト。💻実行+1。メソッドがなければ不発。');
+            T('pgRun3', '実行（x＝3）', 'support', '特殊札のメソッドを1つ選び、x＝3で実行する。コストはこのカード＋メソッドのコスト。💻実行+1。メソッドがなければ不発。');
+            T('pgLoop', 'ループ', 'support', '特殊札のメソッドを1つ選び、x＝1で2回実行する。コストはこのカード＋メソッドのコスト（1回分）。💻実行+2。メソッドがなければ不発。');
+        })();
+        /* ---------- プログラマー：メソッドの実行 ---------- */
+        (function () {
+            const H = SKILL_HANDLERS;
+            const METHODS = ['mInc', 'mFetch', 'mRewrite', 'mThrottle', 'mCharge', 'mShuffle'];
+            // メソッドのコスト（実行カードのコストと合わせて払う）
+            const MCOST = { mCharge: 0, mThrottle: 1, mFetch: 1, mRewrite: 1, mShuffle: 2, mInc: 2 };
+            const CHARGE_LIMIT = 2; // charge は1ターンに2回まで
+            const turnKey = (g) => `${g.turn}:${g.pIdx}`;
+            const chargeLeft = (g, a) => a.pgChargeKey === turnKey(g) ? Math.max(0, CHARGE_LIMIT - (a.pgChargeUsed || 0)) : CHARGE_LIMIT;
+            const useCharge = (g, a) => { if (a.pgChargeKey !== turnKey(g)) { a.pgChargeKey = turnKey(g); a.pgChargeUsed = 0; } a.pgChargeUsed++; };
+            const RUN_TYPES = ['pgRun1', 'pgRun2', 'pgRun3', 'pgLoop'];
+            const owned = (a) => METHODS.filter(id => a.hasSpecialCard(id));
+            const notOwned = (a) => METHODS.filter(id => !a.hasSpecialCard(id));
+            // 今使えるメソッド（charge は今ターンの残り回数が足りるときだけ）
+            const usable = (g, a, times) => owned(a).filter(id => id !== 'mCharge' || chargeLeft(g, a) >= times);
+            const cheapest = (g, a, times) => { const l = usable(g, a, times); return l.length ? Math.min(...l.map(id => MCOST[id])) : 0; };
+            const def = (id) => SPECIAL_CARD_DEFS[id];
+            const mName = (id, x) => `${def(id).icon} ${def(id).name.replace('x', x)}`;
+            const mText = (id, x) => ({
+                mCharge: `残りコスト+${x === 'x' ? 'x×2' : x * 2}（最大コストを超えてもOK・1ターン2回まで）`,
+                mThrottle: `相手全員の残りコスト−${x}`,
+                mShuffle: `相手1人の手札${x}枚をランダムに入れ替える`,
+                mFetch: `山札の上${x === 'x' ? 'x+1' : x + 1}枚から1枚を選んで手札に`,
+                mRewrite: `捨て札の上${x === 'x' ? 'x+1' : x + 1}枚から1枚を選び、手札1枚と入れ替える`,
+                mInc: `手札1枚の数字を+${x}`
+            })[id];
+            const costTag = (id) => `コスト${MCOST[id]}`;
+            const loseCost = (game, opp, n) => { const lost = Math.min(n, Math.max(0, opp.cost)); opp.cost -= lost; game.triggerCostDefenseIfNeeded(opp, lost); return lost; };
+            const incRank = (r, x) => NX.rankOf(NX.num(r) + x);
+            const tile = (txt) => `<div style="font-size:1.05rem; font-weight:900; color:#5eead4;">${txt}</div>`;
+            const withRank = (hand, i, r) => hand.map((d, j) => j === i ? { ...d, r, v: VALUES[r] } : d);
+            /* CPU：どのメソッドが一番役に立つか */
+            const cpuScore = (g, a, id, x) => {
+                const base = NX.prog(a, a.hand);
+                let v = 0;
+                switch (id) {
+                    case 'mInc': { let best = 0; a.hand.forEach((c, i) => { best = Math.max(best, NX.prog(a, withRank(a.hand, i, incRank(c.r, x))) - base); }); v = best * 1.2 + 0.05; break; }
+                    case 'mFetch': v = 0.3 + 0.07 * x; break;
+                    case 'mRewrite': v = a.discardPile.length ? 0.25 + 0.06 * x : 0; break;
+                    case 'mCharge': v = (a.cost <= 2 ? 0.34 : 0.14) + 0.05 * x; break;
+                    case 'mShuffle': v = 0.16 + 0.04 * x; break;
+                    case 'mThrottle': v = 0.14 + 0.05 * x; break;
+                }
+                return v - 0.03 * MCOST[id];
+            };
+            /* メソッドを1回動かす。手札などを選ぶメソッドは、人なら選ぶ画面を出す（then に続きを渡す） */
+            const runOnce = (g, a, id, x, then) => {
+                switch (id) {
+                    case 'mCharge': {
+                        useCharge(g, a);
+                        a.cost += x * 2;
+                        if (a.cost > a.maxCost) a.maxCost = a.cost; // このターンだけ上限を超えられる
+                        g.addLog(`🔋 ${a.name} の charge(${x})：残りコスト +${x * 2}`);
+                        return then(tile(`🔋 残りコスト +${x * 2}（${a.cost}）`));
+                    }
+                    case 'mThrottle': {
+                        const hit = [];
+                        g.players.forEach(o => { if (o === a) return; if (o.isProtectedByShield()) { hit.push(`🛡️${o.name}`); return; } const l = loseCost(g, o, x); hit.push(`${o.name} −${l}`); });
+                        g.addLog(`📉 ${a.name} の throttle(${x})：${hit.join('、')}`);
+                        return then(tile(`📉 ${hit.join('　')}`));
+                    }
+                    case 'mShuffle': {
+                        // 相手を1人選ぶ。捨てた枚数だけ引かせるので、手札の枚数は変わらない
+                        const opps = g.players.filter(o => o !== a);
+                        if (!opps.length) return then(tile('🔀 相手がいなかった'));
+                        return NX.choose(g, a, {
+                            title: `🔀 shuffle(${x})：手札を入れ替えさせる相手を選んでください`,
+                            options: opps.map(o => ({ html: NX.optBtn(`${o.isProtectedFromHandDestroy() ? '🛡️ ' : ''}${o.name}`, o.isProtectedFromHandDestroy() ? '保護中のため効かない' : `手札${x}枚をランダムに入れ替える`) })),
+                            cpu: () => { const ok = opps.map((o, i) => i).filter(i => !opps[i].isProtectedFromHandDestroy()); return ok.length ? ok[Math.floor(rnd() * ok.length)] : 0; },
+                            pick: (g2, a2, i) => {
+                                const o = opps[Math.max(0, i)];
+                                if (o.isProtectedFromHandDestroy()) { g2.addLog(`🔀 ${a2.name} の shuffle(${x})：${o.name} は保護中`); return then(tile(`🔀 🛡️${o.name} は保護中で効かなかった`)); }
+                                let n = 0;
+                                for (let k = 0; k < x && o.hand.length; k++) { const c = o.hand.splice(Math.floor(rnd() * o.hand.length), 1)[0]; o.discard(c); n++; }
+                                NX.takeTop(g2, o, n).forEach(c => o.hand.push(c));
+                                o.syncHandSuitStats();
+                                g2.addLog(`🔀 ${a2.name} の shuffle(${x})：${o.name} の手札${n}枚を入れ替えた`);
+                                return then(tile(`🔀 ${o.name} の手札${n}枚を入れ替えた`));
+                            }
+                        });
+                    }
+                    case 'mFetch': {
+                        const top = NX.takeTop(g, a, x + 1);
+                        if (!top.length) return then(tile('🔍 山札がなかった'));
+                        const full = a.hand.length >= HAND_LIMIT;
+                        return NX.choose(g, a, {
+                            title: full ? `🔍 fetch(${x})：手札が${HAND_LIMIT}枚なので、山札の一番上に置くカードを選んでください` : `🔍 fetch(${x})：手札に加えるカードを選んでください`,
+                            options: top.map(c => ({ html: NX.optCard(c, full ? '⬆️ 山札の上へ' : '➕ 加える') })),
+                            cpu: () => { let b = 0, bs = -1; top.forEach((c, i) => { const v = NX.prog(a, [...a.hand, c]); if (v > bs) { bs = v; b = i; } }); return b; },
+                            pick: (g2, a2, i) => {
+                                const got = top[Math.max(0, i)];
+                                top.filter(c => c !== got).forEach(c => a2.deck.unshift(c));
+                                const toHand = a2.hand.length < HAND_LIMIT;
+                                if (toHand) a2.hand.push(got); else a2.deck.push(got);
+                                a2.syncHandSuitStats();
+                                g2.addLog(`🔍 ${a2.name} の fetch(${x})：1枚を${toHand ? '手札に加えた' : '山札の一番上に置いた'}`);
+                                return then(NX.isMe(g2, a2) ? NX.mini(got, toHand ? '🔍 手札へ' : '⬆️ 山札の上へ') : tile(toHand ? '🔍 1枚を手札に加えた' : '🔍 1枚を山札の上に置いた'));
+                            }
+                        });
+                    }
+                    case 'mRewrite': {
+                        const pile = a.discardPile.slice(-(x + 1)).reverse();
+                        if (!pile.length || !a.hand.length) return then(tile('♻️ 捨て札がなかった'));
+                        return NX.choose(g, a, {
+                            title: `♻️ rewrite(${x})：捨て札から手札に戻すカードを選んでください`,
+                            options: pile.map(c => ({ html: NX.optCard(c, '♻️ 戻す') })),
+                            cpu: () => { let b = 0, bs = -1; pile.forEach((c, i) => { const v = NX.prog(a, [...a.hand, c]); if (v > bs) { bs = v; b = i; } }); return b; },
+                            pick: (g2, a2, i) => {
+                                const back = pile[Math.max(0, i)];
+                                return NX.choose(g2, a2, {
+                                    title: `♻️ rewrite(${x})：代わりに捨てる手札を選んでください`,
+                                    options: a2.hand.map(c => ({ html: NX.optCard(c, '🗑️ 捨てる') })),
+                                    cpu: () => NX.worstIdx(a2),
+                                    pick: (g3, a3, j) => {
+                                        const out = a3.hand.splice(Math.max(0, j), 1)[0];
+                                        const k = a3.discardPile.lastIndexOf(back);
+                                        if (k >= 0) a3.discardPile.splice(k, 1);
+                                        a3.hand.push(back);
+                                        if (out) a3.discard(out);
+                                        a3.syncHandSuitStats();
+                                        g3.addLog(`♻️ ${a3.name} の rewrite(${x})：捨て札の ${back.s}${back.r} と手札を入れ替えた`);
+                                        return then(NX.mini(back, '♻️ 戻した') + (out ? NX.mini(out, '🗑️ 捨てた', 'destroy') : ''));
+                                    }
+                                });
+                            }
+                        });
+                    }
+                    case 'mInc': {
+                        if (!a.hand.length) return then(tile('➕ 手札がなかった'));
+                        return NX.choose(g, a, {
+                            title: `➕ increment(${x})：数字を+${x}するカードを選んでください`,
+                            options: a.hand.map(c => ({ html: NX.optFormula([c], { s: c.s, r: incRank(c.r, x) }) })),
+                            cpu: () => { let b = 0, bs = -1; a.hand.forEach((c, i) => { const v = NX.prog(a, withRank(a.hand, i, incRank(c.r, x))); if (v > bs) { bs = v; b = i; } }); return b; },
+                            pick: (g2, a2, i) => {
+                                const c = a2.hand[Math.max(0, i)];
+                                if (!c) return then(tile('➕ 変えられなかった'));
+                                const from = `${c.s}${c.r}`;
+                                c.r = incRank(c.r, x); c.v = VALUES[c.r];
+                                a2.syncHandSuitStats();
+                                g2.addLog(`➕ ${a2.name} の increment(${x})：${from} → ${c.s}${c.r}`);
+                                return then(NX.mini(c, `➕ ${from}→`));
+                            }
+                        });
+                    }
+                }
+                return then('');
+            };
+            /* 実行：メソッドを選んで times 回動かす。
+               実行カードを出すときに「カードのコスト＋一番安いメソッドのコスト」を払っているので、
+               それより高いメソッドを選んだら差額をここで払う */
+            const execute = (game, actor, skill, x, times) => {
+                const list = owned(actor);
+                if (!list.length) {
+                    game.addLog(`💻 ${actor.name} の【${skill.n}】：メソッドがないため不発`);
+                    return NX.fail(`💻 ${skill.n}：特殊札にメソッドがないため、実行できない（不発）`);
+                }
+                const low = cheapest(game, actor, times);
+                const can = usable(game, actor, times).filter(id => MCOST[id] - low <= actor.cost);
+                if (!can.length) {
+                    game.addLog(`💻 ${actor.name} の【${skill.n}】：使えるメソッドがないため不発`);
+                    return NX.fail(`💻 ${skill.n}：今使えるメソッドがないため不発（🔋charge は1ターンに${CHARGE_LIMIT}回まで）`);
+                }
+                return NX.choose(game, actor, {
+                    title: `💻 ${skill.n}：実行するメソッドを選んでください${times > 1 ? `（${times}回実行）` : ''}`,
+                    spectator: `🕒 ${actor.name} が実行するメソッドを選んでいます…`,
+                    options: can.map(id => ({ html: NX.optBtn(`${mName(id, x)}　<span style="font-size:0.8em; color:#fde047;">${costTag(id)}</span>`, mText(id, x) + (times > 1 ? `（×${times}回）` : '')) })),
+                    cpu: () => { let b = 0, bs = -1e9; can.forEach((id, i) => { const v = cpuScore(game, actor, id, x); if (v > bs) { bs = v; b = i; } }); return b; },
+                    pick: (g, a, i) => {
+                        const id = can[Math.max(0, i)];
+                        const extra = Math.max(0, MCOST[id] - low);
+                        a.cost = Math.max(0, a.cost - extra);
+                        const total = NX.addCounter(a, 'progRun', times);
+                        let html = '';
+                        const step = (k) => runOnce(g, a, id, x, (piece) => {
+                            html += piece;
+                            if (k + 1 < times) return step(k + 1);
+                            return NX.R(`<span style="color:#5eead4;">💻 ${mName(id, x)} を${times > 1 ? `${times}回` : ''}実行！（💻実行 ${total}）</span>`, html);
+                        });
+                        return step(0);
+                    }
+                });
+            };
+            Object.assign(H, {
+                pgDefine(game, actor, card, _t, skill) {
+                    const cand = notOwned(actor);
+                    if (!cand.length) return NX.fail(`📝 ${skill.n}：すべてのメソッドを持っているため不発`);
+                    return NX.choose(game, actor, {
+                        title: `📝 ${skill.n}：特殊札に追加するメソッドを選んでください`,
+                        options: cand.map(id => ({ html: NX.optBtn(`${def(id).icon} ${def(id).name}　<span style="font-size:0.8em; color:#fde047;">${costTag(id)}</span>`, mText(id, 'x')) })),
+                        cpu: () => 0,
+                        pick: (g, a, i) => {
+                            const id = cand[Math.max(0, i)];
+                            NX.addCounter(a, id, 1);
+                            g.addLog(`📝 ${a.name} がメソッド ${def(id).name} を定義した`);
+                            return NX.R(`<span style="color:#5eead4;">📝 メソッド ${def(id).icon} ${def(id).name} を定義！</span>`, tile(`🧩 メソッド ${owned(a).length}つ`));
+                        }
+                    });
+                },
+                pgImport(game, actor, card, _t, skill) {
+                    const cand = notOwned(actor);
+                    if (!cand.length) return NX.fail(`📦 ${skill.n}：すべてのメソッドを持っているため不発`);
+                    const got = [];
+                    for (let k = 0; k < 2 && cand.length; k++) got.push(cand.splice(Math.floor(rnd() * cand.length), 1)[0]);
+                    got.forEach(id => NX.addCounter(actor, id, 1));
+                    game.addLog(`📦 ${actor.name} が ${got.map(id => def(id).name).join('・')} を読み込んだ`);
+                    return NX.R(`<span style="color:#5eead4;">📦 ${got.map(id => `${def(id).icon} ${def(id).name}`).join('・')} を読み込んだ！</span>`, tile(`🧩 メソッド ${owned(actor).length}つ`));
+                },
+                pgRun1: (g, a, c, t, sk) => execute(g, a, sk, 1, 1),
+                pgRun2: (g, a, c, t, sk) => execute(g, a, sk, 2, 1),
+                pgRun3: (g, a, c, t, sk) => execute(g, a, sk, 3, 1),
+                pgLoop: (g, a, c, t, sk) => execute(g, a, sk, 1, 2)
+            });
+            /* 実行カードのコスト＝カードのコスト＋持っている一番安いメソッドのコスト */
+            const PG = PokerGame.prototype;
+            const baseEff = PG.getEffectiveCardCost;
+            PG.getEffectiveCardCost = function (player, card, skill) {
+                const c = baseEff.call(this, player, card, skill);
+                if (player && skill && RUN_TYPES.includes(skill.type)) return c + cheapest(this, player, skill.type === 'pgLoop' ? 2 : 1);
+                return c;
+            };
+            NX.pgOwned = owned;
+            NX.pgUsable = (g, a, type) => usable(g, a, type === 'pgLoop' ? 2 : 1);
+            NX.pgNotOwned = notOwned;
+            NX.pgMethodCost = MCOST;
         })();
         /* ---------- カードの効果 ---------- */
         (function () {
@@ -14285,7 +14749,7 @@
                 return out;
             };
             const counterTile = (icon, text) => `<div style="font-size:1.15rem; font-weight:900; color:#fde68a;">${icon} ${text}</div>`;
-            /* 山札の上3枚から1枚を手札に（カウンティング・蒸留・望遠鏡） */
+            /* 山札の上3枚から1枚を手札に（先読み・蒸留） */
             const pickTop3 = (game, actor, skill, emoji) => {
                 const top = NX.takeTop(game, actor, 3);
                 if (!top.length) return NX.fail(`${emoji} ${skill.n}：山札がなかった`);
@@ -14402,7 +14866,7 @@
                 },
                 bjDouble: (g, a, c, _t, sk) => placeSpecial(g, a, c, sk),
                 bjHighRoller: (g, a, c, _t, sk) => placeSpecial(g, a, c, sk),
-                bjCount: (g, a, _c, _t, sk) => pickTop3(g, a, sk, '🧮'),
+                bjCount: (g, a, _c, _t, sk) => pickTop3(g, a, sk, '🔭'),
                 bjFace(game, actor, _c, _t, skill) {
                     for (let i = actor.deck.length - 1; i >= 0; i--) {
                         if (tenPt(actor.deck[i])) {
@@ -14793,7 +15257,6 @@
                     game.addLog(`⛏️ ${actor.name} の宝探し：🗺️+${g2.n}`);
                     return NX.R(`<span style="color:#fde047;">⛏️ 同じ柄がそろった！ 🗺️宝の地図 +${g2.n}</span>`, top.map(c => NX.mini(c, suits.has(c.s) ? '✨ 発見' : 'めくった', suits.has(c.s) ? 'peek' : 'destroy')).join('') + counterTile('🗺️', `宝の地図 ${g2.total}`));
                 },
-                prSpyglass: (g, a, _c, _t, sk) => pickTop3(g, a, sk, '🔭'),
                 prCompass: (g, a, c, _t, sk) => placeSpecial(g, a, c, sk),
                 prCaptain: (g, a, c, _t, sk) => placeSpecial(g, a, c, sk)
             });
@@ -14809,6 +15272,8 @@
                 alch: (n) => cnt('⚗️', '合成', 'alchemy', n, '⚗️合成が{n}回以上'),
                 jack: (n) => cnt('🎲', '大当たり', 'jackpot', n, '🎲大当たりが{n}回以上'),
                 maps: (n) => cnt('🗺️', '宝の地図', 'treasureMap', n, '🗺️宝の地図が{n}枚以上'),
+                runs: (n) => cnt('💻', '実行', 'progRun', n, '💻メソッドの実行が{n}回以上'),
+                methods: (n) => VC.count('🧩メソッド', '🧩メソッドを{n}種類以上持っている', n, p => NX.pgOwned(p).length),
                 noBaba: () => VC.flag('🤡ババなし', '自分に🤡ババが付いていない', p => !p.hasSpecialCard('baba')),
                 riichi: () => VC.flag('🀄リーチ', '🀄リーチしている', p => p.hasSpecialCard('riichi')),
                 natural: () => ({ kind: 'hand', label: 'A＋10点札', desc: '手札に「A」と10点札（10・J・Q・K）（ブラックジャックの形）', need: 2, cur: (h) => (h.some(c => c.r === 'A') ? 1 : 0) + (h.some(c => ['10', 'J', 'Q', 'K'].includes(c.r)) ? 1 : 0) }),
@@ -14873,6 +15338,11 @@
                     { id: 'gb_jack_only', parts: [P.jack(3)], sampleCards: [] },
                     { id: 'gb_jack_twopair', parts: [P.jack(2), VC.twoPair()], sampleCards: [C('♠', '9', 'ペア'), C('♥', '9', 'ペア'), C('♦', '3', 'ペア'), C('♣', '3', 'ペア'), C('♥', '5', '自由')] }
                 ],
+                programmer: [
+                    { id: 'pg_run_pair', parts: [P.runs(7), VC.pair()], sampleCards: [C('♠', '9', 'ペア'), C('♥', '9', 'ペア'), C('♦', '2', '自由'), C('♣', 'J', '自由'), C('♥', '5', '自由')] },
+                    { id: 'pg_methods_run', parts: [P.methods(6), P.runs(5)], sampleCards: [] },
+                    { id: 'pg_run_club', parts: [P.runs(7), VC.suit('♣', 2)], sampleCards: [C('♣', '3', '♣'), C('♣', '8', '♣'), C('♠', 'Q', '自由'), C('♥', '6', '自由'), C('♦', '2', '自由')] }
+                ],
                 pirate: [
                     { id: 'pr_map_dia', parts: [P.maps(4), VC.suit('♦', 3)], sampleCards: [C('♦', '5', '♦'), C('♦', '10', '♦'), C('♦', 'Q', '♦'), C('♠', '7', '自由'), C('♣', '3', '自由')] },
                     { id: 'pr_map_spade', parts: [P.maps(4), VC.suit('♠', 2)], sampleCards: [C('♠', '3', '♠'), C('♠', 'J', '♠'), C('♥', '7', '自由'), C('♦', '5', '自由'), C('♣', 'Q', '自由')] },
@@ -14895,44 +15365,49 @@
             };
             const g = (ranks, cost, type, name) => (name ? { ranks, cost, type, name } : { ranks, cost, type });
             D('blackjack', 'ブラックジャック', 'ブラックジャックデッキ', [
-                g(['A'], 5, 'bjBlackjack'), g(['2'], 2, 'draw', 'ヒット'), g(['3'], 5, 'bjStand'), g(['4'], 3, 'bjDouble'),
-                g(['5'], 5, 'discardDraw2', '配り直し'), g(['6'], 4, 'shield'), g(['7'], 3, 'bjCount'), g(['8'], 3, 'aegisSurge', 'チップ両替'),
-                g(['9'], 4, 'drainPulse', 'ハウスエッジ'), g(['10'], 5, 'destroy', 'バースト誘発'), g(['J'], 3, 'bjFace'), g(['Q'], 5, 'bjHighRoller'), g(['K'], 3, 'boost', 'ディーラーのチップ')
+                g(['A'], 5, 'bjBlackjack'), g(['2'], 2, 'draw'), g(['3'], 5, 'bjStand'), g(['4'], 3, 'bjDouble'),
+                g(['5'], 5, 'discardDraw2'), g(['6'], 4, 'shield'), g(['7'], 3, 'bjCount'), g(['8'], 3, 'aegisSurge'),
+                g(['9'], 4, 'drainPulse'), g(['10'], 5, 'destroy'), g(['J'], 3, 'bjFace'), g(['Q'], 5, 'bjHighRoller'), g(['K'], 3, 'boost')
             ]);
             D('babanuki', 'ババ抜き', 'ババ抜きデッキ', [
                 g(['A'], 5, 'babaGive'), g(['2', '3'], 2, 'pairDiscard'), g(['4'], 3, 'babaDraw'), g(['5'], 4, 'babaPush'),
-                g(['6'], 4, 'shield'), g(['7'], 4, 'discardDraw2', 'シャッフル'), g(['8'], 2, 'babaSearch'), g(['9'], 4, 'babaEscape'),
-                g(['10'], 2, 'draw', '手札整理'), g(['J'], 4, 'babaJoker'), g(['Q'], 3, 'aegisSurge', '一息つく'), g(['K'], 4, 'babaLast')
+                g(['6'], 4, 'shield'), g(['7'], 4, 'discardDraw2'), g(['8'], 2, 'babaSearch'), g(['9'], 4, 'babaEscape'),
+                g(['10'], 2, 'draw'), g(['J'], 4, 'babaJoker'), g(['Q'], 3, 'aegisSurge'), g(['K'], 4, 'babaLast')
             ]);
             D('mahjong', '麻雀', '麻雀デッキ', [
-                g(['A'], 2, 'mjRiichi'), g(['2'], 2, 'draw', 'ツモ切り'), g(['3'], 4, 'discardDraw2', '手替わり'), g(['4'], 3, 'mjPon'),
-                g(['5'], 3, 'mjChi'), g(['6'], 3, 'mjKan'), g(['7'], 4, 'swap', '配牌し直し'), g(['8'], 6, 'mjRon'),
-                g(['9'], 4, 'mjRyukyoku'), g(['10'], 4, 'drainPulse', '点棒払い'), g(['J'], 4, 'shield'), g(['Q'], 5, 'mjYukou'), g(['K'], 3, 'aegisSurge', '親番')
+                g(['A'], 2, 'mjRiichi'), g(['2'], 2, 'draw'), g(['3'], 4, 'discardDraw2'), g(['4'], 3, 'mjPon'),
+                g(['5'], 3, 'mjChi'), g(['6'], 3, 'mjKan'), g(['7'], 4, 'swap'), g(['8'], 6, 'mjRon'),
+                g(['9'], 4, 'mjRyukyoku'), g(['10'], 4, 'drainPulse'), g(['J'], 4, 'shield'), g(['Q'], 5, 'mjYukou'), g(['K'], 3, 'aegisSurge')
             ]);
             D('mimic', 'ものまね師', 'ものまね師デッキ', [
-                g(['A', '2'], 4, 'mimicCopy'), g(['3'], 3, 'mimicEncore'), g(['4'], 4, 'mimicDisguise'), g(['5'], 2, 'draw', '楽屋入り'),
-                g(['6'], 4, 'mimicSpoil'), g(['7'], 4, 'shield'), g(['8'], 4, 'discardDraw2', '早替わり'), g(['9'], 3, 'aegisSurge', '拍手喝采'),
-                g(['10'], 4, 'mimicJuhachi'), g(['J'], 3, 'mimicShichi'), g(['Q'], 4, 'siphonCost', '声帯模写'), g(['K'], 3, 'boost', '大喝采')
+                g(['A', '2'], 4, 'mimicCopy'), g(['3'], 3, 'mimicEncore'), g(['4'], 4, 'mimicDisguise'), g(['5'], 2, 'draw'),
+                g(['6'], 4, 'mimicSpoil'), g(['7'], 4, 'shield'), g(['8'], 4, 'discardDraw2'), g(['9'], 3, 'aegisSurge'),
+                g(['10'], 4, 'mimicJuhachi'), g(['J'], 3, 'mimicShichi'), g(['Q'], 4, 'siphonCost'), g(['K'], 3, 'boost')
             ]);
             D('weather', '天気予報士', '天気予報士デッキ', [
                 g(['A', '2'], 2, 'wxForecast'), g(['3'], 2, 'wxBarometer'), g(['4'], 4, 'wxMonsoon'), g(['5'], 2, 'wxRain'),
                 g(['6'], 2, 'wxSun'), g(['7'], 5, 'wxBlizzard'), g(['8'], 5, 'wxThunder'), g(['9'], 3, 'wxUmbrella'),
-                g(['10'], 2, 'draw', '晴れ間'), g(['J'], 4, 'discardDraw2', '恵みの雨'), g(['Q'], 4, 'wxRainbow'), g(['K'], 3, 'aegisSurge', '小春日和')
+                g(['10'], 2, 'draw'), g(['J'], 4, 'discardDraw2'), g(['Q'], 4, 'wxRainbow'), g(['K'], 3, 'aegisSurge')
             ]);
             D('alchemist', '錬金術師', '錬金術師デッキ', [
-                g(['A'], 5, 'alcStone'), g(['2', '3'], 3, 'alcFuse'), g(['4'], 2, 'draw', '分解'), g(['5'], 3, 'alcCatalyst'),
-                g(['6'], 3, 'alcDistill'), g(['7'], 4, 'alcDye'), g(['8'], 4, 'discardDraw2', '再精製'), g(['9'], 4, 'drainPulse', '腐食'),
-                g(['10'], 5, 'destroy', '爆発'), g(['J'], 3, 'aegisSurge', '金の生成'), g(['Q'], 3, 'boost', 'エリクサー'), g(['K'], 4, 'alcCircle')
+                g(['A'], 5, 'alcStone'), g(['2', '3'], 3, 'alcFuse'), g(['4'], 2, 'draw'), g(['5'], 3, 'alcCatalyst'),
+                g(['6'], 3, 'alcDistill'), g(['7'], 4, 'alcDye'), g(['8'], 4, 'discardDraw2'), g(['9'], 4, 'drainPulse'),
+                g(['10'], 5, 'destroy'), g(['J'], 3, 'aegisSurge'), g(['Q'], 3, 'boost'), g(['K'], 4, 'alcCircle')
             ]);
             D('gambler', 'ギャンブラー', 'ギャンブラーデッキ', [
                 g(['A'], 4, 'gbGoddess'), g(['2'], 3, 'gbAllOrNothing'), g(['3'], 2, 'gbChohan'), g(['4'], 3, 'gbChinchiro'),
                 g(['5'], 4, 'gbLoaded'), g(['6'], 3, 'gbDouble'), g(['7'], 3, 'gbLucky7'), g(['8'], 4, 'gbDebt'),
-                g(['9'], 4, 'gbRoulette'), g(['10'], 4, 'shield'), g(['J'], 4, 'discardDraw2', '仕切り直し'), g(['Q'], 5, 'gbAllIn'), g(['K'], 3, 'aegisSurge', '胴元の取り分')
+                g(['9'], 4, 'gbRoulette'), g(['10'], 4, 'shield'), g(['J'], 4, 'discardDraw2'), g(['Q'], 5, 'gbAllIn'), g(['K'], 3, 'aegisSurge')
             ]);
             D('pirate', '海賊', '海賊デッキ', [
                 g(['A'], 4, 'prCaptain'), g(['2'], 5, 'prMapPiece'), g(['3'], 3, 'prDig'), g(['4'], 2, 'prSail'),
-                g(['5'], 3, 'prSpyglass'), g(['6'], 3, 'prCompass'), g(['7'], 4, 'shield'), g(['8'], 4, 'discardDraw2', '積み荷整理'),
-                g(['9'], 2, 'draw', 'オウム'), g(['10'], 4, 'drainPulse', '略奪'), g(['J'], 5, 'destroy', '大砲'), g(['Q'], 3, 'aegisSurge', '追い風'), g(['K'], 3, 'boost', 'ラム酒')
+                g(['5'], 3, 'bjCount'), g(['6'], 3, 'prCompass'), g(['7'], 4, 'shield'), g(['8'], 4, 'discardDraw2'),
+                g(['9'], 2, 'draw'), g(['10'], 4, 'drainPulse'), g(['J'], 5, 'destroy'), g(['Q'], 3, 'aegisSurge'), g(['K'], 3, 'boost')
+            ]);
+            D('programmer', 'プログラマー', 'プログラマーデッキ', [
+                g(['A'], 5, 'pgRun3'), g(['2', '3'], 2, 'pgDefine'), g(['4'], 4, 'pgImport'), g(['5', '6'], 1, 'pgRun1'),
+                g(['7'], 3, 'pgRun2'), g(['8'], 4, 'pgLoop'), g(['9'], 4, 'discardDraw2'), g(['10'], 2, 'draw'),
+                g(['J'], 4, 'shield'), g(['Q'], 3, 'aegisSurge'), g(['K'], 4, 'drainPulse')
             ]);
             if (typeof DECK_LABELS !== 'undefined') NX.DECK_KEYS.forEach(k => { DECK_LABELS[k] = DECKS[k].name; });
         })();
@@ -14951,6 +15426,15 @@
                 try { res = cfg.pick(this, actor, i) || {}; }
                 catch (e) { console.error(e); res = NX.fail('（効果の処理に失敗しました）'); }
                 sound.playSe('select');
+                // 続けて別の選択が必要（例：実行するメソッドを選んだあと、手札の札を選ぶ）
+                if (res.requireChoice && this.pendingOption) {
+                    const spectating = !this.isActorMe(this.pIdx);
+                    document.getElementById('action-result-text').innerHTML = spectating
+                        ? `<div class="visual-effect-headline">${res.spectatorText || `🕒 ${actor.name} が選んでいます…`}</div>`
+                        : `<div class="visual-effect-headline">${res.headline || ''}</div><div class="visual-cards-strip">${res.cardsHtml || ''}</div>`;
+                    this.render();
+                    return;
+                }
                 const refilled = actor.refillToLimit((m) => this.addLog(m));
                 actor.syncHandSuitStats();
                 actor.evaluateQuests();
@@ -15031,6 +15515,8 @@
                     case 'wxForecast': return cpu.hasSpecialCard('wxForecast') || game.turn >= game.maxTurns;
                     case 'alcFuse': return rest.length < 2;
                     case 'mimicShichi': return !game.lastPlayedCard;
+                    case 'pgRun1': case 'pgRun2': case 'pgRun3': case 'pgLoop': return !NX.pgUsable(game, cpu, t).length;
+                    case 'pgDefine': case 'pgImport': return !NX.pgNotOwned(cpu).length;
                     default: return false;
                 }
             };
@@ -15081,32 +15567,38 @@
            ===================================================================== */
         const UNLOCK_ENABLED = true;
         const STARTER_DECKS = ['standard', 'elf', 'diamond', 'pirate', 'babanuki', 'daifugo'];
+        /* デッキの解放ミッション：上から順番に1つずつ挑戦する（同時に進むのは1つだけ）。
+           base: true のものは「挑戦を始めてから」の回数で数える（前に遊んだ分では達成しない） */
+        const starterPlayed = s => STARTER_DECKS.filter(k => (s.deckPlayed[k] || 0) > 0).length;
+        const unlockedWins = s => Object.keys(s.deckWins).filter(k => !STARTER_DECKS.includes(k)).reduce((a, k) => a + (s.deckWins[k] || 0), 0);
         const DECK_MISSIONS = [
-            { deck: 'merchant', text: '初めて勝利する', need: 1, cur: s => s.wins },
-            { deck: 'gambler', text: '対戦を合計3回遊ぶ', need: 3, cur: s => s.games },
-            { deck: 'magic', text: '残りコストを0にする（累計）', need: 5, cur: s => s.zeroCost },
-            { deck: 'undead', text: '1回の対戦で、捨て札（墓地）を15枚以上ためる', need: 15, cur: s => s.maxGrave },
-            { deck: 'detective', text: 'クエストを累計3個達成する', need: 3, cur: s => s.quests },
-            { deck: 'blackjack', text: '合計2回勝利する', need: 2, cur: s => s.wins },
-            { deck: 'weather', text: '3種類の違うデッキで対戦する', need: 3, cur: s => Object.keys(s.deckPlayed).length },
-            { deck: 'indian', text: '大富豪デッキで勝利する', need: 1, cur: s => s.deckWins.daifugo || 0 },
-            { deck: 'summoner', text: 'スペシャルのカードを累計15回プレイする', need: 15, cur: s => s.specials },
-            { deck: 'onmyoji', text: '特殊勝利を累計3回達成する', need: 3, cur: s => s.specialWins },
-            { deck: 'alchemist', text: 'クエストを累計10個達成する', need: 10, cur: s => s.quests },
-            { deck: 'mahjong', text: '5種類の違うデッキで勝利する', need: 5, cur: s => Object.keys(s.deckWins).length },
-            { deck: 'mimic', text: '8種類の違うデッキで対戦する', need: 8, cur: s => Object.keys(s.deckPlayed).length }
+            { deck: 'merchant', text: 'スタンダードデッキで3回対戦する', need: 3, base: true, cur: s => s.deckPlayed.standard || 0 },
+            { deck: 'gambler', text: '初期デッキのうち3種類で対戦する', need: 3, cur: starterPlayed },
+            { deck: 'magic', text: '3回勝利する', need: 3, base: true, cur: s => s.wins },
+            { deck: 'blackjack', text: '特殊勝利を1回達成する', need: 1, base: true, cur: s => s.specialWins },
+            { deck: 'undead', text: '1回の対戦で、捨て札（墓地）を15枚以上ためる', need: 15, cur: s => s.lastGrave || 0 },
+            { deck: 'detective', text: 'クエストを5個達成する', need: 5, base: true, cur: s => s.quests },
+            { deck: 'weather', text: '初期デッキ6種類すべてで対戦する', need: STARTER_DECKS.length, cur: starterPlayed },
+            { deck: 'indian', text: '大富豪デッキで勝利する', need: 1, base: true, cur: s => s.deckWins.daifugo || 0 },
+            { deck: 'programmer', text: '初期デッキ以外のデッキで3回勝利する', need: 3, base: true, cur: unlockedWins },
+            { deck: 'summoner', text: 'スペシャルのカードを20回プレイする', need: 20, base: true, cur: s => s.specials },
+            { deck: 'onmyoji', text: '特殊勝利を3回達成する', need: 3, base: true, cur: s => s.specialWins },
+            { deck: 'alchemist', text: 'クエストを10個達成する', need: 10, base: true, cur: s => s.quests },
+            { deck: 'mahjong', text: '6種類の違うデッキで勝利する', need: 6, cur: s => Object.keys(s.deckWins).length },
+            { deck: 'mimic', text: '10種類の違うデッキで対戦する', need: 10, cur: s => Object.keys(s.deckPlayed).length }
         ];
         /* ステージ（テーブル）の解放。グリーンフェルトは最初から使える */
         const STAGE_NAMES = { felt: 'グリーンフェルト', casino: 'カジノレッド', night: 'ミッドナイト', wood: 'ウッドテーブル', check: 'チェック', starry: '星空', ocean: '海', wafu: '和風' };
         const STAGE_KEYS = Object.keys(STAGE_NAMES);
+        /* ステージも上から順番に1つずつ（chain: false のものは順番に関係なく挑戦できる） */
         const STAGE_MISSIONS = [
-            { stage: 'casino', icon: '🎰', color: '#b91c1c', text: '対戦を合計5回遊ぶ', need: 5, cur: s => s.games },
-            { stage: 'wood', icon: '🪵', color: '#92400e', text: '合計3回勝利する', need: 3, cur: s => s.wins },
-            { stage: 'night', icon: '🌙', color: '#1e3a8a', text: '特殊勝利を達成する', need: 1, cur: s => s.specialWins },
-            { stage: 'check', icon: '🏁', color: '#15803d', text: 'クエストを累計5個達成する', need: 5, cur: s => s.quests },
-            { stage: 'starry', icon: '🌠', color: '#312e81', text: 'オンライン対戦を合計3回遊ぶ', need: 3, cur: s => s.online || 0 },
-            { stage: 'ocean', icon: '🌊', color: '#0369a1', text: '海賊デッキで勝利する', need: 1, cur: s => s.deckWins.pirate || 0 },
-            { stage: 'wafu', icon: '🌸', color: '#9d174d', text: '陰陽師デッキで勝利する', need: 1, cur: s => s.deckWins.onmyoji || 0 }
+            { stage: 'casino', icon: '🎰', color: '#b91c1c', text: '対戦を5回遊ぶ', need: 5, base: true, cur: s => s.games },
+            { stage: 'wood', icon: '🪵', color: '#92400e', text: '5回勝利する', need: 5, base: true, cur: s => s.wins },
+            { stage: 'night', icon: '🌙', color: '#1e3a8a', text: '特殊勝利を2回達成する', need: 2, base: true, cur: s => s.specialWins },
+            { stage: 'check', icon: '🏁', color: '#15803d', text: 'クエストを8個達成する', need: 8, base: true, cur: s => s.quests },
+            { stage: 'ocean', icon: '🌊', color: '#0369a1', text: '海賊デッキで3回勝利する', need: 3, base: true, cur: s => s.deckWins.pirate || 0 },
+            { stage: 'wafu', icon: '🌸', color: '#9d174d', text: '陰陽師デッキで勝利する', need: 1, base: true, cur: s => s.deckWins.onmyoji || 0 },
+            { stage: 'starry', icon: '🌠', color: '#312e81', text: 'オンライン対戦を3回遊ぶ', need: 3, chain: false, cur: s => s.online || 0 }
         ];
         /* ===== スタンプ（定型メッセージ） =====
            いまは絵文字＋文字の仮のスタンプ。STAMP_IMAGES に「ID: 画像」を登録すると、その画像に置き換わる。
@@ -15115,12 +15607,13 @@
             { id: 'hello', emoji: '👋', text: 'よろしく！' },
             { id: 'thanks', emoji: '🙏', text: 'ありがとう！' },
             { id: 'nice', emoji: '👏', text: 'ナイス！' },
-            { id: 'oops', emoji: '😱', text: 'しまった！' },
-            { id: 'ouch', emoji: '😭', text: 'やられた〜' },
-            { id: 'think', emoji: '🤔', text: 'うーん…' },
-            { id: 'again', emoji: '🔥', text: 'もう一戦！' },
+            // 対戦した回数で使えるようになるスタンプ
+            { id: 'think', emoji: '🤔', text: 'うーん…', games: 5 },
+            { id: 'oops', emoji: '😱', text: 'しまった！', games: 10 },
+            { id: 'ouch', emoji: '😭', text: 'やられた〜', games: 15 },
+            { id: 'again', emoji: '🔥', text: 'もう一戦！', games: 20 },
             { id: 'gg', emoji: '🤝', text: 'おつかれさま！' },
-            // デッキのスタンプ：そのデッキで1回勝つと使えるようになる
+            // デッキのスタンプ：そのデッキで3回勝つと使えるようになる
             { id: 'd_elf', emoji: '🌲', text: '森の恵みを', deck: 'elf' },
             { id: 'd_pirate', emoji: '🏴‍☠️', text: 'お宝いただき！', deck: 'pirate' },
             { id: 'd_gambler', emoji: '🎲', text: '全部賭けた！', deck: 'gambler' },
@@ -15128,21 +15621,52 @@
             { id: 'd_detective', emoji: '🔍', text: '真相は見えた', deck: 'detective' },
             { id: 'd_merchant', emoji: '🪙', text: 'まいどあり！', deck: 'merchant' },
             { id: 'd_mahjong', emoji: '🀄', text: 'ロン！', deck: 'mahjong' },
-            { id: 'd_blackjack', emoji: '🃏', text: '21だ！', deck: 'blackjack' }
+            { id: 'd_blackjack', emoji: '🃏', text: '21だ！', deck: 'blackjack' },
+            { id: 'd_programmer', emoji: '💻', text: '仕様です', deck: 'programmer' }
         ];
+        const STAMP_DECK_WINS = 3;
         const STAMP_IMAGES = {
             // hello: 'stamps/hello.png',
         };
         const UNLOCK = {
             KEY: 'tactical_poker_progress',
             _st: null,
-            fresh() { return { games: 0, wins: 0, specialWins: 0, quests: 0, zeroCost: 0, specials: 0, maxGrave: 0, deckPlayed: {}, deckWins: {}, unlocked: [], stages: [], all: false }; },
+            fresh() { return { games: 0, wins: 0, specialWins: 0, quests: 0, zeroCost: 0, specials: 0, maxGrave: 0, lastGrave: 0, deckPlayed: {}, deckWins: {}, unlocked: [], stages: [], stampsGot: [], mbase: {}, all: false }; },
             load() {
                 if (this._st) return this._st;
                 let d = {};
                 try { d = JSON.parse(localStorage.getItem(this.KEY) || '{}') || {}; } catch (e) { d = {}; }
+                const oldSave = Object.keys(d).length > 0 && !Array.isArray(d.stampsGot);
                 this._st = Object.assign(this.fresh(), d);
-                return this._st;
+                const st = this._st;
+                if (!st.mbase || typeof st.mbase !== 'object') st.mbase = {};
+                if (!Array.isArray(st.stampsGot)) st.stampsGot = [];
+                // 前の決まり（デッキで1回勝つ）で使えていたスタンプは、そのまま使えるようにする
+                if (oldSave) STAMPS.forEach(x => { if (!x.deck || (st.deckWins[x.deck] || 0) >= 1) st.stampsGot.push(x.id); });
+                this.ensureBase(st);
+                return st;
+            },
+            /* ===== 順番に挑戦するミッション ===== */
+            mKey(m) { return m.deck ? `d:${m.deck}` : `s:${m.stage}`; },
+            mDone(m, st) { return m.deck ? (st.all || st.unlocked.includes(m.deck)) : (st.all || (st.stages || []).includes(m.stage)); },
+            /* いま挑戦できるミッション（デッキは1つ、ステージは順番の1つ＋順番に関係ないもの） */
+            activeDeckMission(st) { return DECK_MISSIONS.find(m => !this.mDone(m, st)) || null; },
+            activeStageMissions(st) {
+                const chained = STAGE_MISSIONS.filter(m => m.chain !== false);
+                const first = chained.find(m => !this.mDone(m, st));
+                return STAGE_MISSIONS.filter(m => !this.mDone(m, st) && (m === first || m.chain === false));
+            },
+            isActive(m, st) { return m.deck ? this.activeDeckMission(st) === m : this.activeStageMissions(st).includes(m); },
+            /* 挑戦を始めた時点の数を覚えておく */
+            ensureBase(st) {
+                const list = [this.activeDeckMission(st), ...this.activeStageMissions(st)].filter(Boolean);
+                list.forEach(m => { const k = this.mKey(m); if (m.base && typeof st.mbase[k] !== 'number') st.mbase[k] = m.cur(st); });
+            },
+            prog(m, st) {
+                const v = m.cur(st);
+                if (!m.base) return v;
+                const b = st.mbase[this.mKey(m)];
+                return Math.max(0, v - (typeof b === 'number' ? b : v));
             },
             save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.load())); } catch (e) {} },
             isUnlocked(k) {
@@ -15190,27 +15714,33 @@
                 st.zeroCost += me.questStats.zeroCostHits || 0;
                 st.specials += me.questStats.specialUsed || 0;
                 st.maxGrave = Math.max(st.maxGrave, me.questStats.maxDiscardPile || 0);
+                st.lastGrave = me.questStats.maxDiscardPile || 0;
+                // 1回の対戦で解放されるのは、デッキ・ステージそれぞれ1つまで（次のミッションは次の対戦から）
                 const out = [];
-                DECK_MISSIONS.forEach(m => {
-                    if (!st.unlocked.includes(m.deck) && m.cur(st) >= m.need) { st.unlocked.push(m.deck); out.push(m.deck); }
-                });
+                const dm = this.activeDeckMission(st);
+                if (dm && this.prog(dm, st) >= dm.need) { st.unlocked.push(dm.deck); out.push(dm.deck); }
                 st.stages = st.stages || [];
                 this.newStages = [];
-                STAGE_MISSIONS.forEach(m => {
-                    if (!st.stages.includes(m.stage) && m.cur(st) >= m.need) { st.stages.push(m.stage); this.newStages.push(m.stage); }
+                this.activeStageMissions(st).forEach(m => {
+                    if (this.prog(m, st) >= m.need) { st.stages.push(m.stage); this.newStages.push(m.stage); }
                 });
+                this.ensureBase(st);
+                STAMPS.forEach(x => { if (!st.stampsGot.includes(x.id) && this.stampCondMet(x, st)) st.stampsGot.push(x.id); });
                 this.newStamps = STAMPS.filter(x => this.isStampUnlocked(x) && !stampsBefore.includes(x.id));
                 this.save();
                 if (this.newStages.length) this.applyStageOptions();
                 return out;
             },
+            stampNeed(sp) { return sp.deck ? STAMP_DECK_WINS : (sp.games || 0); },
+            stampCur(sp, st) { return sp.deck ? (st.deckWins[sp.deck] || 0) : st.games; },
+            stampCondMet(sp, st) { return !sp.deck && !sp.games ? true : this.stampCur(sp, st) >= this.stampNeed(sp); },
             isStampUnlocked(sp) {
                 if (!sp) return false;
-                if (!UNLOCK_ENABLED || !sp.deck) return true;
+                if (!UNLOCK_ENABLED || (!sp.deck && !sp.games)) return true;
                 const st = this.load();
-                return st.all || (st.deckWins[sp.deck] || 0) >= 1;
+                return st.all || st.stampsGot.includes(sp.id);
             },
-            unlockAll() { const st = this.load(); st.all = true; st.unlocked = DECK_MISSIONS.map(m => m.deck); st.stages = STAGE_MISSIONS.map(m => m.stage); this.save(); this.applyStageOptions(); },
+            unlockAll() { const st = this.load(); st.all = true; st.stampsGot = STAMPS.map(x => x.id); st.unlocked = DECK_MISSIONS.map(m => m.deck); st.stages = STAGE_MISSIONS.map(m => m.stage); this.save(); this.applyStageOptions(); },
             reset() { this._st = this.fresh(); this.save(); try { game.applyStage(); } catch (e) {} this.applyStageOptions(); },
             /* ===== ミッション画面 ===== */
             ensureModal() {
@@ -15247,9 +15777,18 @@
                 const st = this.load();
                 const total = Object.keys(DECKS).length;
                 document.getElementById('mission-sub').innerHTML = `解放済みデッキ：<b style="color:#fde047;">${this.countUnlocked()} / ${total}</b>　（対戦：${st.games}回 ／ 勝利：${st.wins}回）<br><span style="font-size:0.75rem; color:#a5d6a7;">ミッションを達成すると、新しいデッキやステージが使えるようになります。</span>`;
-                document.getElementById('mission-list').innerHTML = DECK_MISSIONS.map(m => {
+                const lockedRow = (txt) => `<div class="mission-row locked">
+                        <div class="mission-deck" style="--dc:#334155;">🔒</div>
+                        <div class="mission-body">
+                            <div class="mission-title">？？？</div>
+                            <div class="mission-reward">${txt}</div>
+                        </div>
+                        <div class="mission-num">—</div>
+                    </div>`;
+                document.getElementById('mission-list').innerHTML = `<div class="mission-sec">🃏 デッキ　<small>上から順番に1つずつ挑戦</small></div>` + DECK_MISSIONS.map(m => {
                     const done = this.isUnlocked(m.deck);
-                    const cur = Math.min(m.need, m.cur(st));
+                    if (!done && !this.isActive(m, st)) return lockedRow('前のミッションを達成すると挑戦できます');
+                    const cur = Math.min(m.need, this.prog(m, st));
                     const lk = PokerGame.prototype.deckLook.call(null, m.deck);
                     const pct = done ? 100 : Math.round(cur / m.need * 100);
                     return `<div class="mission-row ${done ? 'done' : ''}">
@@ -15261,9 +15800,10 @@
                         </div>
                         <div class="mission-num">${done ? 'OK' : `${cur} / ${m.need}`}</div>
                     </div>`;
-                }).join('') + `<div class="mission-sec">🎴 ステージ</div>` + STAGE_MISSIONS.map(m => {
+                }).join('') + `<div class="mission-sec">🎴 ステージ　<small>上から順番に（🌠は いつでも）</small></div>` + STAGE_MISSIONS.map(m => {
                     const done = this.isStageUnlocked(m.stage);
-                    const cur = Math.min(m.need, m.cur(st));
+                    if (!done && !this.isActive(m, st)) return lockedRow('前のミッションを達成すると挑戦できます');
+                    const cur = Math.min(m.need, this.prog(m, st));
                     const pct = done ? 100 : Math.round(cur / m.need * 100);
                     return `<div class="mission-row ${done ? 'done' : ''}">
                         <div class="mission-deck" style="--dc:${m.color};">${done ? m.icon : '🔒'}</div>
@@ -15274,18 +15814,20 @@
                         </div>
                         <div class="mission-num">${done ? 'OK' : `${cur} / ${m.need}`}</div>
                     </div>`;
-                }).join('') + `<div class="mission-sec">💬 スタンプ</div>` + STAMPS.filter(x => x.deck).map(x => {
+                }).join('') + `<div class="mission-sec">💬 スタンプ</div>` + STAMPS.filter(x => x.deck || x.games).map(x => {
                     const done = this.isStampUnlocked(x);
-                    const lk = PokerGame.prototype.deckLook.call(null, x.deck);
-                    const txt = `${DECKS[x.deck].name}デッキで勝利する`;
+                    const lk = x.deck ? PokerGame.prototype.deckLook.call(null, x.deck) : { color: '#475569' };
+                    const need = this.stampNeed(x);
+                    const cur = Math.min(need, this.stampCur(x, st));
+                    const txt = x.deck ? `${DECKS[x.deck].name}デッキで${need}回勝利する` : `対戦を合計${need}回遊ぶ`;
                     return `<div class="mission-row ${done ? 'done' : ''}">
                         <div class="mission-deck" style="--dc:${lk.color};">${done ? x.emoji : '🔒'}</div>
                         <div class="mission-body">
                             <div class="mission-title">${done ? `✅ スタンプ「${x.text}」解放済み` : txt}</div>
                             <div class="mission-reward">${done ? txt : `🎁 達成するとスタンプ「${x.emoji} ${x.text}」が使える`}</div>
-                            <div class="mission-bar"><span style="width:${done ? 100 : 0}%"></span></div>
+                            <div class="mission-bar"><span style="width:${done ? 100 : Math.round(cur / need * 100)}%"></span></div>
                         </div>
-                        <div class="mission-num">${done ? 'OK' : '0 / 1'}</div>
+                        <div class="mission-num">${done ? 'OK' : `${cur} / ${need}`}</div>
                     </div>`;
                 }).join('');
                 document.getElementById('mission-modal').classList.add('active');
@@ -15339,7 +15881,7 @@
                 const wait = Math.max(0, this.COOLDOWN_MS - (Date.now() - this.lastSent));
                 pal.innerHTML = `<div class="sp-grid">${list.map(x => `<button type="button" class="sp-item" onclick="Stamp.send('${x.id}')">${this.html(x.id)}</button>`).join('')}</div>
                     <label class="sp-mute"><input type="checkbox" ${this.muted ? 'checked' : ''} onchange="Stamp.setMute(this.checked)"> 相手のスタンプを表示しない</label>
-                    ${STAMPS.some(x => !UNLOCK.isStampUnlocked(x)) ? '<div class="sp-note">🔒 デッキのスタンプは、そのデッキで勝つと使えます（ミッション画面）</div>' : ''}`;
+                    ${STAMPS.some(x => !UNLOCK.isStampUnlocked(x)) ? '<div class="sp-note">🔒 まだ使えないスタンプは、ミッション画面の条件を達成すると使えます</div>' : ''}`;
                 pal.classList.toggle('cool', wait > 0);
                 pal.classList.add('active');
                 try { sound.playSe('click'); } catch (e) {}
@@ -15433,6 +15975,7 @@
             mahjong: { level: 3, flavor: '誰かが出した札を鳴いて手を作る雀士。<br>リーチで勝負をかける。', fName: '直前の札', fIcon: '🀄', fText: '<b>ポン・チー・ロン</b>のカードで、他の人が最後に出した札に化けて手札に戻す。' },
             mimic: { level: 3, flavor: '相手の得意技をそっくりまねする芸人。<br>相手が強いほど、自分も強くなる。', fName: 'ものまね', fIcon: '🎭', fText: '<b>ものまね</b>のカードで、他の人が最後に出したカードの効果を自分で使う。' },
             weather: { level: 2, flavor: '空を読み、明日の天気を言い当てる予報士。<br>天気は全員のコストを変える。', fName: '天気', fIcon: '🌦️', fText: '<b>天気予報</b>のカードで次のターンの天気を予想し、当てて🎯を集める。天気を変えるカードもある。' },
+            programmer: { level: 3, flavor: 'コードを書いて、世界を思い通りに動かすプログラマー。<br>メソッドをためるほど、打てる手が増えていく。', fName: 'メソッド', fIcon: '💻', fText: '<b>メソッド定義</b>で特殊札にメソッドを追加し、<b>実行</b>カードで選んで動かす。払うコストは実行カード＋メソッドの合計。xの数字が大きいほど効果も大きい。メソッドがないと実行は不発。' },
             alchemist: { level: 3, flavor: '2つの素材から新しいものを生み出す錬金術師。<br>足し算で狙いの札を作る。', fName: '合成', fIcon: '⚗️', fText: '<b>合成</b>のカードで手札2枚を捨て、数字を足した札を1枚作る。' },
             gambler: { level: 2, flavor: '運も実力のうち。サイコロ1つに全てを賭ける。<br>イカサマも少々。', fName: 'サイコロ', fIcon: '🎲', fText: '<b>サイコロ</b>を振るカードで🎲大当たりを狙う。出目を操るカードもある。' },
             pirate: { level: 1, flavor: '七つの海をめぐり、伝説の財宝を探す海賊団。<br>奪うより、見つけるのが流儀。', fName: '宝の地図', fIcon: '🏴‍☠️', fText: '<b>宝探し</b>や<b>出航</b>のカードで山札をめくり、🗺️宝の地図を集める。' },
